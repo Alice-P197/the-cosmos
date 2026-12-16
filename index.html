@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="The beauty and rigor of the cosmos: the equations, the scales, the 13.8-billion-year history, and the open questions.">
+<title>The Cosmos — Beauty &amp; Rigor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffcf87'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%238a7dff' stroke-width='2' stroke-dasharray='4 7'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --bg:#05070d;
+    --bg-2:#080b15;
+    --ink:#eef1f8;
+    --muted:#98a1bb;
+    --faint:#6b7591;
+    --line:rgba(255,255,255,.085);
+    --line-soft:rgba(255,255,255,.055);
+    --gold:#ffcf87;
+    --violet:#8a7dff;
+    --blue:#4da3ff;
+    --rose:#ff7a90;
+    --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+    --sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"Cascadia Code","Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:rgba(255,207,135,.28);color:#fff}
+  canvas{display:block}
+  button{font:inherit;color:inherit}
+
+  /* ---------- reveal ---------- */
+  .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .95s ease,transform .95s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  .js .reveal.in{opacity:1;transform:none}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px clamp(20px,4vw,44px);
+    border-bottom:1px solid transparent;
+    transition:background .45s ease,border-color .45s ease,backdrop-filter .45s ease;
+  }
+  .nav.scrolled{
+    background:rgba(5,7,13,.72);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border-bottom-color:var(--line-soft);
+  }
+  .brand{
+    font-family:var(--serif);font-size:15px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap;
+  }
+  .brand .glyph{color:var(--gold);font-size:14px;text-shadow:0 0 14px rgba(255,207,135,.7)}
+  .nav-links{display:flex;gap:clamp(16px,2.2vw,30px)}
+  .nav-links a{
+    color:var(--muted);text-decoration:none;font-family:var(--mono);
+    font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;transition:color .3s;
+  }
+  .nav-links a:hover{color:var(--gold)}
+  @media (max-width:900px){.nav-links{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;
+    padding:0 clamp(24px,6vw,76px);
+    background:
+      radial-gradient(ellipse at 68% 46%,rgba(74,64,170,.20),transparent 55%),
+      radial-gradient(ellipse at 82% 22%,rgba(255,150,90,.07),transparent 45%),
+      var(--bg);
+  }
+  #sky{position:absolute;inset:0;width:100%;height:100%}
+  .hero-shade{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse at 68% 50%,transparent 0%,rgba(5,7,13,.28) 46%,rgba(5,7,13,.80) 100%),
+      linear-gradient(90deg,rgba(5,7,13,.93) 0%,rgba(5,7,13,.72) 28%,rgba(5,7,13,.18) 56%,transparent 78%);
+  }
+  .hero-inner{position:relative;z-index:2;width:100%;max-width:1120px;margin:0 auto;padding:110px 0 90px}
+  .kicker{
+    font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);
+    display:flex;align-items:center;gap:14px;
+  }
+  .kicker::before{content:"";width:30px;height:1px;background:currentColor;opacity:.75;flex:none}
+  .hero h1{
+    font-family:var(--serif);font-weight:400;font-size:clamp(3.6rem,11.5vw,10rem);
+    line-height:.92;letter-spacing:-.035em;margin:26px 0 30px;color:#f7f3ea;
+  }
+  .hero h1 em{
+    font-style:italic;
+    background:linear-gradient(102deg,#fff 6%,#ffdba6 44%,#bccaff 94%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    padding-right:.06em;
+  }
+  .lede{max-width:560px;color:#c4cbe1;font-size:clamp(1rem,1.25vw,1.15rem);line-height:1.75;margin-bottom:42px}
+  .hero-stats{
+    display:flex;flex-wrap:wrap;gap:18px clamp(22px,3vw,44px);
+    max-width:680px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);
+  }
+  .stat{display:flex;flex-direction:column;gap:3px}
+  .stat b{font-family:var(--serif);font-weight:400;font-size:clamp(1.2rem,1.8vw,1.55rem);letter-spacing:-.01em;color:#fff4e0;white-space:nowrap}
+  .stat span{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .scroll-cue{
+    position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);text-decoration:none;
+  }
+  .scroll-cue i{display:block;width:1px;height:42px;background:linear-gradient(to bottom,var(--gold),rgba(255,207,135,0));animation:cue 2.6s ease-in-out infinite;transform-origin:top}
+  @keyframes cue{0%,100%{transform:scaleY(.35);opacity:.4}50%{transform:scaleY(1);opacity:1}}
+  @media (max-width:760px){
+    .hero{align-items:flex-end;padding-bottom:70px}
+    .hero-shade{
+      background:
+        linear-gradient(180deg,rgba(5,7,13,.15) 0%,rgba(5,7,13,.42) 26%,rgba(5,7,13,.88) 50%,#05070d 78%);
+    }
+    .hero-inner{padding:0}
+    .scroll-cue{display:none}
+    .lede{margin-bottom:30px}
+  }
+
+  /* ---------- sections ---------- */
+  .section{
+    position:relative;max-width:1180px;margin:0 auto;
+    padding:clamp(84px,10vw,136px) clamp(22px,4vw,36px);
+    scroll-margin-top:56px;
+  }
+  .section + .section::before{
+    content:"";position:absolute;top:0;left:clamp(22px,4vw,36px);right:clamp(22px,4vw,36px);height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.12) 18%,rgba(255,255,255,.12) 82%,transparent);
+  }
+  .section-head{max-width:760px;margin-bottom:clamp(36px,5vw,54px)}
+  .section-head h2{
+    font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,4.5vw,3.55rem);
+    line-height:1.07;letter-spacing:-.025em;margin:18px 0 20px;color:#f7f3ea;
+  }
+  .section-head h2 em{font-style:italic;color:var(--gold)}
+  .section-head p{color:var(--muted);font-size:1.01rem;line-height:1.78;max-width:660px}
+  .section-head p.sub{margin-top:-6px}
+
+  /* ---------- rules / equations ---------- */
+  .eq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media (max-width:840px){.eq-grid{grid-template-columns:1fr}}
+  .eq-card{
+    position:relative;padding:30px 30px 28px;border-radius:20px;
+    border:1px solid var(--line);
+    background:linear-gradient(155deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+    overflow:hidden;
+    transition:border-color .45s ease,transform .45s ease;
+  }
+  .eq-card::before{
+    content:"";position:absolute;top:-65%;right:-25%;width:72%;height:130%;pointer-events:none;
+    background:radial-gradient(circle,rgba(138,125,255,.16),transparent 66%);
+    transition:opacity .45s ease;
+  }
+  .eq-card:hover{border-color:rgba(255,207,135,.3);transform:translateY(-3px)}
+  .eq-tag{
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+    margin-bottom:26px;position:relative;
+  }
+  .eq-tag span:last-child{color:var(--faint)}
+  .eq{
+    position:relative;font-family:var(--serif);font-style:italic;color:#f8f3e7;
+    font-size:clamp(1.35rem,2.35vw,1.95rem);line-height:1.55;letter-spacing:.005em;
+    margin-bottom:22px;overflow-wrap:anywhere;
+  }
+  .eq sub,.eq sup{font-size:.58em;font-style:normal;opacity:.85}
+  .frac{
+    display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;
+    font-size:.74em;line-height:1.18;margin:0 .2em;
+  }
+  .frac > span:last-child{border-top:1px solid currentColor;padding-top:2px}
+  .eq-card h3{position:relative;font-size:1rem;font-weight:600;letter-spacing:.005em;margin-bottom:9px;color:var(--ink)}
+  .eq-card p{position:relative;color:var(--muted);font-size:.93rem;line-height:1.72}
+  .unify-note{
+    margin-top:22px;padding:22px 26px;border-left:2px solid var(--gold);border-radius:0 16px 16px 0;
+    background:linear-gradient(90deg,rgba(255,207,135,.06),rgba(255,207,135,.01));
+    color:var(--muted);font-size:.92rem;line-height:1.75;max-width:900px;
+  }
+  .unify-note b{
+    display:block;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--gold);margin-bottom:6px;
+  }
+
+  /* ---------- shared panel ---------- */
+  .panel{
+    border:1px solid var(--line);border-radius:24px;
+    background:linear-gradient(170deg,rgba(255,255,255,.036),rgba(255,255,255,.01));
+    padding:clamp(22px,4vw,46px);
+    position:relative;overflow:hidden;
+  }
+
+  /* ---------- range inputs ---------- */
+  input[type=range].range{
+    -webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;
+    background:transparent;cursor:pointer;
+  }
+  input[type=range].range:focus{outline:none}
+  input[type=range].range::-webkit-slider-runnable-track{
+    height:3px;border-radius:2px;
+    background:linear-gradient(90deg,rgba(255,207,135,.55) 0%,rgba(138,125,255,.55) 52%,rgba(77,163,255,.65) 100%);
+  }
+  input[type=range].range::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;
+    background:#fff7e8;border:0;margin-top:-7.5px;
+    box-shadow:0 0 0 4px rgba(255,207,135,.15),0 0 24px rgba(255,207,135,.7);
+    transition:transform .2s ease;
+  }
+  input[type=range].range:hover::-webkit-slider-thumb{transform:scale(1.12)}
+  input[type=range].range::-moz-range-track{
+    height:3px;border-radius:2px;
+    background:linear-gradient(90deg,rgba(255,207,135,.55) 0%,rgba(138,125,255,.55) 52%,rgba(77,163,255,.65) 100%);
+  }
+  input[type=range].range::-moz-range-thumb{
+    width:18px;height:18px;border-radius:50%;background:#fff7e8;border:0;
+    box-shadow:0 0 0 4px rgba(255,207,135,.15),0 0 24px rgba(255,207,135,.7);
+  }
+  input[type=range].range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #05070d,0 0 0 5px var(--gold)}
+
+  /* ---------- scale ---------- */
+  .scale-top{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,52px);align-items:end;margin-bottom:44px}
+  @media (max-width:840px){.scale-top{grid-template-columns:1fr;gap:26px;align-items:start}}
+  .scale-exp{
+    font-family:var(--serif);font-weight:400;font-size:clamp(2.7rem,6.4vw,5.2rem);
+    line-height:1.02;letter-spacing:-.025em;color:#fff7e8;font-variant-numeric:tabular-nums;
+  }
+  .scale-sub{margin-top:16px;font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--muted);line-height:1.9}
+  .scale-card{
+    padding:22px 26px;border-radius:16px;border:1px solid var(--line);
+    background:rgba(5,7,13,.5);min-height:172px;
+  }
+  .lm-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:9px}
+  .scale-card h3{font-family:var(--serif);font-weight:400;font-size:1.65rem;line-height:1.2;letter-spacing:-.01em;margin-bottom:4px}
+  .scale-card .lm-size{font-family:var(--mono);font-size:11px;color:var(--faint);margin-bottom:11px}
+  .scale-card p{font-size:.92rem;line-height:1.68;color:var(--muted)}
+  .scale-ruler{position:relative;padding-top:66px}
+  .ruler-inset{position:absolute;left:10px;right:10px;top:0;height:80px;pointer-events:none}
+  .tick{position:absolute;bottom:0;width:1px;height:5px;background:rgba(255,255,255,.13);transform:translateX(-50%)}
+  .lm{
+    position:absolute;bottom:-3px;transform:translateX(-50%);
+    width:6px;height:6px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;
+    color:var(--muted);
+  }
+  .lm .lbl{
+    position:absolute;bottom:19px;left:50%;transform:translateX(-50%);
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;white-space:nowrap;
+    transition:color .3s;pointer-events:auto;
+  }
+  .lm.alt .lbl{bottom:34px}
+  .lm.edge-l .lbl{left:0;transform:none}
+  .lm.edge-r .lbl{left:auto;right:0;transform:none}
+  .lm .dot{
+    display:block;width:6px;height:6px;border-radius:50%;background:#3b4564;
+    box-shadow:0 0 0 3px #070a12;transition:background .3s,box-shadow .3s,transform .3s;
+  }
+  .lm:hover{color:var(--ink)}
+  .lm:hover .dot{background:var(--ink)}
+  .lm.active{color:var(--gold)}
+  .lm.active .dot{background:var(--gold);box-shadow:0 0 0 3px #070a12,0 0 14px rgba(255,207,135,.85);transform:scale(1.25)}
+  .ruler-hint{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:8px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+  }
+  @media (max-width:760px){
+    .lm .lbl{display:none}
+    .lm.alt .lbl{display:none}
+    .ruler-inset{left:10px;right:10px}
+  }
+
+  /* ---------- history ---------- */
+  .history-panel{
+    border:1px solid var(--line);border-radius:24px;padding:clamp(14px,2.4vw,24px);
+    background:linear-gradient(170deg,rgba(255,255,255,.036),rgba(255,255,255,.01));
+  }
+  .stage{
+    position:relative;height:clamp(250px,38vw,410px);border-radius:16px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.055);
+    background:radial-gradient(ellipse at 50% 46%,#0d1327 0%,#070a14 58%,#04060c 100%);
+  }
+  .stage canvas{width:100%;height:100%}
+  .stage-badge{
+    position:absolute;top:14px;left:16px;
+    font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.38);
+    pointer-events:none;
+  }
+  .timeline-info{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,48px);
+    padding:30px clamp(6px,1.4vw,14px) 20px;align-items:start;
+  }
+  @media (max-width:880px){.timeline-info{grid-template-columns:1fr;gap:22px}}
+  .epoch-num{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  .epoch-title{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px;color:#f8f3e7}
+  .epoch-desc{color:var(--muted);font-size:.96rem;line-height:1.76;max-width:560px;min-height:5.3em}
+  @media (max-width:880px){.epoch-desc{min-height:0}}
+  .readouts{border-left:1px solid var(--line-soft);padding-left:clamp(18px,2.6vw,30px)}
+  @media (max-width:880px){.readouts{border-left:0;padding-left:0;border-top:1px solid var(--line-soft)}}
+  .ro{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+  .readouts .ro:first-child{border-top:1px solid var(--line-soft)}
+  @media (max-width:880px){.readouts .ro:first-child{border-top:0}}
+  .r-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);flex:none}
+  .r-value{font-family:var(--serif);font-size:clamp(1.2rem,2vw,1.5rem);color:#fff4e0;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+  .timeline-controls{padding:8px clamp(6px,1.4vw,14px) 4px}
+  .time-rail{position:relative;padding-top:44px}
+  .ep-inset{position:absolute;left:10px;right:10px;top:0;height:58px;pointer-events:none;z-index:2}
+  .ep{
+    position:absolute;bottom:-3px;transform:translateX(-50%);
+    width:6px;height:6px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;color:var(--muted);
+  }
+  .ep .lbl{
+    position:absolute;bottom:19px;left:50%;transform:translateX(-50%);white-space:nowrap;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;transition:color .3s;
+  }
+  .ep.alt .lbl{bottom:34px}
+  .ep.edge-l .lbl{left:0;transform:none}
+  .ep.edge-r .lbl{left:auto;right:0;transform:none}
+  .ep .dot{
+    display:block;width:6px;height:6px;border-radius:50%;background:#3b4564;
+    box-shadow:0 0 0 3px #080c16;transition:background .3s,box-shadow .3s,transform .3s;
+  }
+  .ep:hover{color:var(--ink)}
+  .ep:hover .dot{background:var(--ink)}
+  .ep.active{color:var(--gold)}
+  .ep.active .dot{background:var(--gold);box-shadow:0 0 0 3px #080c16,0 0 14px rgba(255,207,135,.85);transform:scale(1.25)}
+  @media (max-width:760px){.ep .lbl,.ep.alt .lbl{display:none}}
+  .timeline-buttons{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px}
+  .time-hint{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);text-align:center}
+  @media (max-width:700px){.time-hint{display:none}.timeline-buttons{justify-content:space-between}}
+  .btn{
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);
+    border-radius:999px;padding:11px 20px;cursor:pointer;
+    transition:background .3s,border-color .3s,opacity .3s,color .3s;white-space:nowrap;
+  }
+  .btn:hover:not(:disabled){background:rgba(255,207,135,.1);border-color:rgba(255,207,135,.4);color:#fff4e0}
+  .btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .btn:disabled{opacity:.28;cursor:default}
+  .footnote{
+    margin-top:26px;padding-top:20px;border-top:1px solid var(--line-soft);
+    font-size:.82rem;line-height:1.75;color:var(--faint);max-width:860px;
+  }
+  .footnote b{color:var(--muted);font-weight:600}
+
+  /* ---------- composition ---------- */
+  .comp-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(28px,5vw,64px);align-items:center}
+  @media (max-width:900px){.comp-grid{grid-template-columns:1fr;gap:36px}}
+  .donut-wrap{position:relative;width:100%;max-width:370px;margin:0 auto}
+  .donut-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+  .donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 22%}
+  .donut-center b{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.2vw,2.9rem);line-height:1;letter-spacing:-.02em;color:#fff4e0;font-variant-numeric:tabular-nums}
+  .donut-center span{margin-top:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);line-height:1.65}
+  .legend{display:flex;flex-direction:column}
+  .leg{
+    display:grid;grid-template-columns:12px 1fr auto;column-gap:18px;align-items:baseline;
+    padding:19px 4px;border-bottom:1px solid var(--line-soft);cursor:default;
+    transition:background .3s,padding .3s;border-radius:8px;
+  }
+  .leg:first-child{border-top:1px solid var(--line-soft)}
+  .leg:hover{background:rgba(255,255,255,.025);padding-left:12px;padding-right:12px}
+  .leg .swatch{width:10px;height:10px;border-radius:50%;align-self:center}
+  .leg h3{font-family:var(--serif);font-weight:400;font-size:1.32rem;line-height:1.25;letter-spacing:-.01em;color:#f8f3e7}
+  .leg p{margin-top:4px;color:var(--muted);font-size:.88rem;line-height:1.62}
+  .leg .pct{font-family:var(--serif);font-size:1.38rem;color:#fff4e0;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+  .comp-note{margin-top:20px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);line-height:1.9}
+
+  /* ---------- evidence ---------- */
+  .ev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media (max-width:1000px){.ev-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:580px){.ev-grid{grid-template-columns:1fr}}
+  .ev-card{
+    padding:26px 24px 26px;border-radius:18px;border:1px solid var(--line);
+    background:linear-gradient(165deg,rgba(255,255,255,.035),rgba(255,255,255,.008));
+    transition:border-color .4s ease,transform .4s ease;
+  }
+  .ev-card:hover{border-color:rgba(77,163,255,.32);transform:translateY(-3px)}
+  .ev-stat{
+    font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,2.5vw,2.15rem);line-height:1.15;
+    letter-spacing:-.02em;color:#fff4e0;margin-bottom:8px;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .ev-stat sub{font-size:.55em}
+  .ev-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;line-height:1.7}
+  .ev-card p{color:var(--muted);font-size:.89rem;line-height:1.7}
+
+  /* ---------- open questions ---------- */
+  .oq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media (max-width:800px){.oq-grid{grid-template-columns:1fr}}
+  .oq-card{
+    position:relative;padding:28px 28px 26px;border-radius:18px;border:1px solid var(--line);
+    background:linear-gradient(160deg,rgba(255,255,255,.032),rgba(255,255,255,.008));
+    transition:border-color .4s ease,transform .4s ease;
+  }
+  .oq-card:hover{border-color:rgba(255,122,144,.32);transform:translateY(-3px)}
+  .oq-num{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--rose);margin-bottom:18px}
+  .oq-card h3{font-family:var(--serif);font-weight:400;font-size:1.55rem;line-height:1.22;letter-spacing:-.015em;margin-bottom:11px;color:#f8f3e7}
+  .oq-card p{color:var(--muted);font-size:.92rem;line-height:1.72}
+
+  /* ---------- footer ---------- */
+  .footer{border-top:1px solid var(--line-soft);margin-top:20px}
+  .footer-inner{
+    max-width:1180px;margin:0 auto;padding:52px clamp(22px,4vw,36px) 70px;
+    display:flex;flex-direction:column;gap:16px;
+  }
+  .footer-brand{font-family:var(--serif);font-size:17px;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:10px;color:#f8f3e7}
+  .footer-brand .glyph{color:var(--gold);font-size:13px}
+  .footer p{color:var(--muted);font-size:.86rem;line-height:1.75;max-width:780px}
+  .footer .footer-src{color:var(--faint);font-size:.8rem}
+  .footer .footer-src i{color:var(--muted)}
+  .back-top{
+    align-self:flex-start;margin-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(255,207,135,.35);padding-bottom:4px;
+  }
+  .back-top:hover{color:#fff4e0;border-bottom-color:#fff4e0}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+    .js .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Primary">
+  <a class="brand" href="#top"><span class="glyph" aria-hidden="true">✦</span> The Cosmos</a>
+  <div class="nav-links">
+    <a href="#rules">Rules</a>
+    <a href="#scale">Scale</a>
+    <a href="#history">History</a>
+    <a href="#composition">Composition</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#open">Open questions</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="kicker">A field guide to everything</p>
+    <h1>The <em>Cosmos</em></h1>
+    <p class="lede">Thirteen point eight billion years of physics, from the Planck length to the edge of the observable universe — the beauty of what is, and the equations that hold it together.</p>
+    <div class="hero-stats">
+      <div class="stat"><b>13.797 Gyr</b><span>Age of the universe</span></div>
+      <div class="stat"><b>2.72548 K</b><span>CMB temperature today</span></div>
+      <div class="stat"><b>93 billion ly</b><span>Observable universe, across</span></div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#rules" aria-label="Scroll to the first section"><span>Scroll</span><i aria-hidden="true"></i></a>
+</header>
+
+<!-- ============ 01 THE RULES ============ -->
+<section class="section" id="rules">
+  <div class="section-head reveal">
+    <p class="kicker">01 — The rules</p>
+    <h2>Four equations that <em>run the universe</em></h2>
+    <p>Physics compresses an astonishing range of reality into a handful of compact statements. These four are the load-bearing walls: one for gravity, one for the expansion of space, one for matter, and one for the direction of time.</p>
+  </div>
+  <div class="eq-grid">
+    <article class="eq-card reveal" style="--d:.02s">
+      <div class="eq-tag"><span>General relativity</span><span>Einstein · 1915</span></div>
+      <div class="eq">G<sub>μν</sub> + Λ g<sub>μν</sub> = <span class="frac"><span>8πG</span><span>c<sup>4</sup></span></span> T<sub>μν</sub></div>
+      <h3>Gravity is geometry</h3>
+      <p>Mass and energy curve spacetime; curved spacetime tells mass and energy how to move. The left side describes geometry, the right side describes matter, and the cosmological constant Λ is the simplest candidate for dark energy.</p>
+    </article>
+    <article class="eq-card reveal" style="--d:.08s">
+      <div class="eq-tag"><span>The expanding universe</span><span>Friedmann · 1922</span></div>
+      <div class="eq">(ȧ / a)² = <span class="frac"><span>8πG</span><span>3</span></span> ρ − <span class="frac"><span>k c<sup>2</sup></span><span>a<sup>2</sup></span></span> + <span class="frac"><span>Λ c<sup>2</sup></span><span>3</span></span></div>
+      <h3>Space itself stretches</h3>
+      <p>The scale factor a(t) is the size of the universe relative to today. Its rate of change is set by how much matter, radiation and dark energy the universe contains. Every calculation in the History section below comes from integrating this equation.</p>
+    </article>
+    <article class="eq-card reveal" style="--d:.14s">
+      <div class="eq-tag"><span>Quantum fields · the Standard Model</span><span>Dirac · 1928</span></div>
+      <div class="eq">(i γ<sup>μ</sup> ∂<sub>μ</sub> − m) ψ = 0</div>
+      <h3>Matter is ripples in fields</h3>
+      <p>Electrons, quarks, photons and neutrinos are quanta of a few quantum fields (shown here with ħ = c = 1). Their interactions follow the gauge symmetry SU(3) × SU(2) × U(1), and the Higgs field gives the massive ones their mass. Predictions match experiment to more than ten decimal places.</p>
+    </article>
+    <article class="eq-card reveal" style="--d:.20s">
+      <div class="eq-tag"><span>Thermodynamics</span><span>Clausius · 1865</span></div>
+      <div class="eq">dS ≥ 0</div>
+      <h3>Time has an arrow</h3>
+      <p>The entropy of an isolated system never decreases. The universe began in an extraordinarily low-entropy state; that imbalance, not any law of mechanics, is why the past is fixed, the future is open, and you can remember yesterday but not tomorrow.</p>
+    </article>
+  </div>
+  <p class="unify-note reveal"><b>Gap in the map</b>General relativity and quantum field theory have never been reconciled. At the Planck scale both must apply, and no tested theory of quantum gravity exists. The universe's two rulebooks do not yet speak to each other — a clue that the four equations above are not the final word.</p>
+</section>
+
+<!-- ============ 02 THE SCALE ============ -->
+<section class="section" id="scale">
+  <div class="section-head reveal">
+    <p class="kicker">02 — The scale</p>
+    <h2>Sixty-two orders of <em>magnitude</em></h2>
+    <p>From the smallest length physics can speak of to the largest thing we can ever see: drag the slider across 62 powers of ten. Every landmark is a real distance, and the light-crossing time shows how long light takes to travel that far.</p>
+  </div>
+  <div class="panel reveal">
+    <div class="scale-top">
+      <div class="scale-readout">
+        <div class="scale-exp" id="scaleExp">10⁻¹⁰ m</div>
+        <div class="scale-sub" id="scaleSub">log₁₀(size / 1 m) = −10.00 · light crossing time 3.34 × 10⁻¹⁹ s</div>
+      </div>
+      <div class="scale-card" aria-live="polite">
+        <div class="lm-tag">Nearest landmark</div>
+        <h3 id="scaleCardName">Hydrogen atom</h3>
+        <div class="lm-size" id="scaleCardSize">1.06 × 10⁻¹⁰ m</div>
+        <p id="scaleCardNote">One proton, one electron, a cloud of probability about 0.1 nanometres across. Atoms are mostly empty space.</p>
+      </div>
+    </div>
+    <div class="scale-ruler">
+      <div class="ruler-inset" id="rulerInset"></div>
+      <input type="range" class="range" id="scaleSlider" min="-35" max="27" step="0.01" value="-10" aria-label="Size on a logarithmic scale, from the Planck length to the observable universe">
+    </div>
+    <div class="ruler-hint">
+      <span>Planck length · 10⁻³⁵ m</span>
+      <span>Drag to zoom · click a marker</span>
+      <span>Observable universe · 10²⁷ m</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 THE HISTORY ============ -->
+<section class="section" id="history">
+  <div class="section-head reveal">
+    <p class="kicker">03 — The history</p>
+    <h2>13.8 billion years of <em>expansion</em></h2>
+    <p>Scrub through cosmic time. Time, temperature and redshift are computed live from the Friedmann equation for a flat ΛCDM universe; the scene above is a schematic of the same story — hot plasma cooling into stars and galaxies.</p>
+  </div>
+  <div class="history-panel reveal">
+    <div class="stage">
+      <canvas id="timeCanvas" aria-hidden="true"></canvas>
+      <div class="stage-badge">Schematic · not to scale</div>
+    </div>
+    <div class="timeline-info">
+      <div>
+        <div class="epoch-num" id="epochNum">Epoch 09 / 09</div>
+        <h3 class="epoch-title" id="epochTitle">Today</h3>
+        <p class="epoch-desc" id="epochDesc">Dark energy dominates the energy budget and the expansion is accelerating. On one ordinary planet around one ordinary star, the universe has become complex enough to measure its own age and composition.</p>
+      </div>
+      <div class="readouts" aria-live="polite">
+        <div class="ro"><span class="r-label">Time since Big Bang</span><span class="r-value" id="roTime">—</span></div>
+        <div class="ro"><span class="r-label">Temperature</span><span class="r-value" id="roTemp">—</span></div>
+        <div class="ro"><span class="r-label">Redshift</span><span class="r-value" id="roZ">—</span></div>
+      </div>
+    </div>
+    <div class="timeline-controls">
+      <div class="time-rail">
+        <div class="ep-inset" id="epInset"></div>
+        <input type="range" class="range" id="timeSlider" min="0" max="8" step="0.002" value="8" aria-label="Time since the Big Bang, from the Planck epoch to today">
+      </div>
+      <div class="timeline-buttons">
+        <button type="button" class="btn" id="prevEpoch">← Earlier</button>
+        <div class="time-hint">Drag to travel through 13.79 billion years</div>
+        <button type="button" class="btn" id="nextEpoch" disabled>Later →</button>
+      </div>
+    </div>
+  </div>
+  <p class="footnote reveal"><b>Model.</b> Flat ΛCDM with H₀ = 67.4 km/s/Mpc, Ω<sub>m</sub> = 0.3153, Ω<sub>Λ</sub> = 0.6847 and radiation Ω<sub>r</sub> = 9.2 × 10⁻⁵, integrated numerically from the Friedmann equation with T = 2.72548 K / a. These rounded parameters give an age of 13.79 Gyr, within 1σ of the Planck 2018 value, 13.797 ± 0.023 Gyr. Before about one second the temperature–time relation is only approximate: the number of relativistic particle species changes with temperature, shifting the exact timing. Early readouts are therefore order-of-magnitude; epoch descriptions use standard rounded values.</p>
+</section>
+
+<!-- ============ 04 THE COMPOSITION ============ -->
+<section class="section" id="composition">
+  <div class="section-head reveal">
+    <p class="kicker">04 — The composition</p>
+    <h2>What the universe is <em>made of</em></h2>
+    <p>Gravity maps the cosmic budget with remarkable precision. The pattern of ripples in the cosmic microwave background and the growth of galaxies both demand far more than the atoms we can see — and ordinary matter is only a rounding error.</p>
+  </div>
+  <div class="comp-grid">
+    <div class="donut-wrap reveal">
+      <svg viewBox="0 0 240 240" role="img" aria-label="Doughnut chart of the universe's energy budget today: 68.47 percent dark energy, 26.45 percent dark matter, 4.93 percent ordinary matter, 0.15 percent neutrinos and light.">
+        <circle cx="120" cy="120" r="86" fill="none" stroke="rgba(255,255,255,.055)" stroke-width="24"/>
+        <g id="donutSegs" transform="rotate(-90 120 120)"></g>
+      </svg>
+      <div class="donut-center" aria-hidden="true">
+        <b id="donutBig">100%</b>
+        <span id="donutSmall">of the cosmic energy budget</span>
+      </div>
+    </div>
+    <div class="legend" id="legend">
+      <div class="leg reveal" data-i="0" style="--d:.02s">
+        <span class="swatch" style="background:#8a7dff;box-shadow:0 0 12px #8a7dff"></span>
+        <div>
+          <h3>Dark energy</h3>
+          <p>An unknown component with negative pressure that accelerates cosmic expansion. It behaves like a cosmological constant (w ≈ −1.03 ± 0.03), but nothing in the Standard Model explains it.</p>
+        </div>
+        <span class="pct">68.47%</span>
+      </div>
+      <div class="leg reveal" data-i="1" style="--d:.08s">
+        <span class="swatch" style="background:#4da3ff;box-shadow:0 0 12px #4da3ff"></span>
+        <div>
+          <h3>Dark matter</h3>
+          <p>Invisible matter that interacts gravitationally. It binds galaxies and clusters, bends light, and provided the gravitational scaffolding on which the cosmic web grew.</p>
+        </div>
+        <span class="pct">26.45%</span>
+      </div>
+      <div class="leg reveal" data-i="2" style="--d:.14s">
+        <span class="swatch" style="background:#ffc46b;box-shadow:0 0 12px #ffc46b"></span>
+        <div>
+          <h3>Ordinary matter</h3>
+          <p>Protons, neutrons and electrons — stars, gas, dust, planets and us. Almost all of it is hydrogen and helium; the heavy elements are a thin seasoning.</p>
+        </div>
+        <span class="pct">4.93%</span>
+      </div>
+      <div class="leg reveal" data-i="3" style="--d:.20s">
+        <span class="swatch" style="background:#ff7a90;box-shadow:0 0 12px #ff7a90"></span>
+        <div>
+          <h3>Neutrinos &amp; light</h3>
+          <p>Relic neutrinos from the early universe and the cosmic microwave background photons: a tiny radiation budget that was once dominant.</p>
+        </div>
+        <span class="pct">0.15%</span>
+      </div>
+      <p class="comp-note reveal">Planck 2018 · flat ΛCDM · Ω<sub>Λ</sub> = 0.6847, Ω<sub>m</sub> = 0.3153 · hover to inspect</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 THE EVIDENCE ============ -->
+<section class="section" id="evidence">
+  <div class="section-head reveal">
+    <p class="kicker">05 — The evidence</p>
+    <h2>How we <em>know</em></h2>
+    <p>Cosmology is not a story told from a single measurement. Independent probes — the relic glow of the Big Bang, the recession of galaxies, the primordial abundance of light elements and now gravitational waves — all point to the same history.</p>
+  </div>
+  <div class="ev-grid">
+    <article class="ev-card reveal" style="--d:.02s">
+      <div class="ev-stat">2.72548 K</div>
+      <div class="ev-label">Cosmic Microwave Background</div>
+      <p>The relic blackbody from 380,000 years after the Big Bang: uniform to one part in 100,000. Its tiny temperature ripples encode the density seeds of every galaxy, and its acoustic peaks pin down the cosmic recipe to percent precision.</p>
+    </article>
+    <article class="ev-card reveal" style="--d:.08s">
+      <div class="ev-stat">v = H<sub>0</sub> d</div>
+      <div class="ev-label">The expanding universe</div>
+      <p>Distant galaxies recede in proportion to their distance. In 1998, Type Ia supernovae revealed that the expansion is accelerating rather than slowing — the first direct evidence for dark energy.</p>
+    </article>
+    <article class="ev-card reveal" style="--d:.14s">
+      <div class="ev-stat">≈ 25%</div>
+      <div class="ev-label">Primordial helium</div>
+      <p>Big Bang nucleosynthesis predicts roughly 75% hydrogen and 25% helium-4 by mass, plus traces of deuterium and lithium. The oldest stars and distant gas clouds match those numbers.</p>
+    </article>
+    <article class="ev-card reveal" style="--d:.20s">
+      <div class="ev-stat">2015</div>
+      <div class="ev-label">First gravitational waves</div>
+      <p>LIGO's detection of two merging black holes, 1.3 billion light-years away, confirmed general relativity in the strongest gravity ever observed — and opened a new way to weigh the universe.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 06 OPEN QUESTIONS ============ -->
+<section class="section" id="open">
+  <div class="section-head reveal">
+    <p class="kicker">06 — Open questions</p>
+    <h2>What we still <em>don't know</em></h2>
+    <p>The standard model of cosmology fits an enormous range of data with a handful of parameters. These are the places where it visibly runs out of answers — the frontier, not the footnotes.</p>
+  </div>
+  <div class="oq-grid">
+    <article class="oq-card reveal" style="--d:.02s">
+      <div class="oq-num">01</div>
+      <h3>What is dark matter?</h3>
+      <p>It is 26.45% of the energy budget and the scaffolding of every galaxy, yet no particle in the Standard Model accounts for it. Decades of direct searches have come up empty; axions, sterile neutrinos and primordial black holes remain live possibilities.</p>
+    </article>
+    <article class="oq-card reveal" style="--d:.06s">
+      <div class="oq-num">02</div>
+      <h3>What is dark energy?</h3>
+      <p>It is 68.47% of the budget and it is pushing the universe apart faster and faster. A cosmological constant fits most data, but whether it is truly constant — or slowly evolving with cosmic time — is one of the most active questions in cosmology.</p>
+    </article>
+    <article class="oq-card reveal" style="--d:.10s">
+      <div class="oq-num">03</div>
+      <h3>How do gravity and quantum mechanics fit together?</h3>
+      <p>General relativity is classical; quantum field theory ignores gravity. At the Planck scale — 10⁻³⁵ m, 10⁻⁴³ s — both must matter, and we have no tested theory that handles both. The Planck epoch is where our timeline honestly stops.</p>
+    </article>
+    <article class="oq-card reveal" style="--d:.14s">
+      <div class="oq-num">04</div>
+      <h3>Why is there something rather than nothing?</h3>
+      <p>The early universe produced matter and antimatter in nearly equal amounts. For roughly every billion photons, one proton survived the annihilation. What broke the symmetry between matter and antimatter is still unknown.</p>
+    </article>
+    <article class="oq-card reveal" style="--d:.18s">
+      <div class="oq-num">05</div>
+      <h3>How fast is the universe expanding?</h3>
+      <p>The CMB gives H₀ = 67.4 ± 0.5 km/s/Mpc; local distance-ladder measurements give about 73.0 ± 1.0. The persistent ~4–5σ gap — the Hubble tension — could be new physics, or a hidden systematic in one of the measurements.</p>
+    </article>
+    <article class="oq-card reveal" style="--d:.22s">
+      <div class="oq-num">06</div>
+      <h3>What drove inflation?</h3>
+      <p>An unknown field is invoked to explain why the universe is so smooth, flat and almost scale-invariant. The proposed inflaton has never been identified, and the primordial gravitational waves that would fingerprint the theory have not been seen.</p>
+    </article>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="glyph" aria-hidden="true">✦</span> The Cosmos</div>
+    <p>One self-contained HTML file — no libraries, no network requests. The galaxy and the timeline are drawn live on canvas; the numbers are computed from the equations on this page or taken from the sources below.</p>
+    <p class="footer-src">Cosmological parameters: Planck Collaboration (2020), <i>Planck 2018 results VI</i> (TT,TE,EE+lowE+lensing): H₀ = 67.4 ± 0.5 km/s/Mpc, Ω<sub>m</sub> = 0.3153 ± 0.0073, Ω<sub>Λ</sub> = 0.6847 ± 0.0073, age = 13.797 ± 0.023 Gyr, w = −1.03 ± 0.03. CMB temperature: Fixsen (2009), COBE/FIRAS, 2.72548 ± 0.00057 K. Local H₀: Riess et al. (2022), SH0ES, 73.0 ± 1.0 km/s/Mpc.</p>
+    <a href="#top" class="back-top">Back to the top ↑</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     Utilities
+     ============================================================ */
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const TAU = Math.PI * 2;
+  const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const YEAR = 3.15576e7;       // seconds
+  const C_LIGHT = 2.99792458e8; // m / s
+
+  const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+  const sup = (n) => String(n).split('').map((c) => SUP[c] || c).join('');
+
+  function sci(x, digits) {
+    if (digits === undefined) digits = 2;
+    if (!isFinite(x) || x === 0) return '0';
+    const e = Math.floor(Math.log10(Math.abs(x)));
+    let m = x / Math.pow(10, e);
+    if (Math.abs(+m.toFixed(digits)) >= 10) { m /= 10; return m.toFixed(digits) + ' × 10' + sup(e + 1); }
+    return m.toFixed(digits) + ' × 10' + sup(e);
+  }
+
+  function fmtTime(sec) {
+    if (sec < 1e-3) return sci(sec, 2) + ' s';
+    if (sec < 1) return (+sec.toPrecision(2)) + ' s';
+    if (sec < 120) return sec.toFixed(1) + ' s';
+    if (sec < 3600) return (sec / 60).toFixed(1) + ' min';
+    if (sec < 86400 * 2) return (sec / 3600).toFixed(1) + ' hr';
+    if (sec < YEAR) return (sec / 86400).toFixed(1) + ' days';
+    const yr = sec / YEAR;
+    if (yr < 1e6) return Math.round(yr).toLocaleString('en-US') + ' yr';
+    if (yr < 1e9) return (yr / 1e6).toFixed(1) + ' Myr';
+    return (yr / 1e9).toFixed(2) + ' Gyr';
+  }
+
+  function fmtTemp(T) {
+    if (T >= 1e5) return sci(T, 1) + ' K';
+    if (T >= 100) return Math.round(T).toLocaleString('en-US') + ' K';
+    if (T >= 10) return T.toFixed(1) + ' K';
+    return T.toFixed(3) + ' K';
+  }
+
+  function fmtZ(z) {
+    if (z < 0.005) return '0';
+    if (z < 10) return z.toFixed(2);
+    if (z < 1e5) return Math.round(z).toLocaleString('en-US');
+    return sci(z, 1);
+  }
+
+  function fmtDuration(sec) {
+    if (sec < 1e-3) return sci(sec, 2) + ' s';
+    if (sec < 60) return sec.toPrecision(3) + ' s';
+    if (sec < 3600) return (sec / 60).toPrecision(2) + ' min';
+    if (sec < 86400) return (sec / 3600).toPrecision(2) + ' hours';
+    if (sec < YEAR) return (sec / 86400).toPrecision(2) + ' days';
+    const yr = sec / YEAR;
+    if (yr < 1e3) return yr.toPrecision(2) + ' years';
+    if (yr < 1e6) return (yr / 1e3).toPrecision(2) + ' thousand years';
+    if (yr < 1e9) return (yr / 1e6).toPrecision(2) + ' million years';
+    return (yr / 1e9).toPrecision(2) + ' billion years';
+  }
+
+  /* ============================================================
+     Nav + scroll reveal
+     ============================================================ */
+  const nav = $('#nav');
+  const onNavScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
+  window.addEventListener('scroll', onNavScroll, { passive: true });
+  onNavScroll();
+
+  const revealEls = $$('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('in'));
+  }
+
+  /* ============================================================
+     HERO — particle galaxy + starfield
+     ============================================================ */
+  (function initHero() {
+    const canvas = $('#sky');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let W = 0, H = 0, DPR = 1, raf = null, visible = true;
+    let tx = 0, ty = 0, px = 0, py = 0;
+
+    const stars = [];
+    for (let i = 0; i < 520; i++) {
+      const warm = Math.random() < 0.26;
+      const tone = warm ? (Math.random() < 0.5 ? '255,224,190' : '255,205,170') : (Math.random() < 0.3 ? '180,205,255' : '222,232,255');
+      stars.push({
+        x: Math.random() * 2 - 1,
+        y: Math.random() * 2 - 1,
+        r: Math.pow(Math.random(), 2.2) * 1.15 + 0.25,
+        ph: Math.random() * TAU,
+        sp: 0.4 + Math.random() * 1.2,
+        tw: 0.15 + Math.random() * 0.5,
+        a: 0.3 + Math.random() * 0.6,
+        col: 'rgb(' + tone + ')'
+      });
+    }
+
+    const gal = [];
+    for (let i = 0; i < 2400; i++) {
+      let r, theta, y, a, size, col;
+      const kind = Math.random();
+      if (kind < 0.72) {
+        r = 0.06 + Math.pow(Math.random(), 0.7) * 0.92;
+        const scat = (Math.random() + Math.random() + Math.random() - 1.5) * (0.44 * (1.25 - 0.55 * r));
+        theta = (i % 3) * (TAU / 3) + 3.2 * Math.log(r / 0.055) + scat;
+        y = (Math.random() + Math.random() + Math.random() - 1.5) * 0.05 * (1 - 0.45 * r);
+        const w = smooth(0.55, 0.08, r);
+        col = 'rgb(' + Math.round(158 + (255 - 158) * w) + ',' + Math.round(188 + (216 - 188) * w) + ',' + Math.round(255 + (170 - 255) * w) + ')';
+        a = 0.16 + 0.55 * Math.pow(Math.random(), 2.2);
+        size = Math.random() < 0.05 ? 1.9 + Math.random() * 1.1 : 0.5 + Math.random() * 0.95;
+      } else if (kind < 0.89) {
+        r = Math.pow(Math.random(), 1.9) * 0.5;
+        theta = Math.random() * TAU;
+        y = (Math.random() + Math.random() + Math.random() - 1.5) * 0.085 * (1 - r * 1.2);
+        col = 'rgb(' + Math.round(255 - 18 * Math.random()) + ',' + Math.round(212 + 22 * Math.random()) + ',' + Math.round(160 + 32 * Math.random()) + ')';
+        a = 0.25 + 0.5 * Math.pow(Math.random(), 1.5);
+        size = 0.6 + Math.random() * 1.0;
+      } else {
+        r = 0.1 + Math.pow(Math.random(), 0.8) * 1.15;
+        theta = Math.random() * TAU;
+        y = (Math.random() * 2 - 1) * 0.32;
+        col = 'rgb(' + Math.round(150 + 40 * Math.random()) + ',' + Math.round(170 + 30 * Math.random()) + ',255)';
+        a = 0.07 + Math.random() * 0.17;
+        size = 0.5 + Math.random() * 0.7;
+      }
+      gal.push({ r: r, theta: theta, y: y, a: a, size: size, col: col });
+    }
+
+    function draw(now) {
+      if (!W || !H) return;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      px = lerp(px, REDUCED ? 0 : tx, 0.045);
+      py = lerp(py, REDUCED ? 0 : ty, 0.045);
+
+      const narrow = W < 760;
+      const cx = W * (narrow ? 0.5 : 0.68) + px * 16;
+      const cy = H * (narrow ? 0.31 : 0.5) + py * 12;
+      const S = Math.min(W, H) * (narrow ? 0.52 : 0.37);
+      const t = REDUCED ? 0 : now;
+
+      ctx.globalCompositeOperation = 'lighter';
+
+      // background stars
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const sx = W * 0.5 + s.x * W * 0.53 + px * 12 * s.x;
+        const sy = H * 0.5 + s.y * H * 0.53 + py * 9 * s.y;
+        const tw = 0.65 + 0.35 * Math.sin(t * s.sp + s.ph);
+        ctx.globalAlpha = clamp(s.a * tw, 0, 1);
+        ctx.fillStyle = s.col;
+        ctx.beginPath();
+        ctx.arc(sx, sy, s.r, 0, TAU);
+        ctx.fill();
+      }
+
+      // galaxy core glow
+      let g = ctx.createRadialGradient(cx, cy, 0, cx, cy, S * 0.9);
+      g.addColorStop(0, 'rgba(255,208,152,0.32)');
+      g.addColorStop(0.22, 'rgba(255,172,140,0.13)');
+      g.addColorStop(0.52, 'rgba(122,120,255,0.06)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, S * 0.9, 0, TAU);
+      ctx.fill();
+
+      // spiral disk
+      const ang = t * 0.035;
+      const cosA = Math.cos(ang), sinA = Math.sin(ang);
+      const tilt = 0.56, ct = Math.cos(tilt), st = Math.sin(tilt);
+      for (let i = 0; i < gal.length; i++) {
+        const p = gal[i];
+        const th = p.theta + ang;
+        const x = p.r * Math.cos(th);
+        const z = p.r * Math.sin(th);
+        const ys = p.y * ct - z * st;
+        const zd = p.y * st + z * ct;
+        const persp = 1 / (1 + zd * 0.17);
+        const sx = cx + x * S * persp;
+        const sy = cy + ys * S * persp;
+        if (sx < -8 || sx > W + 8 || sy < -8 || sy > H + 8) continue;
+        ctx.globalAlpha = clamp(p.a * (0.62 + 0.38 * persp), 0, 1);
+        ctx.fillStyle = p.col;
+        ctx.beginPath();
+        ctx.arc(sx, sy, p.size * persp * (S / 340 > 0.85 ? Math.min(1.25, S / 340) : 0.85), 0, TAU);
+        ctx.fill();
+      }
+
+      // bright nucleus bloom
+      g = ctx.createRadialGradient(cx, cy, 0, cx, cy, S * 0.24);
+      g.addColorStop(0, 'rgba(255,240,215,0.55)');
+      g.addColorStop(0.4, 'rgba(255,205,150,0.18)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, S * 0.24, 0, TAU);
+      ctx.fill();
+
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    function resize() {
+      if (!canvas.clientWidth || !canvas.clientHeight) return;
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth;
+      H = canvas.clientHeight;
+      canvas.width = Math.round(W * DPR);
+      canvas.height = Math.round(H * DPR);
+      draw(REDUCED ? 0 : performance.now() / 1000);
+    }
+
+    function loop(ts) {
+      raf = null;
+      if (!visible || document.hidden) return;
+      draw(ts / 1000);
+      raf = requestAnimationFrame(loop);
+    }
+    function ensure() {
+      if (visible && !document.hidden && !REDUCED && raf === null) raf = requestAnimationFrame(loop);
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (!visible && raf !== null) { cancelAnimationFrame(raf); raf = null; }
+        else ensure();
+      }, { threshold: 0.01 }).observe(canvas);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { if (raf !== null) { cancelAnimationFrame(raf); raf = null; } }
+      else ensure();
+    });
+    window.addEventListener('pointermove', (e) => {
+      tx = (e.clientX / window.innerWidth - 0.5) * 2;
+      ty = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+    window.addEventListener('resize', resize);
+    resize();
+    ensure();
+  })();
+
+  /* ============================================================
+     SCALE — logarithmic size explorer
+     ============================================================ */
+  (function initScale() {
+    const slider = $('#scaleSlider');
+    if (!slider) return;
+    const MIN = -35, MAX = 27, SPAN = MAX - MIN;
+
+    const LANDMARKS = [
+      { exp: Math.log10(1.616e-35), size: 1.616e-35, short: 'Planck length', name: 'Planck length',
+        note: 'The smallest length with meaning in known physics. Below it, quantum gravity should take over — and our theories stop making sense.' },
+      { exp: Math.log10(1.7e-15), size: 1.7e-15, short: 'Proton', name: 'Atomic nucleus',
+        note: 'A proton: three quarks bound by gluons. Nearly all of an atom\'s mass lives here.' },
+      { exp: Math.log10(1.06e-10), size: 1.06e-10, short: 'Atom', name: 'Hydrogen atom',
+        note: 'One proton, one electron, a cloud of probability about 0.1 nanometres across. Atoms are mostly empty space.' },
+      { exp: Math.log10(1.7), size: 1.7, short: 'Human', name: 'Human',
+        note: 'About 1.7 m tall. A person contains on the order of 10²⁷ atoms — roughly the same as the number of metres across the observable universe.' },
+      { exp: Math.log10(1.2742e7), size: 1.2742e7, short: 'Earth', name: 'Earth',
+        note: 'A rocky planet 12,742 km across, 4.54 billion years old, orbiting an ordinary star.' },
+      { exp: Math.log10(1.3927e9), size: 1.3927e9, short: 'Sun', name: 'The Sun',
+        note: 'A G-type main-sequence star, 1.39 million km across, holding 99.86% of the Solar System\'s mass.' },
+      { exp: Math.log10(9.0e12), size: 9.0e12, short: 'Neptune orbit', name: 'Solar System',
+        note: 'Neptune\'s orbit, about 30 astronomical units from the Sun. Light takes roughly 8 hours to cross it; the Oort cloud reaches far beyond.' },
+      { exp: Math.log10(4.01e16), size: 4.01e16, short: 'Proxima', name: 'Nearest star',
+        note: 'Proxima Centauri, 4.24 light-years away. The light you see tonight left it 4.24 years ago.' },
+      { exp: Math.log10(9.46e20), size: 9.46e20, short: 'Milky Way', name: 'Milky Way',
+        note: 'A barred spiral galaxy of 100–400 billion stars, about 100,000 light-years across. The Sun sits some 26,000 light-years from its centre.' },
+      { exp: Math.log10(4.9e24), size: 4.9e24, short: 'Laniakea', name: 'Laniakea Supercluster',
+        note: 'The supercluster that contains the Local Group and the Milky Way — roughly 500 million light-years across, flowing toward the Great Attractor.' },
+      { exp: Math.log10(8.8e26), size: 8.8e26, short: 'Universe', name: 'Observable universe',
+        note: 'The comoving diameter of the region whose light has had time to reach us: about 93 billion light-years. Its edge is a horizon in time, not a wall in space.' }
+    ];
+
+    const inset = $('#rulerInset');
+    const expEl = $('#scaleExp');
+    const subEl = $('#scaleSub');
+    const cardName = $('#scaleCardName');
+    const cardSize = $('#scaleCardSize');
+    const cardNote = $('#scaleCardNote');
+
+    // integer ticks
+    for (let k = MIN; k <= MAX; k++) {
+      const tick = document.createElement('span');
+      tick.className = 'tick';
+      tick.style.left = ((k - MIN) / SPAN * 100) + '%';
+      inset.appendChild(tick);
+    }
+
+    const buttons = LANDMARKS.map((lm, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lm' + (i % 2 ? ' alt' : '') + (i === 0 ? ' edge-l' : '') + (i === LANDMARKS.length - 1 ? ' edge-r' : '');
+      b.style.left = ((lm.exp - MIN) / SPAN * 100) + '%';
+      b.setAttribute('aria-label', lm.name + ', ' + sci(lm.size, 2) + ' metres');
+      b.innerHTML = '<span class="lbl">' + lm.short + '</span><span class="dot"></span>';
+      b.addEventListener('click', () => {
+        slider.value = lm.exp.toFixed(2);
+        update();
+      });
+      inset.appendChild(b);
+      return b;
+    });
+
+    function sizeLabel(exp) {
+      const e = Math.floor(exp + 1e-9);
+      const frac = exp - e;
+      if (frac < 0.006) return '10' + sup(e) + ' m';
+      const m = Math.pow(10, frac);
+      return m.toFixed(2) + ' × 10' + sup(e) + ' m';
+    }
+
+    let lastBest = -1;
+    function update() {
+      const exp = parseFloat(slider.value);
+      const d = Math.pow(10, exp);
+      expEl.textContent = sizeLabel(exp);
+      const expTxt = exp.toFixed(2).replace('-', '−');
+      subEl.innerHTML = 'log₁₀(size / 1 m) = ' + expTxt + ' &nbsp;·&nbsp; light crossing time ' + fmtDuration(d / C_LIGHT);
+
+      let best = 0, bd = Infinity;
+      for (let i = 0; i < LANDMARKS.length; i++) {
+        const dd = Math.abs(LANDMARKS[i].exp - exp);
+        if (dd < bd) { bd = dd; best = i; }
+      }
+      if (best !== lastBest) {
+        const lm = LANDMARKS[best];
+        cardName.textContent = lm.name;
+        cardSize.textContent = sci(lm.size, 2) + ' m';
+        cardNote.textContent = lm.note;
+        lastBest = best;
+      }
+      buttons.forEach((b, i) => b.classList.toggle('active', i === best));
+    }
+
+    slider.addEventListener('input', update);
+    update();
+  })();
+
+  /* ============================================================
+     HISTORY — cosmology + timeline
+     ============================================================ */
+  (function initHistory() {
+    const slider = $('#timeSlider');
+    if (!slider) return;
+
+    // --- flat LCDM integration ---
+    const H0 = 67.4 * 1000 / 3.0856775814913673e22; // s^-1
+    const OM = 0.3153, OL = 0.6847, OR = 9.2e-5, T0 = 2.72548;
+    const A_START = 1e-10;
+    const T_EARLY = A_START * A_START / (2 * H0 * Math.sqrt(OR)); // radiation-era age at a = A_START
+    const N = 6000;
+    const U_MIN = Math.log(A_START), DU = -U_MIN / N;
+    const uArr = new Float64Array(N + 1), tArr = new Float64Array(N + 1);
+    function H_of_a(a) {
+      return H0 * Math.sqrt(OR * Math.pow(a, -4) + OM * Math.pow(a, -3) + OL);
+    }
+    for (let i = 0; i <= N; i++) uArr[i] = U_MIN + i * DU;
+    tArr[0] = 0;
+    for (let i = 1; i <= N; i++) {
+      const aPrev = Math.exp(uArr[i - 1]), aCur = Math.exp(uArr[i]);
+      tArr[i] = tArr[i - 1] + 0.5 * DU * (1 / H_of_a(aPrev) + 1 / H_of_a(aCur));
+    }
+    for (let i = 0; i <= N; i++) tArr[i] += T_EARLY;
+    const AGE_SIM = tArr[N];
+
+    function aOfT(tt) {
+      if (tt <= T_EARLY) return A_START * Math.sqrt(Math.max(tt, 0) / T_EARLY);
+      if (tt >= AGE_SIM) return 1;
+      let lo = 0, hi = N;
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        if (tArr[mid] <= tt) lo = mid; else hi = mid;
+      }
+      const f = (tt - tArr[lo]) / (tArr[hi] - tArr[lo]);
+      return Math.exp(uArr[lo] + f * (uArr[hi] - uArr[lo]));
+    }
+
+    const A_MIN_VIS = aOfT(1e-43);
+    const LOG_A_MIN = Math.log10(A_MIN_VIS);
+
+    const EPOCHS = [
+      { logt: -43, short: 'Planck', title: 'Planck epoch',
+        desc: 'At 10⁻⁴³ s the universe is smaller and hotter than any laboratory can probe. Gravity and quantum mechanics should both matter — but our two theories contradict each other there, so this is where known physics stops.' },
+      { logt: -35, short: 'Inflation', title: 'Inflation',
+        desc: 'In a sliver of a second, space stretches by a factor of at least 10²⁶. The burst flattens and smooths the universe, while quantum fluctuations are stretched into the density seeds of every galaxy. What drove it is still unknown.' },
+      { logt: -11, short: 'Electroweak', title: 'Electroweak symmetry breaking',
+        desc: 'The Higgs field acquires a nonzero value and the weak and electromagnetic forces separate. Particles gain mass; the universe is a plasma of quarks, leptons, photons, W and Z bosons at around 10¹⁵ K.' },
+      { logt: -6, short: 'Hadrons', title: 'Quark soup binds into hadrons',
+        desc: 'Quarks and gluons cool and bind into protons and neutrons. Around the same era matter and antimatter annihilate in vast numbers — leaving roughly one quark in a billion without a partner.' },
+      { logt: Math.log10(180), short: 'Nucleosynthesis', title: 'Big Bang nucleosynthesis',
+        desc: 'Protons and neutrons fuse into deuterium, helium-4 and traces of lithium. Within about twenty minutes the primordial mix freezes out at roughly 75% hydrogen and 25% helium by mass — the abundances we still observe in the oldest stars.' },
+      { logt: Math.log10(380000 * YEAR), short: 'Recombination', title: 'Recombination and the CMB',
+        desc: 'Electrons bind to nuclei and the universe becomes neutral and transparent. Photons stream free for the first time: the Cosmic Microwave Background. Its one-part-in-100,000 temperature ripples encode the density seeds of all later structure.' },
+      { logt: Math.log10(1.5e8 * YEAR), short: 'Cosmic dawn', title: 'Cosmic dawn',
+        desc: 'Gravity pulls dark-matter halos together and the first stars ignite. Their ultraviolet light reionizes the surrounding gas and forges the first heavy elements. The dark ages end.' },
+      { logt: Math.log10(1e9 * YEAR), short: 'Galaxies', title: 'Galaxies take shape',
+        desc: 'Gas streams into growing dark-matter halos; galaxies merge and settle into disks and ellipticals. Star formation keeps climbing toward its peak a few billion years later.' },
+      { logt: Math.log10(AGE_SIM), short: 'Today', title: 'Today',
+        desc: 'Dark energy dominates the energy budget and the expansion is accelerating. On one ordinary planet around one ordinary star, the universe has become complex enough to measure its own age and composition.' }
+    ];
+    const LAST = EPOCHS.length - 1;
+
+    const epochNum = $('#epochNum');
+    const epochTitle = $('#epochTitle');
+    const epochDesc = $('#epochDesc');
+    const roTime = $('#roTime');
+    const roTemp = $('#roTemp');
+    const roZ = $('#roZ');
+    const prevBtn = $('#prevEpoch');
+    const nextBtn = $('#nextEpoch');
+    const epInset = $('#epInset');
+
+    const epButtons = EPOCHS.map((ep, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ep' + (i % 2 ? ' alt' : '') + (i === 0 ? ' edge-l' : '') + (i === LAST ? ' edge-r' : '');
+      b.style.left = (i / LAST * 100) + '%';
+      b.setAttribute('aria-label', ep.title);
+      b.innerHTML = '<span class="lbl">' + ep.short + '</span><span class="dot"></span>';
+      b.addEventListener('click', () => animateTo(i));
+      epInset.appendChild(b);
+      return b;
+    });
+
+    // --- canvas ---
+    const canvas = $('#timeCanvas');
+    const ctx = canvas.getContext('2d');
+    let tw = 0, th = 0, tDPR = 1;
+    const parts = [];
+    const STAR_COLS = ['207,224,255', '255,244,214', '255,214,170', '188,210,255', '255,230,200'];
+    for (let i = 0; i < 400; i++) {
+      parts.push({
+        ang: Math.random() * TAU,
+        rad: Math.sqrt(Math.random()) * 0.97,
+        size: 0.6 + Math.random() * 1.5,
+        ph: Math.random() * TAU,
+        sp: 0.6 + Math.random() * 1.6,
+        base: 0.35 + Math.random() * 0.65,
+        col: STAR_COLS[Math.floor(Math.random() * STAR_COLS.length)],
+        big: Math.random() < 0.12
+      });
+    }
+
+    let state = { a: 1, T: T0, logt: Math.log10(AGE_SIM) };
+
+    function drawTime(nowSec) {
+      if (!tw || !th) return;
+      ctx.setTransform(tDPR, 0, 0, tDPR, 0, 0);
+      ctx.clearRect(0, 0, tw, th);
+
+      const a = state.a, T = state.T, logt = state.logt;
+      const cx = tw / 2, cy = th / 2;
+      const loga = Math.log10(Math.max(a, 1e-40));
+      const p = clamp((loga - LOG_A_MIN) / (0 - LOG_A_MIN), 0, 1);
+      const expand = 0.08 + 0.92 * p;
+      const rx = tw * 0.43, ry = th * 0.41;
+      const logT = Math.log10(Math.max(T, 1));
+      const heatVal = clamp((logT - Math.log10(2900)) / 6, 0, 1);
+      const starVis = smooth(15.35, 16.5, logt);
+
+      ctx.globalCompositeOperation = 'lighter';
+
+      // hot plasma glow
+      if (heatVal > 0.005) {
+        const R = Math.max(tw, th) * 0.78 * (0.10 + 0.90 * p);
+        const hot = clamp((logT - 3.5) / 6.5, 0, 1);
+        const mix3 = (a, b) => Math.round(lerp(a, b, hot));
+        // warm orange plasma when cooler, blue-white when hotter
+        const r1 = mix3(255, 200), g1 = mix3(160, 224), b1 = mix3(96, 255);
+        const r2 = mix3(255, 112), g2 = mix3(108, 152), b2 = mix3(62, 255);
+        const r3 = mix3(178, 48), g3 = mix3(62, 70), b3 = mix3(36, 196);
+        const gm = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(R, 1));
+        gm.addColorStop(0, 'rgba(' + r1 + ',' + g1 + ',' + b1 + ',' + (0.92 * heatVal) + ')');
+        gm.addColorStop(0.30, 'rgba(' + r2 + ',' + g2 + ',' + b2 + ',' + (0.52 * heatVal) + ')');
+        gm.addColorStop(0.68, 'rgba(' + r3 + ',' + g3 + ',' + b3 + ',' + (0.16 * heatVal) + ')');
+        gm.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = gm;
+        ctx.fillRect(0, 0, tw, th);
+      }
+
+      // recombination flash ring
+      const flash = Math.exp(-Math.pow((logT - 3.467) / 0.20, 2));
+      if (flash > 0.02) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,204,150,' + (0.55 * flash) + ')';
+        ctx.lineWidth = 1 + 1.6 * flash;
+        ctx.shadowColor = 'rgba(255,178,118,0.85)';
+        ctx.shadowBlur = 22 * flash;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, Math.max(1, rx * expand) + 4, Math.max(1, ry * expand) + 4, 0, 0, TAU);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // matter / star particles
+      for (let i = 0; i < parts.length; i++) {
+        const q = parts[i];
+        const x = cx + Math.cos(q.ang) * q.rad * rx * expand;
+        const y = cy + Math.sin(q.ang) * q.rad * ry * expand;
+        const twk = 0.78 + 0.22 * Math.sin(nowSec * q.sp + q.ph);
+        if (heatVal > 0.01) {
+          ctx.globalAlpha = clamp(0.30 * heatVal * (0.55 + 0.45 * twk), 0, 1);
+          ctx.fillStyle = 'rgb(226,236,255)';
+          ctx.beginPath();
+          ctx.arc(x, y, q.size * 0.9, 0, TAU);
+          ctx.fill();
+        }
+        if (starVis > 0.01) {
+          const al = clamp(starVis * q.base * twk, 0, 1);
+          ctx.globalAlpha = al;
+          ctx.fillStyle = 'rgb(' + q.col + ')';
+          ctx.beginPath();
+          ctx.arc(x, y, q.size, 0, TAU);
+          ctx.fill();
+          if (q.big) {
+            ctx.globalAlpha = al * 0.22;
+            ctx.beginPath();
+            ctx.arc(x, y, q.size * 2.6, 0, TAU);
+            ctx.fill();
+          }
+        }
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    let tVisible = false, tRaf = null;
+    function tLoop(ts) {
+      tRaf = null;
+      if (!tVisible || document.hidden) return;
+      drawTime(ts / 1000);
+      tRaf = requestAnimationFrame(tLoop);
+    }
+    function tEnsure() {
+      if (tVisible && !document.hidden && !REDUCED && tRaf === null) tRaf = requestAnimationFrame(tLoop);
+    }
+    function resizeTime() {
+      if (!canvas.clientWidth || !canvas.clientHeight) return;
+      tDPR = Math.min(window.devicePixelRatio || 1, 2);
+      tw = canvas.clientWidth;
+      th = canvas.clientHeight;
+      canvas.width = Math.round(tw * tDPR);
+      canvas.height = Math.round(th * tDPR);
+      drawTime(REDUCED ? 0 : performance.now() / 1000);
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        tVisible = entries[0].isIntersecting;
+        if (!tVisible && tRaf !== null) { cancelAnimationFrame(tRaf); tRaf = null; }
+        else tEnsure();
+      }, { threshold: 0.05 }).observe(canvas);
+    } else { tVisible = true; }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { if (tRaf !== null) { cancelAnimationFrame(tRaf); tRaf = null; } }
+      else tEnsure();
+    });
+    if ('ResizeObserver' in window) new ResizeObserver(resizeTime).observe(canvas);
+    window.addEventListener('resize', resizeTime);
+
+    // --- readouts + slider ---
+    let lastEp = -1;
+    function updateTimeline() {
+      const s = parseFloat(slider.value);
+      const idx = Math.min(LAST, Math.floor(s + 1e-6));
+      const frac = clamp(s - idx, 0, 1);
+      const nextLog = idx < LAST ? EPOCHS[idx + 1].logt : EPOCHS[idx].logt;
+      const logt = EPOCHS[idx].logt + frac * (nextLog - EPOCHS[idx].logt);
+
+      let tt, a;
+      if (s >= LAST - 1e-6) { tt = AGE_SIM; a = 1; }
+      else { tt = Math.pow(10, logt); a = aOfT(tt); }
+      const T = T0 / a;
+      const z = Math.max(0, 1 / a - 1);
+      state = { a: a, T: T, logt: logt };
+
+      roTime.textContent = fmtTime(tt);
+      roTemp.textContent = fmtTemp(T);
+      roZ.textContent = fmtZ(z);
+
+      if (idx !== lastEp) {
+        const ep = EPOCHS[idx];
+        epochNum.textContent = 'Epoch ' + String(idx + 1).padStart(2, '0') + ' / ' + String(EPOCHS.length).padStart(2, '0');
+        epochTitle.textContent = ep.title;
+        epochDesc.textContent = ep.desc;
+        lastEp = idx;
+      }
+      epButtons.forEach((b, i) => b.classList.toggle('active', i === idx));
+      prevBtn.disabled = s <= 1e-3;
+      nextBtn.disabled = s >= LAST - 1e-3;
+
+      if (!tVisible || REDUCED) drawTime(REDUCED ? 0 : performance.now() / 1000);
+    }
+
+    let animId = null;
+    function animateTo(target) {
+      const tgt = clamp(target, 0, LAST);
+      if (animId !== null) { cancelAnimationFrame(animId); animId = null; }
+      if (REDUCED) { slider.value = tgt; updateTimeline(); return; }
+      const from = parseFloat(slider.value);
+      if (Math.abs(from - tgt) < 0.002) { slider.value = tgt; updateTimeline(); return; }
+      const start = performance.now();
+      const dur = Math.min(900, 320 + 220 * Math.abs(tgt - from));
+      function step(now) {
+        const k = clamp((now - start) / dur, 0, 1);
+        const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        slider.value = from + (tgt - from) * e;
+        updateTimeline();
+        if (k < 1) animId = requestAnimationFrame(step);
+        else animId = null;
+      }
+      animId = requestAnimationFrame(step);
+    }
+
+    prevBtn.addEventListener('click', () => {
+      const s = parseFloat(slider.value);
+      animateTo(Math.max(0, Math.ceil(s - 0.001) - 1));
+    });
+    nextBtn.addEventListener('click', () => {
+      const s = parseFloat(slider.value);
+      animateTo(Math.min(LAST, Math.floor(s + 0.001) + 1));
+    });
+    slider.addEventListener('input', () => {
+      if (animId !== null) { cancelAnimationFrame(animId); animId = null; }
+      updateTimeline();
+    });
+
+    resizeTime();
+    updateTimeline();
+    tEnsure();
+  })();
+
+  /* ============================================================
+     COMPOSITION — doughnut chart
+     ============================================================ */
+  (function initDonut() {
+    const g = $('#donutSegs');
+    if (!g) return;
+    const COMP = [
+      { name: 'Dark energy', pct: 68.47, color: '#8a7dff', short: 'Dark energy' },
+      { name: 'Dark matter', pct: 26.45, color: '#4da3ff', short: 'Dark matter' },
+      { name: 'Ordinary matter', pct: 4.93, color: '#ffc46b', short: 'Ordinary matter' },
+      { name: 'Neutrinos & light', pct: 0.15, color: '#ff7a90', short: 'Neutrinos & light' }
+    ];
+    const R = 86, C = TAU * R, GAP = 1.4;
+    const NS = 'http://www.w3.org/2000/svg';
+    let cum = 0;
+    const segs = COMP.map((c, i) => {
+      const raw = c.pct / 100 * C;
+      const len = i === COMP.length - 1 ? raw : Math.max(0.8, raw - GAP);
+      const el = document.createElementNS(NS, 'circle');
+      el.setAttribute('cx', '120');
+      el.setAttribute('cy', '120');
+      el.setAttribute('r', String(R));
+      el.setAttribute('fill', 'none');
+      el.setAttribute('stroke', c.color);
+      el.setAttribute('stroke-width', '24');
+      el.setAttribute('stroke-dashoffset', String(-cum * C));
+      el.setAttribute('stroke-dasharray', '0 ' + C);
+      el.style.transition = 'stroke-dasharray 1.25s cubic-bezier(.22,.7,.2,1) ' + (i * 0.14) + 's, stroke-width .3s ease, opacity .3s ease';
+      el.style.cursor = 'pointer';
+      el.dataset.i = String(i);
+      g.appendChild(el);
+      cum += c.pct / 100;
+      return { el: el, len: len, raw: raw };
+    });
+
+    const legend = $$('#legend .leg');
+    const big = $('#donutBig');
+    const small = $('#donutSmall');
+
+    function setHover(i) {
+      segs.forEach((s, j) => {
+        s.el.style.opacity = (i === null || j === i) ? '1' : '0.28';
+        s.el.style.strokeWidth = (j === i) ? '31' : '24';
+      });
+      if (i === null) {
+        big.textContent = '100%';
+        small.textContent = 'of the cosmic energy budget';
+      } else {
+        big.textContent = COMP[i].pct.toFixed(2) + '%';
+        small.textContent = COMP[i].short;
+      }
+    }
+
+    legend.forEach((leg) => {
+      const i = parseInt(leg.dataset.i, 10);
+      leg.addEventListener('mouseenter', () => setHover(i));
+      leg.addEventListener('mouseleave', () => setHover(null));
+      leg.addEventListener('focusin', () => setHover(i));
+      leg.addEventListener('focusout', () => setHover(null));
+    });
+    segs.forEach((s, i) => {
+      s.el.addEventListener('mouseenter', () => setHover(i));
+      s.el.addEventListener('mouseleave', () => setHover(null));
+    });
+
+    function animateIn() {
+      segs.forEach((s) => {
+        s.el.style.strokeDasharray = s.len + ' ' + C;
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) { animateIn(); io.disconnect(); }
+      }, { threshold: 0.3 });
+      io.observe(g.ownerSVGElement);
+    } else {
+      animateIn();
+    }
+  })();
+})();
+</script>
+</body>
+</html>
