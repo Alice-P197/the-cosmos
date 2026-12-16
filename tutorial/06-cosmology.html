@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Chapter 6: cosmology — the Friedmann equation, the expanding scale factor, redshift versus lookback time and distance in ΛCDM, and the hot Big Bang.">
+<title>06 · Cosmology — Astrophysics Tutorial</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffcf87'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%238a7dff' stroke-width='2' stroke-dasharray='4 7'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="t-nav" id="tnav" aria-label="Tutorial">
+  <a class="t-brand" href="./"><span class="glyph" aria-hidden="true">✦</span> The Cosmos <small>Tutorial</small></a>
+  <div class="t-links">
+    <a href="./">All chapters</a>
+    <a href="../" class="hide-sm">Field guide ↗</a>
+  </div>
+</nav>
+
+<header class="ch-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="./">Tutorial</a><span class="sep">/</span><span class="now">Chapter 06</span><span class="sep">/</span><span>Cosmology</span></div>
+    <h1>Cosmology: the universe <em>as a whole</em></h1>
+    <p class="ch-lede">On the largest scales the universe is astonishingly simple: the same stuff, in the same proportions, expanding at the same rate in every direction. One equation describes how that expansion unfolds — and it predicts the history of everything from the first second to today.</p>
+    <div class="ch-meta">
+      <span><b>Level</b> · first-year friendly</span>
+      <span><b>Time</b> · ~24 min</span>
+      <span><b>Interactive</b> · Redshift distance explorer</span>
+      <span><b>Exercises</b> · 5 with solutions</span>
+    </div>
+    <div class="objectives">
+      <b>By the end you can</b>
+      <ul>
+        <li>Explain what the scale factor and cosmological redshift mean, and how the Friedmann equation governs expansion.</li>
+        <li>Describe how radiation, matter and dark energy each scale with the expansion.</li>
+        <li>Use redshift to find lookback time, age and comoving distance, and explain why they differ.</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap chapter-layout">
+  <article class="prose">
+
+    <h2 id="expanding">An expanding spacetime</h2>
+    <p>At scales larger than a few hundred megaparsecs, the distribution of matter looks statistically the same everywhere and in every direction. This <strong>cosmological principle</strong> — homogeneity and isotropy on the largest scales — is the founding assumption of modern cosmology, and it is tested to remarkable precision by the cosmic microwave background and by wide galaxy surveys.</p>
+    <p>A universe that is the same everywhere cannot have a centre or an edge: an observer in any galaxy sees the same large-scale picture. To describe its evolution, introduce the <strong>scale factor</strong> <em>a</em>(<em>t</em>), normalised so that <em>a</em> = 1 today. The proper distance between two distant galaxies, both at rest with respect to the cosmic expansion (comoving), grows in proportion to <em>a</em>(<em>t</em>). Distances do not grow because galaxies are flying through space; space itself stretches between them.</p>
+    <p>Light travelling through expanding space stretches with it. If a photon was emitted when the scale factor was <em>a</em>, its wavelength is stretched by a factor 1/<em>a</em> by the time we receive it, so the cosmological redshift is simply</p>
+    <div class="equation">
+      <div class="eq-label">Cosmological redshift and the scale factor</div>
+      1 + z = <span class="frac"><span>a<sub>0</sub></span><span>a</span></span> = <span class="frac"><span>λ<sub>obs</sub></span><span>λ<sub>emit</sub></span></span> &nbsp;&nbsp;with a<sub>0</sub> = 1 today
+    </div>
+    <p>A galaxy at <em>z</em> = 1 emitted the light we see when the universe was half its present size. The same relation applies to the temperature of the cosmic microwave background: photons that were released at about 3,000 K when <em>a</em> ≈ 1/1100 have cooled to 2.725 K today, and the whole blackbody spectrum is stretched and cooled together.</p>
+
+    <h2 id="friedmann">The Friedmann equation</h2>
+    <p>Alexander Friedmann wrote down the evolution equation for a homogeneous, isotropic universe in 1922, five years before Hubble's observations. It follows from Einstein's field equations for a uniform perfect fluid:</p>
+    <div class="equation">
+      <div class="eq-label">Friedmann equation</div>
+      (ȧ / a)² = <span class="frac"><span>8πG</span><span>3</span></span> ρ − <span class="frac"><span>k c<sup>2</sup></span><span>a<sup>2</sup></span></span> + <span class="frac"><span>Λ c<sup>2</sup></span><span>3</span></span>
+    </div>
+    <p>The left side is the square of the expansion rate, <em>H</em> = ȧ/<em>a</em>, the Hubble parameter. On the right, ρ is the total energy density, the second term is the effect of spatial curvature <em>k</em> (zero for a flat universe), and Λ is the cosmological constant. Different components of the universe dilute at different rates as space expands:</p>
+    <ul>
+      <li><strong>Radiation</strong> (photons and relativistic neutrinos): energy density ρ<sub>r</sub> ∝ <em>a</em><sup>−4</sup>. The number density falls as <em>a</em><sup>−3</sup>, and each photon is redshifted, losing energy proportional to 1/<em>a</em>.</li>
+      <li><strong>Matter</strong> (dark and ordinary, once non-relativistic): mass energy is conserved, while volume grows as <em>a</em>³, so ρ<sub>m</sub> ∝ <em>a</em><sup>−3</sup>.</li>
+      <li><strong>Dark energy</strong> (a cosmological constant): energy density stays constant, ρ<sub>Λ</sub> = constant. Its gravitational effect is repulsive, so its relative importance grows as the universe expands.</li>
+    </ul>
+    <p>It is convenient to measure each density in units of the <strong>critical density</strong> ρ<sub>c</sub> = 3<em>H</em><sub>0</sub>²/(8π<em>G</em>), the density that would make the universe flat with no Λ. The fractional densities Ω<sub>i</sub> = ρ<sub>i</sub>/ρ<sub>c</sub> then satisfy Ω<sub>m</sub> + Ω<sub>Λ</sub> + Ω<sub>r</sub> = 1 for a flat universe. The Planck 2018 CMB measurements give</p>
+    <div class="equation">
+      <div class="eq-label">Planck 2018 flat ΛCDM parameters</div>
+      Ω<sub>m</sub> ≈ 0.3153, &nbsp; Ω<sub>Λ</sub> ≈ 0.6847, &nbsp; Ω<sub>r</sub> ≈ 9.2 × 10<sup>−5</sup>, &nbsp; H<sub>0</sub> ≈ 67.4 km s<sup>−1</sup> Mpc<sup>−1</sup>
+    </div>
+    <p>The sum is 1.0001 — flat to better than the measurement errors of about 0.007. The present-day Hubble constant corresponds to an expansion timescale 1/<em>H</em><sub>0</sub> ≈ 14.5 Gyr; the actual age of the universe is slightly shorter, 13.79 Gyr, because the expansion was faster in the past when matter dominated.</p>
+
+    <h2 id="history">Reading expansion as history</h2>
+    <p>Those scaling laws let us divide cosmic history into eras.</p>
+    <ul>
+      <li><strong>Radiation era</strong> (<em>a</em> very small, first ~50,000 years): radiation dominates, and <em>a</em> ∝ <em>t</em><sup>1/2</sup>. Temperature falls as <em>T</em> ∝ 1/<em>a</em> ∝ <em>t</em><sup>−1/2</sup>.</li>
+      <li><strong>Matter era</strong> (roughly 50,000 years to a few billion years): matter dominates, and <em>a</em> ∝ <em>t</em><sup>2/3</sup>. Structure grows: the first stars ignite around 100–200 million years, galaxies assemble by a billion years.</li>
+      <li><strong>Dark-energy era</strong> (recent billions of years): Λ takes over, expansion accelerates, and <em>a</em> grows roughly exponentially with a rate approaching √Ω<sub>Λ</sub><em>H</em><sub>0</sub>. Supernova observations in 1998 revealed this acceleration, which was a profound surprise.</li>
+    </ul>
+    <p>At 380,000 years the universe cooled to about 3,000 K and electrons combined with nuclei into neutral atoms. Photons stopped scattering off free electrons and streamed freely: the universe became transparent, releasing the <strong>cosmic microwave background</strong>. That radiation has stretched with the expansion and now arrives from every direction as a 2.725 K blackbody, with tiny temperature ripples of about one part in 100,000 that are the gravitational seeds of every galaxy.</p>
+
+    <figure class="widget" id="z-widget">
+      <div class="widget-head">
+        <div class="w-title">Redshift distance explorer</div>
+        <div class="w-tag">Interactive · what does a redshift mean?</div>
+      </div>
+      <div class="w-stage stretch"><canvas id="zCanvas" aria-label="Spectrum strip showing the observed wavelength of the hydrogen-alpha line at the selected redshift"></canvas></div>
+      <div class="w-controls">
+        <div class="w-row">
+          <span class="w-label">Redshift z</span>
+          <input class="range" type="range" id="zSlider" min="0" max="10" step="0.01" value="1" aria-label="Redshift from 0 to 10">
+          <span class="w-val" id="zVal">z = 1.00</span>
+        </div>
+        <div class="w-presets" id="zPresets">
+          <button type="button" class="chip" data-z="0.1">z = 0.1</button>
+          <button type="button" class="chip" data-z="0.5">z = 0.5</button>
+          <button type="button" class="chip active" data-z="1">z = 1</button>
+          <button type="button" class="chip" data-z="2">z = 2</button>
+          <button type="button" class="chip" data-z="5">z = 5</button>
+          <button type="button" class="chip" data-z="10">z = 10</button>
+        </div>
+      </div>
+      <div class="w-readouts">
+        <div class="ro-card"><span class="k">Lookback time</span><span class="v" id="roLook">—</span></div>
+        <div class="ro-card"><span class="k">Age of universe then</span><span class="v" id="roAge">—</span></div>
+        <div class="ro-card"><span class="k">Comoving distance today</span><span class="v" id="roDC">—</span></div>
+        <div class="ro-card"><span class="k">Observed Hα line</span><span class="v" id="roWave">—</span></div>
+      </div>
+      <figcaption class="w-caption">A strip of the spectrum on a logarithmic wavelength axis from 300 nm to 10,000 nm. The hydrogen Hα line at rest wavelength 656.3 nm is marked; drag the slider and watch it slide from visible light into the infrared as z grows. Distances from numerical integration of the flat-ΛCDM Friedmann equation with the parameters in the text.</figcaption>
+    </figure>
+
+    <div class="callout key">
+      <span class="label">Two distances, not one</span>
+      <p>At <em>z</em> = 1, light has been travelling for 7.95 Gyr, so the galaxy is seen as it was 7.95 Gyr ago — when the universe was 5.84 Gyr old. But the space between us and that galaxy has stretched since the light left, so its present-day <strong>comoving distance</strong> is 11.09 Gly, not 7.95 Gly. The <strong>luminosity distance</strong>, which appears in the inverse-square law for observed brightness, is larger still: (1 + <em>z</em>) × 11.09 = 22.2 Gly. Always ask which distance a statement is using.</p>
+    </div>
+
+    <h2 id="hotbig">The hot Big Bang</h2>
+    <p>Running the expansion backward, the universe was hotter, denser and more uniform in the past. At <em>z</em> ≈ 1100 and 380,000 years it was a ~3,000 K plasma; at 3 minutes, nuclei fused into hydrogen, helium and traces of lithium (Big Bang nucleosynthesis); at 10<sup>−43</sup> s, the scale factor reaches the point where quantum-gravity effects should matter and our extrapolation stops.</p>
+    <p>The theory makes a prediction that was dramatically confirmed in 1964–65: a relic blackbody radiation filling the universe. The COBE satellite showed that its spectrum is a perfect blackbody at 2.725 K to extraordinary precision, and its tiny ripples (one part in 10<sup>5</sup>) have been mapped by WMAP and Planck. The positions and heights of the acoustic peaks in the angular power spectrum measure the geometry, baryon density, dark-matter density and age of the universe to percent precision.</p>
+    <p>Two puzzles remain in the standard Big Bang picture. Why is the universe so remarkably uniform and spatially flat? The theory of <strong>cosmic inflation</strong> proposes that a brief burst of exponential expansion in the first tiny fraction of a second stretched a tiny smooth patch to cosmic size and stretched quantum fluctuations into the density seeds of galaxies. Inflation is highly successful phenomenologically but its underlying mechanism is unknown — a theme for the next section.</p>
+
+    <div class="callout warn">
+      <span class="label">Where the model breaks</span>
+      <p>The Friedmann equation assumes homogeneity, isotropy and general relativity on all scales; it says nothing about what set the initial conditions, why <em>a</em> started so small, or what happens at <em>a</em> → 0. The earliest epoch is not described by the model at all: general relativity itself breaks down near the Planck scale, and a quantum theory of gravity is needed. Even at late times, the model is a fit to data with parameters whose physical nature — dark matter, dark energy, the inflaton — is not understood.</p>
+    </div>
+
+    <h2 id="unknowns">What we still don't know</h2>
+    <p>The ΛCDM model fits an enormous range of observations with a handful of parameters, but its foundations are unexplained. Dark energy — 68.5% of the budget — is consistent with a cosmological constant, yet particle physics has no accepted explanation for why the vacuum energy should be so small but not zero, or whether dark energy is truly constant or slowly evolving. Dark matter is required by the data but has never been directly detected. Inflation describes what expansion would have done but not what caused it.</p>
+    <p>There is also a persistent discrepancy in the expansion rate: the CMB gives H<sub>0</sub> = 67.4 ± 0.5 km/s/Mpc, while local distance-ladder measurements give about 73.0 ± 1.0 km/s/Mpc. The ~4–5σ difference, the <strong>Hubble tension</strong>, may be a sign of new physics beyond ΛCDM or a hidden systematic in one of the measurements. Either outcome will teach us something fundamental.</p>
+
+    <section class="exercises">
+      <h2 class="no-num">Exercises</h2>
+      <ol class="ex-list">
+        <li class="ex">
+          <p class="q">A galaxy is observed at redshift z = 1. What was the scale factor when its light was emitted? What was the temperature of the cosmic microwave background then? If the galaxy emitted a 500 nm photon, at what wavelength is it observed?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>a = 1/(1+z) = 1/2 = <strong>0.5</strong>.</p>
+            <p>T ∝ 1/a, so T = 2.725 × 2 ≈ <strong>5.45 K</strong>.</p>
+            <p>The photon's wavelength is stretched by 1 + z = 2, so it arrives at 500 × 2 = <strong>1,000 nm</strong>, in the near-infrared.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">In a flat matter-only universe with H<sub>0</sub> = 67.4 km/s/Mpc (1/H<sub>0</sub> = 14.5 Gyr), the age is t<sub>0</sub> = 2/(3H<sub>0</sub>). What is that age? At what time was the scale factor a = 0.5 in such a universe (use a ∝ t<sup>2/3</sup>)?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>t<sub>0</sub> = (2/3) × 14.5 Gyr = <strong>9.67 Gyr</strong>.</p>
+            <p>a ∝ t<sup>2/3</sup> gives t = t<sub>0</sub> a<sup>3/2</sup> = 9.67 × 0.5<sup>1.5</sup> = 9.67 × 0.3536 ≈ <strong>3.42 Gyr</strong>.</p>
+            <p>In our actual ΛCDM universe, a = 0.5 occurs at about 5.8 Gyr (z = 1): dark energy made the expansion slower in the past relative to a matter-only model with the same present H<sub>0</sub>, so the universe took longer to reach the same size.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">Radiation and matter scale as a<sup>−4</sup> and a<sup>−3</sup>. Using Ω<sub>m</sub> = 0.3153 and Ω<sub>r</sub> = 9.2 × 10<sup>−5</sup>, estimate the redshift z<sub>eq</sub> at which their densities were equal. At recombination (z ≈ 1100), which component dominated, and by roughly how much?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>Setting ρ<sub>r</sub> = ρ<sub>m</sub> gives (1 + z<sub>eq</sub>) = Ω<sub>m</sub>/Ω<sub>r</sub> = 0.3153 / 9.2 × 10<sup>−5</sup> ≈ 3,427, so <strong>z<sub>eq</sub> ≈ 3,426</strong>.</p>
+            <p>At z ≈ 1100, the ratio of matter to radiation density is (1 + z<sub>eq</sub>)/(1 + z) ≈ 3427/1101 ≈ 3.1. Matter dominated by a factor of about <strong>three</strong> at recombination — radiation–matter equality happened earlier, at about 50,000 years.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">Sum the Planck density parameters: Ω<sub>Λ</sub> = 0.6847, Ω<sub>m</sub> = 0.3153, Ω<sub>r</sub> = 9.2 × 10<sup>−5</sup>. What does the result tell you about the spatial geometry of the universe, and how precisely is that known?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>Sum = 0.6847 + 0.3153 + 0.000092 = <strong>1.00009</strong>.</p>
+            <p>For a flat universe with no curvature term, the densities must sum to exactly 1. The measured sum is consistent with 1 to better than 0.1% (the dominant uncertainty on Ω<sub>m</sub> and Ω<sub>Λ</sub> is about ±0.007 each). The universe is spatially flat to within the precision of the data.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">Olbers' paradox asks why the night sky is dark if the universe contains countless stars. Give two features of the expanding Big Bang model that resolve it.</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>First, the universe has a finite age (13.8 Gyr): we can only receive light from within a finite horizon, so there is no infinite shell of stars in every direction. Second, the expansion redshifts distant starlight — reducing both the energy of each photon (by 1 + z) and the rate at which photons arrive (by another 1 + z) — so light from very distant sources is dramatically dimmed. The cumulative starlight is small; the sky is instead filled by the much cooler 2.725 K cosmic microwave background.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="sources">
+      <h3>Sources &amp; further reading</h3>
+      <ul>
+        <li><b>Planck Collaboration (2020), <i>Planck 2018 results I &amp; VI</i></b> — cosmological parameters and the CMB power spectrum.</li>
+        <li><b>OpenStax, <i>Astronomy 2e</i></b> — chapters on the Big Bang, cosmic microwave background and cosmology.</li>
+        <li><b>Dodelson &amp; Schmidt, <i>Modern Cosmology</i> (2nd ed.)</b> — a graduate-level derivation of the Friedmann equation and cosmological perturbation theory.</li>
+        <li><b>Riess et al. (1998), <i>AJ</i> 116, 1009</b>; <b>Perlmutter et al. (1999), <i>ApJ</i> 517, 565</b> — discovery of the accelerating expansion.</li>
+        <li><b>Fixsen (2009), <i>ApJ</i> 707, 916</b> — the CMB blackbody temperature, 2.72548 ± 0.00057 K.</li>
+      </ul>
+    </section>
+
+  </article>
+
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <ol id="tocList"></ol>
+    <div class="toc-extra">Chapter 06 of 07<br>Next: how we observe</div>
+  </aside>
+</main>
+
+<nav class="chapter-nav wrap" aria-label="Chapter navigation">
+  <a class="ch-nav-card" href="05-galaxies.html">
+    <div class="k">← Chapter 05</div>
+    <div class="t">Galaxies &amp; dark matter</div>
+    <span class="s">Flat rotation curves and the invisible halo</span>
+  </a>
+  <a class="ch-nav-card next" href="07-observing.html">
+    <div class="k">Chapter 07 →</div>
+    <div class="t">How we actually observe</div>
+    <span class="s">Telescopes, diffraction limits, magnitudes and noise</span>
+  </a>
+</nav>
+
+<footer class="t-footer">
+  <div class="wrap">
+    <p>Astrophysics Tutorial · a companion to <a href="../">The Cosmos</a>. Everything on this page runs locally in your browser — no libraries, no network requests.</p>
+    <p><a href="#top">Back to the top ↑</a></p>
+  </div>
+</footer>
+
+<script src="tutorial.js"></script>
+<script>
+(function () {
+  'use strict';
+  var canvas = document.getElementById('zCanvas');
+  var ctx = canvas.getContext('2d');
+  var slider = document.getElementById('zSlider');
+  var zVal = document.getElementById('zVal');
+  var roLook = document.getElementById('roLook');
+  var roAge = document.getElementById('roAge');
+  var roDC = document.getElementById('roDC');
+  var roWave = document.getElementById('roWave');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#zPresets .chip'));
+
+  var OM = 0.3153, OL = 0.6847, OR = 9.2e-5;
+  var DH_GLY = 14.507; // c / H0 in Gly (and in Gyr)
+  var AGE0 = 13.787;
+  var H_ALPHA = 656.3; // nm
+
+  function integrate(z) {
+    var n = 400, h = z / n, dc = 0, tl = 0;
+    for (var i = 0; i <= n; i++) {
+      var zz = i * h;
+      var w = (i === 0 || i === n) ? 1 : (i % 2 ? 4 : 2);
+      var E = Math.sqrt(OM * Math.pow(1 + zz, 3) + OL + OR * Math.pow(1 + zz, 4));
+      dc += w / E;
+      tl += w / ((1 + zz) * E);
+    }
+    dc *= h / 3; tl *= h / 3;
+    return { dcGly: dc * DH_GLY, tlGyr: tl * DH_GLY };
+  }
+
+  function wlRGB(nm) {
+    if (nm < 380) return [48, 34, 92];
+    if (nm > 750) {
+      var t = Math.min(1, Math.log(nm / 750) / Math.log(10000 / 750));
+      return [Math.round(96 - 44 * t), Math.round(28 - 9 * t), Math.round(24 + 4 * t)];
+    }
+    var stops = [
+      [380, [126, 62, 222]],
+      [440, [64, 92, 255]],
+      [490, [42, 200, 232]],
+      [530, [96, 228, 126]],
+      [575, [250, 236, 86]],
+      [610, [255, 160, 54]],
+      [665, [255, 72, 52]],
+      [750, [176, 24, 34]]
+    ];
+    for (var i = 0; i < stops.length - 1; i++) {
+      if (nm >= stops[i][0] && nm <= stops[i + 1][0]) {
+        var f = (nm - stops[i][0]) / (stops[i + 1][0] - stops[i][0]);
+        var a = stops[i][1], b = stops[i + 1][1];
+        return [Math.round(a[0] + (b[0] - a[0]) * f), Math.round(a[1] + (b[1] - a[1]) * f), Math.round(a[2] + (b[2] - a[2]) * f)];
+      }
+    }
+    return [200, 200, 200];
+  }
+
+  var W = 0, H = 0, DPR = 1;
+  function resize() {
+    if (!canvas.clientWidth || !canvas.clientHeight) return;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    draw();
+  }
+
+  function draw() {
+    if (!W || !H) return;
+    var z = parseFloat(slider.value);
+    var res = integrate(z);
+    var lam = H_ALPHA * (1 + z);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    var L = 20, R = 20;
+    var pw = W - L - R;
+    var lo = Math.log10(300), hi = Math.log10(10000);
+    var X = function (nm) { return L + (Math.log10(nm) - lo) / (hi - lo) * pw; };
+    var top = 50, stripH = Math.max(34, Math.min(46, H * 0.3));
+
+    // strip drawn column by column
+    for (var px = 0; px < pw; px++) {
+      var lx = lo + (hi - lo) * (px + 0.5) / pw;
+      var nm = Math.pow(10, lx);
+      var rgb = wlRGB(nm);
+      ctx.fillStyle = 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
+      ctx.fillRect(L + px, top, 1.2, stripH);
+    }
+    // dim outside the strip borders
+    ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(L + 0.5, top + 0.5, pw - 1, stripH - 1);
+
+    ctx.font = '10px ui-monospace, Consolas, monospace';
+    // ticks
+    var ticks = [300, 500, 1000, 3000, 10000];
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (var t = 0; t < ticks.length; t++) {
+      var tx = X(ticks[t]);
+      ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+      ctx.beginPath(); ctx.moveTo(tx + 0.5, top + stripH); ctx.lineTo(tx + 0.5, top + stripH + 5); ctx.stroke();
+      ctx.fillStyle = 'rgba(180,190,215,0.65)';
+      ctx.fillText(ticks[t] >= 1000 ? (ticks[t] / 1000) + 'k' : String(ticks[t]), tx, top + stripH + 8);
+    }
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(150,160,190,0.75)';
+    ctx.fillText('wavelength (nm, log scale)', L + pw, top + stripH + 25);
+
+    // band labels
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.font = '9px ui-monospace, Consolas, monospace';
+    ctx.fillStyle = 'rgba(160,150,220,0.65)';
+    if (W > 460) ctx.fillText('ultraviolet', X(340), top - 14);
+    ctx.fillStyle = 'rgba(255,225,180,0.8)';
+    if (W > 460) ctx.fillText('visible', (X(380) + X(750)) / 2, top - 14);
+    ctx.fillStyle = 'rgba(255,140,120,0.65)';
+    if (W > 460) ctx.fillText('infrared', X(2200), top - 14);
+
+    // rest wavelength marker
+    var xr = X(H_ALPHA);
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+    ctx.setLineDash([2, 3]);
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(xr + 0.5, top - 2); ctx.lineTo(xr + 0.5, top + stripH + 2); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // observed marker
+    var xo = X(Math.min(10000, Math.max(300, lam)));
+    ctx.strokeStyle = 'rgba(255,247,232,0.95)';
+    ctx.lineWidth = 2;
+    ctx.shadowColor = 'rgba(255,255,255,0.9)';
+    ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.moveTo(xo + 0.5, top - 8); ctx.lineTo(xo + 0.5, top + stripH + 8); ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.beginPath();
+    ctx.arc(xo, top - 8, 3, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff7e8';
+    ctx.fill();
+
+    // label observed wavelength
+    var lab = 'Hα → ' + Math.round(lam).toLocaleString('en-US') + ' nm';
+    ctx.font = '10.5px ui-monospace, Consolas, monospace';
+    var tw = ctx.measureText(lab).width;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    var lx = xo - tw / 2, ly = top - 14;
+    if (lx < L) lx = L;
+    if (lx + tw > L + pw) lx = L + pw - tw;
+    ctx.fillStyle = 'rgba(5,7,13,0.78)';
+    ctx.fillRect(lx - 5, ly - 14, tw + 10, 17);
+    ctx.fillStyle = '#fff4e0';
+    ctx.fillText(lab, lx, ly + 1);
+
+    // readouts
+    zVal.textContent = 'z = ' + z.toFixed(2);
+    roLook.innerHTML = res.tlGyr.toFixed(2) + ' <span class="unit">Gyr</span>';
+    roAge.innerHTML = Math.max(0, AGE0 - res.tlGyr).toFixed(2) + ' <span class="unit">Gyr</span>';
+    roDC.innerHTML = res.dcGly.toFixed(2) + ' <span class="unit">Gly</span>';
+    var band = lam < 380 ? ' · UV' : (lam <= 750 ? ' · visible' : ' · infrared');
+    roWave.innerHTML = Math.round(lam).toLocaleString('en-US') + ' <span class="unit">nm' + band + '</span>';
+  }
+
+  function onInput() {
+    var z = parseFloat(slider.value);
+    chips.forEach(function (ch) { ch.classList.toggle('active', Math.abs(parseFloat(ch.dataset.z) - z) < 0.005); });
+    draw();
+  }
+  slider.addEventListener('input', onInput);
+  chips.forEach(function (ch) {
+    ch.addEventListener('click', function () { slider.value = ch.dataset.z; onInput(); });
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+  window.addEventListener('resize', resize);
+  resize();
+  onInput();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Chapter 2: how a star balances gravity against pressure, why it heats up when it contracts, and how to read the Hertzsprung–Russell diagram.">
+<title>02 · How a Star Stands Up — Astrophysics Tutorial</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffcf87'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%238a7dff' stroke-width='2' stroke-dasharray='4 7'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="t-nav" id="tnav" aria-label="Tutorial">
+  <a class="t-brand" href="./"><span class="glyph" aria-hidden="true">✦</span> The Cosmos <small>Tutorial</small></a>
+  <div class="t-links">
+    <a href="./">All chapters</a>
+    <a href="../" class="hide-sm">Field guide ↗</a>
+  </div>
+</nav>
+
+<header class="ch-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="./">Tutorial</a><span class="sep">/</span><span class="now">Chapter 02</span><span class="sep">/</span><span>Stars</span></div>
+    <h1>How a star <em>stands up</em></h1>
+    <p class="ch-lede">A star is a long argument between gravity, which wants to crush it, and pressure, which pushes back. Win that argument for ten billion years and you get a stable, self-regulating furnace — and a place on the most important diagram in astronomy.</p>
+    <div class="ch-meta">
+      <span><b>Level</b> · first-year friendly</span>
+      <span><b>Time</b> · ~22 min</span>
+      <span><b>Interactive</b> · HR diagram explorer</span>
+      <span><b>Exercises</b> · 5 with solutions</span>
+    </div>
+    <div class="objectives">
+      <b>By the end you can</b>
+      <ul>
+        <li>Write and interpret the equation of hydrostatic equilibrium.</li>
+        <li>Estimate a star's central temperature from its mass and radius.</li>
+        <li>Explain why contracting gas heats up, and place a star on the Hertzsprung–Russell diagram from its mass.</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap chapter-layout">
+  <article class="prose">
+
+    <h2 id="balance">The balance: hydrostatic equilibrium</h2>
+    <p>Take a slice of a star at radius <em>r</em> and thickness <em>dr</em>. The gas below pushes up; the gas above pushes down a little less. That difference in pressure must support the slice against its own weight in the gravitational field of the mass <em>M</em>(<em>r</em>) enclosed beneath it. The equation expressing this balance is the first law of stellar structure:</p>
+    <div class="equation">
+      <div class="eq-label">Hydrostatic equilibrium</div>
+      <span class="frac"><span>dP</span><span>dr</span></span> = − <span class="frac"><span>G M(r) ρ(r)</span><span>r<sup>2</sup></span></span>
+    </div>
+    <p>Here <em>P</em> is pressure, ρ is density, and <em>M</em>(<em>r</em>) is the mass inside radius <em>r</em>. The minus sign says pressure decreases outward. A star is not a rigid object that "holds itself up"; at every layer, the outward pressure gradient exactly balances the inward pull of gravity. If pressure were ever too small, that layer would fall and compress until it heated up enough to push back.</p>
+
+    <h3>How hot is the middle?</h3>
+    <p>We can turn that balance into an order-of-magnitude estimate with three lines of dimensional reasoning. Over the star, pressure changes by roughly the central pressure <em>P</em><sub>c</sub> across a distance <em>R</em>, so <em>P</em><sub>c</sub> ~ <em>G M</em>²/<em>R</em>⁴. A gas of particles obeys <em>P</em> ~ <em>n k</em><sub>B</sub><em>T</em>, with number density <em>n</em> ~ <em>M</em>/(<em>m</em><sub>p</sub><em>R</em>³). Putting these together gives a characteristic interior temperature</p>
+    <div class="equation">
+      <div class="eq-label">Hydrostatic temperature estimate</div>
+      k<sub>B</sub>T ~ <span class="frac"><span>G M m<sub>p</sub></span><span>R</span></span>
+    </div>
+    <p>For the Sun this gives about 2 × 10<sup>7</sup> K. The detailed solar model gives 1.57 × 10<sup>7</sup> K at the centre — the same number to within the accuracy we deserve. Those are the conditions where hydrogen nuclei can occasionally tunnel through their mutual electric repulsion and fuse.</p>
+
+    <div class="callout key">
+      <span class="label">Order-of-magnitude physics</span>
+      <p>Dropping factors of 2 and π looks sloppy, but dimensional arguments tell you the <em>scalings</em> before any detailed model exists. If a star had twice the mass and the same radius, its interior would be roughly twice as hot, and the rate of nuclear burning would be enormously more sensitive to temperature than this linear estimate suggests.</p>
+    </div>
+
+    <h2 id="virial">The virial theorem and negative heat capacity</h2>
+    <p>For a system held together by gravity, with particles moving as an ideal gas, the virial theorem relates the total kinetic energy <em>K</em> (which is essentially all of the thermal energy) to the gravitational potential energy <em>U</em> (which is negative):</p>
+    <div class="equation">
+      <div class="eq-label">Virial theorem for a gravitationally bound gas</div>
+      2K + U = 0 &nbsp;&nbsp;&nbsp;&nbsp; E = K + U = <span class="frac"><span>U</span><span>2</span></span> = −K
+    </div>
+    <p>The consequences are wonderfully counter-intuitive. Suppose the star loses energy by radiating into space. Then <em>E</em> becomes more negative, which means <em>U</em> must become twice as negative, and therefore <em>K</em> must <em>increase</em>. A contracting star heats up. Half of the energy released by contraction goes into radiation and half goes into heating the gas — which is why a young protostar gets hotter as it shrinks, until fusion switches on.</p>
+    <p>This gives the star a built-in thermostat. If fusion runs slightly too fast, the extra energy heats the core, the pressure rises, the core expands, and the expansion cools it back down. If fusion slows, gravity compresses the star and heats it up again. A main-sequence star lives for billions of years balanced on this feedback loop.</p>
+
+    <div class="callout">
+      <span class="label">Negative heat capacity</span>
+      <p>Ordinary objects get hotter when you add energy. A gravitationally bound star gets hotter when it <em>loses</em> energy by shrinking, and cools when fusion adds energy and the star expands. This is the single most useful idea for understanding stellar evolution.</p>
+    </div>
+
+    <h2 id="hr">The Hertzsprung–Russell diagram</h2>
+    <p>Stars are described by three numbers: luminosity <em>L</em>, radius <em>R</em> and effective surface temperature <em>T</em>. They are not independent. Stefan–Boltzmann ties them together:</p>
+    <div class="equation">
+      <div class="eq-label">Luminosity of a spherical star</div>
+      L = 4π R<sup>2</sup> σ T<sup>4</sup>
+    </div>
+    <p>The <strong>Hertzsprung–Russell diagram</strong> arranges stars with temperature on the horizontal axis (hot on the left, conventionally) and luminosity on the vertical axis, both on logarithmic scales. Because of Stefan–Boltzmann, curves of constant radius are diagonal straight lines climbing from lower right to upper left: for a fixed radius, a hotter star must also be vastly more luminous.</p>
+    <p>Stars do not fill this diagram at random. About 90% lie along the <strong>main sequence</strong>, a band running from hot, luminous, massive stars in the upper left to cool, dim, low-mass stars in the lower right. The rest are found in two other regions: <strong>giants and supergiants</strong> at the upper right (cool surfaces but huge radii, hence huge luminosities) and <strong>white dwarfs</strong> at the lower left (hot surfaces but tiny radii, hence low luminosities). We will meet these in Chapter 3.</p>
+
+    <figure class="widget" id="hr-widget">
+      <div class="widget-head">
+        <div class="w-title">Where does a star sit?</div>
+        <div class="w-tag">Interactive · main-sequence mass → position</div>
+      </div>
+      <div class="w-stage square-ish"><canvas id="hrCanvas" aria-label="Hertzsprung–Russell diagram showing the selected star"></canvas></div>
+      <div class="w-controls">
+        <div class="w-row">
+          <span class="w-label">Stellar mass</span>
+          <input class="range" type="range" id="massSlider" min="0" max="1" step="0.001" value="0.403684" aria-label="Star mass, logarithmic slider from 0.1 to 30 solar masses">
+          <span class="w-val" id="massVal">1.00 M☉</span>
+        </div>
+        <div class="w-presets" id="massPresets">
+          <button type="button" class="chip" data-mass="0.1">0.1 M☉</button>
+          <button type="button" class="chip" data-mass="0.5">0.5 M☉</button>
+          <button type="button" class="chip active" data-mass="1">1 M☉ · Sun</button>
+          <button type="button" class="chip" data-mass="5">5 M☉</button>
+          <button type="button" class="chip" data-mass="20">20 M☉</button>
+        </div>
+      </div>
+      <div class="w-readouts">
+        <div class="ro-card"><span class="k">Luminosity</span><span class="v" id="roL">1.00 <span class="unit">L☉</span></span></div>
+        <div class="ro-card"><span class="k">Radius</span><span class="v" id="roR">1.00 <span class="unit">R☉</span></span></div>
+        <div class="ro-card"><span class="k">Surface temperature</span><span class="v" id="roT">5,772 <span class="unit">K</span></span></div>
+        <div class="ro-card"><span class="k">Spectral class (approx.)</span><span class="v" id="roS">G</span></div>
+      </div>
+      <figcaption class="w-caption">Thick band: the main sequence from the approximate scaling laws below. Dashed diagonals: constant radius (0.01, 0.1, 1, 10 and 100 R☉). The plot is log–log; axis directions follow astronomical convention.</figcaption>
+    </figure>
+
+    <h2 id="scaling">Why mass decides almost everything</h2>
+    <p>A main-sequence star has no choice about its luminosity or radius: both are set by its mass. Two empirical scaling relations capture the main sequence surprisingly well for ordinary stars (roughly 0.1 to 30 solar masses):</p>
+    <div class="equation">
+      <div class="eq-label">Approximate main-sequence scaling laws</div>
+      L / L<sub>☉</sub> ≈ (M / M<sub>☉</sub>)<sup>3.5</sup> &nbsp;&nbsp;&nbsp;&nbsp; R / R<sub>☉</sub> ≈ (M / M<sub>☉</sub>)<sup>0.9</sup> <span style="font-size:.72em">(M &lt; M<sub>☉</sub>)</span> ≈ (M / M<sub>☉</sub>)<sup>0.6</sup> <span style="font-size:.72em">(M ≥ M<sub>☉</sub>)</span>
+    </div>
+    <p>The steep 3.5 exponent for luminosity is the key fact of stellar astrophysics. Push the slider from 1 to 10 solar masses: the luminosity jumps from 1 to about 3,000 solar luminosities, while the radius grows only to about 4 solar radii. The star is forced to be far hotter and bluer, and it burns its fuel so prodigiously that it lives only a few tens of millions of years instead of ten billion. Chapter 3 turns that observation into the mass–lifetime relation.</p>
+    <p>At the low-mass end, 0.1 solar masses gives about 3 × 10<sup>−4</sup> solar luminosities and a surface near 2,200 K: a dim red dwarf. Nothing in the laws of stellar structure forbids such a star; it simply radiates so little power that it sips its hydrogen for trillions of years.</p>
+
+    <div class="callout warn">
+      <span class="label">Where the model breaks</span>
+      <p>These scaling laws are fits to real stars, not exact consequences of the equations. They ignore convection, rotation, magnetic fields and chemical composition, and they fail for the most massive stars (which approach the Eddington limit where radiation pressure nearly blows the star apart) and for the lowest-mass objects near the hydrogen-burning threshold. Treat them as a map of the main sequence, not as a fundamental law.</p>
+    </div>
+
+    <h2 id="limits">What the diagram does not show</h2>
+    <p>The HR diagram is an observational tool: it plots what we can measure — temperature and luminosity — not what we want to know, such as mass, age or composition. A giant and a main-sequence star can share the same temperature; they sit in different places because their radii differ enormously. The main sequence itself is a <em>locus</em>, not a single population: stars are born at different times with different compositions, and binary interactions move them around.</p>
+    <p>Still, the diagram is the single most powerful map in stellar astronomy. From its position, a star's radius follows immediately from Stefan–Boltzmann. From the region a star occupies, its evolutionary state follows. And when a star leaves the main sequence — the whole subject of the next chapter — the HR diagram is where its journey is recorded.</p>
+
+    <section class="exercises">
+      <h2 class="no-num">Exercises</h2>
+      <ol class="ex-list">
+        <li class="ex">
+          <p class="q">Use k<sub>B</sub>T ~ G M m<sub>p</sub> / R to estimate the central temperature of the Sun. (M = 1.99 × 10<sup>30</sup> kg, R = 6.96 × 10<sup>8</sup> m, m<sub>p</sub> = 1.67 × 10<sup>−27</sup> kg.) How does your answer compare with the detailed value, 1.57 × 10<sup>7</sup> K?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>T ~ G M m<sub>p</sub> / (k<sub>B</sub> R) = (6.674 × 10<sup>−11</sup> × 1.99 × 10<sup>30</sup> × 1.67 × 10<sup>−27</sup>) / (1.381 × 10<sup>−23</sup> × 6.96 × 10<sup>8</sup>) ≈ <strong>2.3 × 10<sup>7</sup> K</strong>.</p>
+            <p>This is the same order of magnitude as the detailed 1.57 × 10<sup>7</sup> K. The difference is explained by factors of order unity — the mean molecular weight (about 0.6 m<sub>p</sub> in an ionised hydrogen–helium mixture) and the actual density profile.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">Two stars have the same luminosity. Star A has a surface temperature of 3,000 K; Star B is at 12,000 K. Which one is larger, and by what factor?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>From L = 4πR²σT⁴, at fixed luminosity R ∝ 1/T². Star B is 4 times hotter than Star A, so R<sub>A</sub>/R<sub>B</sub> = (12000/3000)² = 16.</p>
+            <p>The cool star Star A is <strong>16 times larger</strong> in radius — a red giant-type star beside a compact hot star.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">If the Sun's radius doubled while its surface temperature stayed the same, what would happen to its luminosity? If instead its luminosity stayed the same while its radius doubled, what surface temperature would it have?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>First case: L ∝ R²T⁴, so doubling R quadruples the luminosity: <strong>4 L<sub>☉</sub></strong>.</p>
+            <p>Second case: at fixed L, T ∝ R<sup>−1/2</sup>, so doubling R multiplies T by 1/√2 ≈ 0.707: 5,772 × 0.707 ≈ <strong>4,080 K</strong>, moving the star from the main sequence toward the giant region.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">A protostar contracts and radiates energy into space. Explain, using the virial theorem, why its interior gets hotter rather than cooler.</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>For a bound ideal gas, E = K + U = U/2 = −K. As the star contracts, U becomes more negative. Radiating energy makes E more negative still. Since K = −E, the kinetic (thermal) energy increases: the gas gets hotter.</p>
+            <p>Half of the released gravitational energy is radiated away and half goes into heating the interior — until nuclear fusion begins and takes over as the energy source.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">A red giant has a luminosity of about 1,000 L<sub>☉</sub> and a surface temperature of about 4,000 K. Estimate its radius in solar radii. Is it on the main sequence?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>From L = 4πR²σT⁴: R/R<sub>☉</sub> = (L/L<sub>☉</sub>)<sup>1/2</sup> / (T/T<sub>☉</sub>)² = √1000 / (4000/5772)² ≈ 31.6 / 0.48 ≈ <strong>66 R<sub>☉</sub></strong>.</p>
+            <p>A main-sequence 4,000 K star would radiate only a few hundredths of a solar luminosity, so this star is hundreds to thousands of times larger than a main-sequence star of the same temperature. It sits in the giant region, well above the main sequence.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="sources">
+      <h3>Sources &amp; further reading</h3>
+      <ul>
+        <li><b>OpenStax, <i>Astronomy 2e</i></b> — chapters on stellar structure, the HR diagram and the main sequence.</li>
+        <li><b>Carroll &amp; Ostlie, <i>An Introduction to Modern Astrophysics</i></b> — Chapters 7–10 (equations of stellar structure, the virial theorem, the HR diagram).</li>
+        <li><b>Kippenhahn, Weigert &amp; Weiss, <i>Stellar Structure and Evolution</i></b> — the standard reference for the full derivation.</li>
+        <li><b>ESA Gaia mission</b> — the current observational HR diagram built from more than a billion stars; its main sequence is far richer than any schematic.</li>
+      </ul>
+    </section>
+
+  </article>
+
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <ol id="tocList"></ol>
+    <div class="toc-extra">Chapter 02 of 07<br>Next: stellar lifecycles</div>
+  </aside>
+</main>
+
+<nav class="chapter-nav wrap" aria-label="Chapter navigation">
+  <a class="ch-nav-card" href="01-light.html">
+    <div class="k">← Chapter 01</div>
+    <div class="t">Light tells the story</div>
+    <span class="s">Blackbody radiation, spectra and redshift</span>
+  </a>
+  <a class="ch-nav-card next" href="03-lifecycles.html">
+    <div class="k">Chapter 03 →</div>
+    <div class="t">Stellar lifecycles</div>
+    <span class="s">Fusion, lifetimes and endpoints by mass</span>
+  </a>
+</nav>
+
+<footer class="t-footer">
+  <div class="wrap">
+    <p>Astrophysics Tutorial · a companion to <a href="../">The Cosmos</a>. Everything on this page runs locally in your browser — no libraries, no network requests.</p>
+    <p><a href="#top">Back to the top ↑</a></p>
+  </div>
+</footer>
+
+<script src="tutorial.js"></script>
+<script>
+(function () {
+  'use strict';
+  var canvas = document.getElementById('hrCanvas');
+  var ctx = canvas.getContext('2d');
+  var slider = document.getElementById('massSlider');
+  var massVal = document.getElementById('massVal');
+  var roL = document.getElementById('roL');
+  var roR = document.getElementById('roR');
+  var roT = document.getElementById('roT');
+  var roS = document.getElementById('roS');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#massPresets .chip'));
+
+  var SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+  function sup(n) { return String(n).split('').map(function (ch) { return SUP[ch] || ch; }).join(''); }
+  function sci(x, d) {
+    if (!isFinite(x) || x === 0) return '0';
+    var e = Math.floor(Math.log10(Math.abs(x)));
+    var m = x / Math.pow(10, e);
+    if (Math.abs(+m.toFixed(d)) >= 10) { m /= 10; return m.toFixed(d) + ' × 10' + sup(e + 1); }
+    return m.toFixed(d) + ' × 10' + sup(e);
+  }
+  function bbColor(T) {
+    var t = Math.min(40000, Math.max(1000, T)) / 100, r, g, b;
+    if (t <= 66) r = 255; else r = 329.698727446 * Math.pow(t - 60, -0.1332047592);
+    if (t <= 66) g = 99.4708025861 * Math.log(t) - 161.1195681661; else g = 288.1221695283 * Math.pow(t - 60, -0.0755148492);
+    if (t >= 66) b = 255; else if (t <= 19) b = 0; else b = 138.5177312231 * Math.log(t - 10) - 305.0447927307;
+    return [Math.round(Math.min(255, Math.max(0, r))), Math.round(Math.min(255, Math.max(0, g))), Math.round(Math.min(255, Math.max(0, b)))];
+  }
+
+  var T_SUN = 5772;
+  function starFromMass(M) {
+    var R = M < 1 ? Math.pow(M, 0.9) : Math.pow(M, 0.6);
+    var L = Math.pow(M, 3.5);
+    var T = T_SUN * Math.pow(L / (R * R), 0.25);
+    return { M: M, R: R, L: L, T: T };
+  }
+  function specType(T) {
+    if (T >= 30000) return 'O';
+    if (T >= 10000) return 'B';
+    if (T >= 7500) return 'A';
+    if (T >= 6000) return 'F';
+    if (T >= 5200) return 'G';
+    if (T >= 3700) return 'K';
+    return 'M';
+  }
+  function massFromSlider(v) { return 0.1 * Math.pow(300, v); }
+
+  var LOG_T_MAX = Math.log10(50000), LOG_T_MIN = Math.log10(2000);
+  var LOG_L_MIN = -4, LOG_L_MAX = 6;
+  var W = 0, H = 0, DPR = 1;
+
+  function resize() {
+    if (!canvas.clientWidth || !canvas.clientHeight) return;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    draw();
+  }
+
+  function draw() {
+    if (!W || !H) return;
+    var M = massFromSlider(parseFloat(slider.value));
+    var star = starFromMass(M);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    var narrow = W < 520;
+    var L = narrow ? 44 : 56, R = 14, TM = 26, BM = 38;
+    var pw = W - L - R, ph = H - TM - BM;
+    var X = function (logT) { return L + (LOG_T_MAX - logT) / (LOG_T_MAX - LOG_T_MIN) * pw; };
+    var Y = function (logL) { return TM + (LOG_L_MAX - logL) / (LOG_L_MAX - LOG_L_MIN) * ph; };
+    function xT(T) { return X(Math.log10(T)); }
+    function yL(Lum) { return Y(Math.log10(Math.max(Lum, 1e-30))); }
+
+    // grid
+    ctx.font = '10px ui-monospace, Consolas, monospace';
+    ctx.lineWidth = 1;
+    ctx.textBaseline = 'middle';
+    var lTicks = [-4, -2, 0, 2, 4, 6];
+    var lLabels = ['10⁻⁴', '10⁻²', '1', '10²', '10⁴', '10⁶'];
+    for (var i = 0; i < lTicks.length; i++) {
+      var yy = Math.round(Y(lTicks[i])) + 0.5;
+      ctx.strokeStyle = 'rgba(255,255,255,0.065)';
+      ctx.beginPath(); ctx.moveTo(L, yy); ctx.lineTo(L + pw, yy); ctx.stroke();
+      ctx.fillStyle = 'rgba(180,190,215,0.6)';
+      ctx.textAlign = 'right';
+      ctx.fillText(lLabels[i], L - 7, yy);
+    }
+
+    // spectral class strip along top
+    var bands = [[30000, 52000, 'O'], [10000, 30000, 'B'], [7500, 10000, 'A'], [6000, 7500, 'F'], [5200, 6000, 'G'], [3700, 5200, 'K'], [2000, 3700, 'M']];
+    for (var b = 0; b < bands.length; b++) {
+      var hi = Math.min(bands[b][0], 52000), lo = Math.max(bands[b][1], 2000);
+      var x1 = xT(Math.min(hi, 50000)), x2 = xT(lo);
+      if (x2 <= x1) continue;
+      ctx.fillStyle = 'rgba(255,255,255,0.035)';
+      ctx.fillRect(x1, 14, x2 - x1 - 2, 14);
+      ctx.fillStyle = 'rgba(200,208,230,0.6)';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '10px ui-monospace, Consolas, monospace';
+      ctx.fillText(bands[b][2], (x1 + x2) / 2, 21);
+    }
+    ctx.font = '10px ui-monospace, Consolas, monospace';
+
+    // temperature ticks
+    var tTicks = [30000, 10000, 6000, 4000, 3000, 2000];
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (var j = 0; j < tTicks.length; j++) {
+      if (narrow && (tTicks[j] === 6000 || tTicks[j] === 3000)) continue;
+      var xx = Math.round(xT(tTicks[j])) + 0.5;
+      ctx.strokeStyle = 'rgba(255,255,255,0.055)';
+      ctx.beginPath(); ctx.moveTo(xx, TM); ctx.lineTo(xx, TM + ph); ctx.stroke();
+      ctx.fillStyle = 'rgba(180,190,215,0.6)';
+      ctx.fillText(tTicks[j].toLocaleString('en-US'), xx, TM + ph + 8);
+    }
+    ctx.fillStyle = 'rgba(150,160,190,0.75)';
+    ctx.textAlign = 'right';
+    ctx.fillText('effective temperature (K)', L + pw, TM + ph + 22);
+    ctx.save();
+    ctx.translate(12, TM + ph / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(150,160,190,0.7)';
+    ctx.fillText('luminosity (solar units)', 0, 0);
+    ctx.restore();
+
+    // constant radius lines
+    var radii = [0.01, 0.1, 1, 10, 100];
+    for (var r = 0; r < radii.length; r++) {
+      var Rr = radii[r];
+      ctx.beginPath();
+      var started = false;
+      for (var s = 0; s <= 80; s++) {
+        var logT = LOG_T_MAX + (LOG_T_MIN - LOG_T_MAX) * (s / 80);
+        var Tt = Math.pow(10, logT);
+        var Ll = Rr * Rr * Math.pow(Tt / T_SUN, 4);
+        var logL = Math.log10(Ll);
+        if (logL < LOG_L_MIN - 0.3 || logL > LOG_L_MAX + 0.3) { started = false; continue; }
+        var px = X(logT), py = Y(Math.min(LOG_L_MAX, Math.max(LOG_L_MIN, logL)));
+        if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = Rr === 1 ? 'rgba(255,207,135,0.22)' : 'rgba(255,255,255,0.10)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 5]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // main sequence band
+    var ms = [];
+    for (var m = 0; m <= 140; m++) {
+      var Mm = 0.08 * Math.pow(30 / 0.08, m / 140);
+      var st = starFromMass(Mm);
+      if (st.T > 50000 || st.T < 2000) continue;
+      if (st.L > 1e6 || st.L < 1e-4) continue;
+      ms.push({ x: xT(st.T), y: yL(st.L) });
+    }
+    if (ms.length > 1) {
+      ctx.beginPath();
+      for (var k = 0; k < ms.length; k++) { if (k === 0) ctx.moveTo(ms[k].x, ms[k].y); else ctx.lineTo(ms[k].x, ms[k].y); }
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(120,140,255,0.16)';
+      ctx.lineWidth = narrow ? 12 : 16;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(160,178,255,0.34)';
+      ctx.lineWidth = narrow ? 5 : 7;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(215,224,255,0.75)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+
+    // Sun marker
+    var sx = xT(T_SUN), sy = yL(1);
+    ctx.beginPath();
+    ctx.arc(sx, sy, 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,207,135,0.95)';
+    ctx.fill();
+    ctx.font = '10px ui-monospace, Consolas, monospace';
+    ctx.fillStyle = 'rgba(255,207,135,0.8)';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    ctx.fillText('Sun', sx + 8, sy - 6);
+
+    // active star
+    var ax = xT(Math.min(50000, Math.max(2000, star.T)));
+    var ay = yL(Math.min(1e6, Math.max(1e-4, star.L)));
+    var col = bbColor(star.T);
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.setLineDash([2, 4]);
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax, TM + ph); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(L, ay); ctx.stroke();
+    ctx.setLineDash([]);
+    // glow
+    var g = ctx.createRadialGradient(ax, ay, 0, ax, ay, 30);
+    g.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0.55)');
+    g.addColorStop(1, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(ax, ay, 30, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(ax, ay, 6.5, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgb(' + col[0] + ',' + col[1] + ',' + col[2] + ')';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 1.2; ctx.stroke();
+
+    // readouts
+    var fmtM = M < 1 ? M.toFixed(2) : (M < 10 ? M.toFixed(2) : M.toFixed(1));
+    massVal.textContent = fmtM + ' M☉';
+    var Ltxt = star.L >= 100 ? Math.round(star.L).toLocaleString('en-US') : (star.L >= 0.01 ? star.L.toFixed(star.L >= 1 ? 2 : 3) : sci(star.L, 1));
+    roL.innerHTML = Ltxt + ' <span class="unit">L☉</span>';
+    var Rtxt = star.R >= 1 ? star.R.toFixed(2) : (star.R >= 0.01 ? star.R.toFixed(3) : sci(star.R, 1));
+    roR.innerHTML = Rtxt + ' <span class="unit">R☉</span>';
+    roT.innerHTML = Math.round(star.T).toLocaleString('en-US') + ' <span class="unit">K</span>';
+    roS.textContent = specType(star.T);
+  }
+
+  function onInput() {
+    var M = massFromSlider(parseFloat(slider.value));
+    chips.forEach(function (ch) {
+      var cm = parseFloat(ch.dataset.mass);
+      var v = Math.log(cm / 0.1) / Math.log(300);
+      ch.classList.toggle('active', Math.abs(v - parseFloat(slider.value)) < 0.004);
+    });
+    draw();
+  }
+  slider.addEventListener('input', onInput);
+  chips.forEach(function (ch) {
+    ch.addEventListener('click', function () {
+      var cm = parseFloat(ch.dataset.mass);
+      slider.value = (Math.log(cm / 0.1) / Math.log(300)).toFixed(4);
+      onInput();
+    });
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+  window.addEventListener('resize', resize);
+  resize();
+  onInput();
+})();
+</script>
+</body>
+</html>

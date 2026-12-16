@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Astrophysics, from first principles — a seven-chapter interactive tutorial: light, stars, lifecycles, compact objects, galaxies, cosmology and observing.">
+<title>Astrophysics Tutorial — From First Principles</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffcf87'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%238a7dff' stroke-width='2' stroke-dasharray='4 7'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="t-nav" id="tnav" aria-label="Tutorial">
+  <a class="t-brand" href="./"><span class="glyph" aria-hidden="true">✦</span> The Cosmos <small>Tutorial</small></a>
+  <div class="t-links">
+    <a href="#chapters">Chapters</a>
+    <a href="#how" class="hide-sm">How to use</a>
+    <a href="#rules" class="hide-sm">Golden rules</a>
+    <a href="../" class="hide-sm">Field guide ↗</a>
+  </div>
+</nav>
+
+<header class="tut-hero">
+  <div class="wrap">
+    <p class="kicker">A hands-on tutorial · 7 chapters</p>
+    <h1>Astrophysics, <em>from first principles</em></h1>
+    <p class="lede">How light carries messages across space, why stars shine and die, what black holes hide, how galaxies betray dark matter, and how the universe itself expands. Every chapter pairs a short explanation with a live interactive and exercises with worked solutions.</p>
+    <div class="cta-row">
+      <a class="btn-gold" href="01-light.html">Start Chapter 01 →</a>
+      <a class="btn-ghost" href="../">Open the field guide</a>
+    </div>
+    <div class="tut-stats">
+      <div><b>7</b><span>Chapters</span></div>
+      <div><b>7</b><span>Interactive labs</span></div>
+      <div><b>35</b><span>Exercises with solutions</span></div>
+      <div><b>0</b><span>Prerequisites beyond algebra</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="tut-section wrap" id="chapters">
+    <div class="sec-head reveal">
+      <p class="kicker">The chapters</p>
+      <h2>Seven steps through the <em>universe</em></h2>
+      <p>Read them in order — each chapter assumes only the ideas from the ones before it. Every interactive runs entirely in your browser, and no data leaves your machine.</p>
+    </div>
+    <div class="ch-grid">
+      <a class="ch-card reveal" href="01-light.html" style="--d:.02s">
+        <div class="num">CHAPTER 01 <span>~20 min</span></div>
+        <h3>Light tells the story</h3>
+        <p>Blackbody radiation, the Planck curve, Wien's law, the Stefan–Boltzmann law, spectral lines and redshift — the toolkit for reading the universe from a single photon.</p>
+        <div class="meta"><span>Interactive · <b>Planck curve explorer</b></span><span>5 exercises</span></div>
+      </a>
+      <a class="ch-card reveal" href="02-stars.html" style="--d:.05s">
+        <div class="num">CHAPTER 02 <span>~22 min</span></div>
+        <h3>How a star stands up</h3>
+        <p>Hydrostatic equilibrium, the virial theorem, why stars are hottest in the middle, and how luminosity, radius and temperature arrange themselves on the Hertzsprung–Russell diagram.</p>
+        <div class="meta"><span>Interactive · <b>HR diagram explorer</b></span><span>5 exercises</span></div>
+      </a>
+      <a class="ch-card reveal" href="03-lifecycles.html" style="--d:.08s">
+        <div class="num">CHAPTER 03 <span>~22 min</span></div>
+        <h3>Stellar lifecycles</h3>
+        <p>Fusion from hydrogen to iron, the mass–lifetime relation, red giants and supernovae, and how a star's mass decides whether it ends as a white dwarf, a neutron star or a black hole.</p>
+        <div class="meta"><span>Interactive · <b>Life &amp; fate by mass</b></span><span>5 exercises</span></div>
+      </a>
+      <a class="ch-card reveal" href="04-compact-objects.html" style="--d:.11s">
+        <div class="num">CHAPTER 04 <span>~24 min</span></div>
+        <h3>Compact objects &amp; gravitational waves</h3>
+        <p>Degeneracy pressure, event horizons, the Schwarzschild radius, and the chirp of two black holes spiralling together — how LIGO listens to spacetime itself.</p>
+        <div class="meta"><span>Interactive · <b>Binary chirp lab</b></span><span>5 exercises</span></div>
+      </a>
+      <a class="ch-card reveal" href="05-galaxies.html" style="--d:.14s">
+        <div class="num">CHAPTER 05 <span>~22 min</span></div>
+        <h3>Galaxies &amp; dark matter</h3>
+        <p>Why flat rotation curves shocked astronomers, how a dark halo explains them, and the wider web of evidence — from clusters and lensing to the cosmic microwave background.</p>
+        <div class="meta"><span>Interactive · <b>Rotation curve lab</b></span><span>5 exercises</span></div>
+      </a>
+      <a class="ch-card reveal" href="06-cosmology.html" style="--d:.17s">
+        <div class="num">CHAPTER 06 <span>~24 min</span></div>
+        <h3>Cosmology</h3>
+        <p>The Friedmann equation, the expanding scale factor, how redshift maps to lookback time and distance in ΛCDM, and how the hot Big Bang left the cosmic microwave background.</p>
+        <div class="meta"><span>Interactive · <b>Redshift distance explorer</b></span><span>5 exercises</span></div>
+      </a>
+      <a class="ch-card reveal" href="07-observing.html" style="--d:.20s">
+        <div class="num">CHAPTER 07 <span>~22 min</span></div>
+        <h3>How we actually observe</h3>
+        <p>Light buckets, the diffraction limit, why radio telescopes are interferometers, the magnitude scale and noise — what actually limits what we can see.</p>
+        <div class="meta"><span>Interactive · <b>Telescope resolution lab</b></span><span>5 exercises</span></div>
+      </a>
+      <div class="ch-card reveal" style="--d:.23s;border-style:dashed;background:rgba(255,255,255,.012)">
+        <div class="num">FIELD GUIDE <span>START HERE</span></div>
+        <h3>Want the big picture first?</h3>
+        <p>The interactive field guide covers the equations, the scale ladder, the 13.8-billion-year timeline and the cosmic energy budget in one sweeping page.</p>
+        <div class="meta"><a href="../" style="color:var(--gold);text-decoration:none">Open the field guide →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tut-section wrap" id="how">
+    <div class="sec-head reveal">
+      <p class="kicker">How to use this tutorial</p>
+      <h2>Read a little, <em>play a little</em></h2>
+      <p>You do not need calculus or prior astronomy. The goal is intuition you can trust, backed by numbers you can check yourself.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how reveal" style="--d:.02s">
+        <div class="n">STEP 01</div>
+        <h3>Read the idea</h3>
+        <p>Each section starts with the physical picture in plain language, then introduces at most one or two equations. Every symbol is explained the first time it appears.</p>
+      </div>
+      <div class="how reveal" style="--d:.06s">
+        <div class="n">STEP 02</div>
+        <h3>Drive the interactive</h3>
+        <p>Change the slider, break the model, watch which way it responds. The readouts are computed live from the same equations in the text — try to predict the answer before you drag.</p>
+      </div>
+      <div class="how reveal" style="--d:.10s">
+        <div class="n">STEP 03</div>
+        <h3>Try the exercises</h3>
+        <p>Attempt each problem on paper first, then reveal the worked solution. They are deliberately short: mostly one ratio, one unit conversion or one scaling argument.</p>
+      </div>
+    </div>
+    <div class="rules-list" id="rules">
+      <div class="rule reveal">
+        <div class="rn">R1</div>
+        <div><b>Always check the units</b><p>If your answer has units of metres per second and you were asked for an age, you already know something is wrong.</p></div>
+      </div>
+      <div class="rule reveal">
+        <div class="rn">R2</div>
+        <div><b>Scaling beats calculators</b><p>Ask "what happens if I double this?" before plugging in numbers. Proportionality reveals the physics faster than arithmetic.</p></div>
+      </div>
+      <div class="rule reveal">
+        <div class="rn">R3</div>
+        <div><b>Name your assumptions</b><p>A spherical star, a uniform disk, a flat universe — every model in this tutorial is an idealisation, and saying so is part of doing physics honestly.</p></div>
+      </div>
+      <div class="rule reveal">
+        <div class="rn">R4</div>
+        <div><b>Ask what breaks the model</b><p>The footnote at the end of every chapter does exactly this. Knowing the limits of a calculation is the difference between a result and an opinion.</p></div>
+      </div>
+    </div>
+        <a class="field-link reveal" href="../" style="margin-top:32px">
+      <div class="t"><small>Companion page</small>The Cosmos — beauty &amp; rigor</div>
+      <div class="go">Open the field guide →</div>
+    </a>
+  </section>
+</main>
+
+<footer class="t-footer">
+  <div class="wrap">
+    <p>Astrophysics Tutorial · a companion to <a href="../">The Cosmos</a>. Every page is a static HTML file — no libraries, no network requests. Interactive values are illustrative models or simplified ΛCDM calculations, labelled as such; follow the sources at the end of each chapter for real data.</p>
+    <p><a href="#top">Back to the top ↑</a></p>
+  </div>
+</footer>
+
+<script src="tutorial.js"></script>
+</body>
+</html>

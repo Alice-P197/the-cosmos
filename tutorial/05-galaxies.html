@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Chapter 5: galaxies and dark matter — flat rotation curves, dark halos, gravitational lensing, the Bullet Cluster and the evidence that most matter is not atoms.">
+<title>05 · Galaxies &amp; Dark Matter — Astrophysics Tutorial</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffcf87'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%238a7dff' stroke-width='2' stroke-dasharray='4 7'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="t-nav" id="tnav" aria-label="Tutorial">
+  <a class="t-brand" href="./"><span class="glyph" aria-hidden="true">✦</span> The Cosmos <small>Tutorial</small></a>
+  <div class="t-links">
+    <a href="./">All chapters</a>
+    <a href="../" class="hide-sm">Field guide ↗</a>
+  </div>
+</nav>
+
+<header class="ch-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="./">Tutorial</a><span class="sep">/</span><span class="now">Chapter 05</span><span class="sep">/</span><span>Galaxies</span></div>
+    <h1>Galaxies &amp; <em>dark matter</em></h1>
+    <p class="ch-lede">Stars in a spiral galaxy orbit far too fast for the matter we can see. The flatness of those rotation curves was one of the first clean hints that most of the mass in the universe is something we have never identified.</p>
+    <div class="ch-meta">
+      <span><b>Level</b> · first-year friendly</span>
+      <span><b>Time</b> · ~22 min</span>
+      <span><b>Interactive</b> · Rotation curve lab</span>
+      <span><b>Exercises</b> · 5 with solutions</span>
+    </div>
+    <div class="objectives">
+      <b>By the end you can</b>
+      <ul>
+        <li>Derive the circular-speed curve expected if mass traces visible light, and explain why it falls.</li>
+        <li>Infer from a flat rotation curve that M(&lt; r) ∝ r, and estimate a galaxy's enclosed mass.</li>
+        <li>Summarise the wider evidence for dark matter and explain what dark matter cannot be.</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap chapter-layout">
+  <article class="prose">
+
+    <h2 id="curves">What a rotation curve should look like</h2>
+    <p>The Milky Way is a barred spiral galaxy about 100,000 light-years across, containing a few hundred billion stars. The Sun sits roughly 26,000 light-years (8.2 kpc) from the centre and orbits at about 230 km/s. We cannot photograph the Galaxy from outside, but we can measure the velocities of stars and gas across it, and the same is true for thousands of other spiral galaxies seen at all inclinations.</p>
+    <p>For a star on a circular orbit of radius <em>r</em>, gravity supplies the centripetal acceleration. Equating <em>v</em>²/<em>r</em> to <em>GM</em>(&lt;<em>r</em>)/<em>r</em>² gives the <strong>rotation curve</strong>:</p>
+    <div class="equation">
+      <div class="eq-label">Circular speed and enclosed mass</div>
+      v<sub>c</sub>(r) = √( G M(&lt; r) / r ) &nbsp;&nbsp;⟺&nbsp;&nbsp; M(&lt; r) = <span class="frac"><span>v<sub>c</sub><sup>2</sup> r</span><span>G</span></span>
+    </div>
+    <p>Suppose the mass of a galaxy followed its light. Images show that the stars are concentrated in the bulge and inner disk, and the brightness falls off rapidly beyond a few disk scale lengths. Far outside most of the visible matter, the enclosed mass would approach a constant <em>M</em>, and the circular speed would fall like Kepler's law: <em>v</em> ∝ <em>r</em><sup>−1/2</sup>. The rotation curve should look like the tail of a comet.</p>
+    <p>It does not. Starting in the 1970s, Vera Rubin, Kent Ford and their collaborators measured rotation curves of spiral galaxies from optical spectra, and radio astronomers used the 21 cm line of neutral hydrogen to trace gas well beyond the visible stars. The curves do not fall. They stay roughly flat — at around 100–300 km/s, depending on the galaxy — out to the largest radii observed.</p>
+
+    <div class="callout key">
+      <span class="label">What a flat curve means</span>
+      <p>If <em>v</em><sub>c</sub> is constant, then M(&lt; <em>r</em>) = <em>v</em><sub>c</sub>²<em>r</em>/<em>G</em> grows in proportion to <em>r</em>. The mass keeps increasing long after the light has faded. For a spherically symmetric distribution, dM/dr = 4π<em>r</em>²ρ, which gives ρ ∝ 1/<em>r</em>²: an extended, roughly isothermal <strong>dark halo</strong> that dominates the mass budget at large radii.</p>
+    </div>
+
+    <h2 id="lab">The rotation curve lab</h2>
+    <p>The widget below shows how this argument works quantitatively. The white points are a representative spiral-galaxy rotation curve (an illustrative data set generated from the model below, not measurements of a specific galaxy). The coloured curves are computed live from two components: a baryonic disk whose mass is concentrated within a few kiloparsecs, and an extended spherical dark-matter halo. Use the slider to switch the dark halo on, off, and beyond.</p>
+
+    <figure class="widget" id="rot-widget">
+      <div class="widget-head">
+        <div class="w-title">Rotation curve lab</div>
+        <div class="w-tag">Interactive · turn the dark matter down</div>
+      </div>
+      <div class="w-legend">
+        <span><i class="dot" style="background:#fff4e0;box-shadow:0 0 10px rgba(255,244,224,.6)"></i>observed data (illustrative)</span>
+        <span style="color:#cfe0ff"><i style="background:#cfe0ff"></i>total predicted</span>
+        <span style="color:#ffc46b"><i class="dash" style="color:#ffc46b"></i>baryons only</span>
+        <span style="color:#8a7dff"><i class="dash" style="color:#8a7dff"></i>dark halo</span>
+      </div>
+      <div class="w-stage"><canvas id="rotCanvas" aria-label="Galaxy rotation curve plot: circular speed versus radius, comparing data with baryonic and dark-matter halo contributions"></canvas></div>
+      <div class="w-controls">
+        <div class="w-row">
+          <span class="w-label">Dark halo strength</span>
+          <input class="range" type="range" id="haloSlider" min="0" max="1.5" step="0.01" value="1" aria-label="Dark matter halo strength multiplier, from zero to 1.5">
+          <span class="w-val" id="haloVal">× 1.00</span>
+        </div>
+        <div class="w-presets" id="haloPresets">
+          <button type="button" class="chip" data-f="0">No dark matter · ×0</button>
+          <button type="button" class="chip" data-f="0.5">Half halo · ×0.5</button>
+          <button type="button" class="chip active" data-f="1">Fiducial · ×1.0</button>
+          <button type="button" class="chip" data-f="1.4">Heavy halo · ×1.4</button>
+        </div>
+      </div>
+      <div class="w-readouts">
+        <div class="ro-card"><span class="k">Predicted speed at 15 kpc</span><span class="v" id="roV15">—</span></div>
+        <div class="ro-card"><span class="k">Dark-matter share of v² at 15 kpc</span><span class="v" id="roShare">—</span></div>
+        <div class="ro-card"><span class="k">Baryons alone at 15 kpc</span><span class="v" id="roVb15">—</span></div>
+        <div class="ro-card"><span class="k">Data at 15 kpc</span><span class="v" id="roData15">—</span></div>
+      </div>
+      <figcaption class="w-caption">Illustrative model: Plummer baryons (5.5 × 10<sup>10</sup> M☉, scale radius 2.5 kpc) plus a pseudo-isothermal halo (V<sub>∞</sub> = 200 km/s, core radius 3 kpc) scaled by the slider. "Data" = the ×1 total curve plus small deterministic scatter. With the halo at ×0 the curve bends down and misses the outer points.</figcaption>
+    </figure>
+
+    <p>Set the halo to zero: the predicted curve rises to a peak near 2–3 kpc and then falls steadily, reaching about 123 km/s at 15 kpc where the data sit near 210 km/s. That is the Keplerian decline expected if only the visible matter contributes. Turn the halo to ×1 and the total curve matches the flat data. The white points were deliberately generated from the fiducial model, so this is a consistency demonstration rather than a fit to real measurements — but the shape of the argument is exactly what Rubin and colleagues faced: no distribution of visible matter can produce a flat curve that stays high far beyond the light.</p>
+
+    <h2 id="what-dm">What dark matter must be</h2>
+    <p>Rotation curves tell us that galaxies contain much more mass than their stars and gas account for. That statement alone does not say <em>what</em> the mass is. Dark matter could, in principle, be ordinary matter that is simply too faint to have been noticed — cold gas, rocks, planets, black holes, dead stars. A combination of arguments rules out ordinary matter as the main component:</p>
+    <ul>
+      <li><strong>Big Bang nucleosynthesis and the CMB</strong> measure how many protons and neutrons exist to percent-level precision. Ordinary matter contributes only about 4.9% of the cosmic energy budget, while gravity requires about 31.5% of the budget in matter. About five-sixths of the matter is not atoms.</li>
+      <li><strong>It cannot be dust or cold gas.</strong> Interstellar dust absorbs starlight and re-emits it in the infrared; cold gas radiates in the radio and submillimetre. Searches for this emission fall far short of the required mass.</li>
+      <li><strong>It cannot be mainly compact faint objects.</strong> Gravitational microlensing surveys constrain stellar-mass compact objects (MACHOs) to a small fraction of the halo mass.</li>
+      <li><strong>Existing neutrinos are too hot and too light.</strong> Neutrinos stream at nearly the speed of light; they are a sub-percent contribution to the matter budget and would smooth out the small-scale structure we observe. This motivates <strong>cold</strong> dark matter: particles slow compared with light at the era when structures began to grow.</li>
+      <li><strong>It behaves as collisionless.</strong> During cluster collisions, dark matter passes straight through other dark matter (see the Bullet Cluster below), unlike gas, which collides and shocks.</li>
+    </ul>
+    <p>So dark matter appears to be a new, non-baryonic, mostly cold and essentially collisionless component of the universe, interacting with ordinary matter at most very weakly. What particle it is remains unknown. Leading candidates include weakly interacting massive particles (WIMPs), axions and other ultralight fields, sterile neutrinos, and primordial black holes — or some combination of these.</p>
+
+    <h2 id="webb">The wider web of evidence</h2>
+    <p>Galaxy rotation curves are the most intuitive evidence for dark matter, but not the strongest by themselves. Four independent probes all point to the same conclusion.</p>
+    <ul>
+      <li><strong>Galaxy clusters.</strong> In 1933 Fritz Zwicky applied the virial theorem to the velocities of galaxies in the Coma cluster and found far more mass than the visible galaxies could provide. Modern cluster mass estimates — from galaxy velocities, hot X-ray gas and lensing — give the same picture.</li>
+      <li><strong>Gravitational lensing.</strong> Mass bends light. In the <strong>Bullet Cluster</strong> (1E 0657−56), two galaxy clusters have passed through each other. The hot X-ray gas, which contains most of the ordinary mass, collided and lagged in the middle, while gravitational lensing shows that the bulk of the mass passed straight through with the galaxies. The geometry is hard to explain if gravity simply followed the visible matter.</li>
+      <li><strong>The cosmic microwave background.</strong> The heights and positions of the acoustic peaks in the CMB depend on the baryon density, the total matter density and the expansion rate separately. The best fit requires about 5% baryons and 26% dark matter. Recombination-era physics would fail without it.</li>
+      <li><strong>Structure formation.</strong> Computer simulations of a universe containing only baryons cannot grow the observed cosmic web in 13.8 billion years; cold dark matter supplies the gravitational scaffolding first, and gas falls into those halos later, forming the galaxies we see.</li>
+    </ul>
+    <p>Alternatives to dark matter do exist. Modified-gravity theories such as MOND can fit some rotation curves with a single acceleration scale and no halo, and remain an active research area. But they struggle to explain the Bullet Cluster, the CMB acoustic peaks and the full growth history of structure, so the standard cosmological model treats dark matter as a real component of the universe.</p>
+
+    <div class="callout warn">
+      <span class="label">Where the model breaks</span>
+      <p>The dark-matter halo is usually modelled as a smooth cloud of some unknown particle, but real galaxies are messy, and the model must be checked across every scale. On small scales — the centres of dwarf galaxies and the count of small satellites around the Milky Way — the simplest cold-dark-matter simulations have historically predicted more structure than observed. Baryonic feedback (supernovae and active galactic nuclei redistributing gas) appears to explain much of the discrepancy, but it is not fully settled. And on the largest scales, the CMB is a precision test: the "dark matter" label is not a placeholder for ignorance about gravity; it is a component with a measured density and measured behaviour.</p>
+    </div>
+
+    <h2 id="unknowns">What we still don't know</h2>
+    <p>Almost everything about the identity of dark matter is open. Decades of direct-detection experiments looking for WIMPs have come up empty, pushing the simplest models into tighter corners; axion searches are becoming sensitive to a large range of mass scales; and primordial black holes are constrained by microlensing and accretion limits but not fully excluded. It is also possible that dark matter is a whole hidden sector of particles that interact with ours only through gravity (and maybe a very weak portal). The evidence that dark matter exists is overwhelming; the evidence for any particular candidate is not.</p>
+    <p>This makes the next decade unusually interesting. Gravitational lensing surveys, the CMB, galaxy surveys such as DESI and the soon-to-be-operational Vera C. Rubin Observatory, and new laboratory experiments are all attacking the question from different directions.</p>
+
+    <section class="exercises">
+      <h2 class="no-num">Exercises</h2>
+      <ol class="ex-list">
+        <li class="ex">
+          <p class="q">A galaxy has a flat rotation curve with v = 220 km/s out to 20 kpc. Show that the enclosed mass grows linearly with radius, and derive how the average density ρ(r) scales with r. (Use G = 4.30 × 10<sup>−6</sup> kpc (km/s)² M☉<sup>−1</sup>.)</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>From v² = GM/r with v constant, M(&lt; r) = v²r/G ∝ r.</p>
+            <p>Differentiating: dM/dr = v²/G = 4πr²ρ(r), so ρ(r) = v²/(4πG r²) ∝ <strong>1/r²</strong>. At 20 kpc the enclosed mass is 220² × 20 / 4.30 × 10<sup>−6</sup> ≈ 2.25 × 10<sup>11</sup> M☉.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">Suppose all of a galaxy's mass, 1.0 × 10<sup>11</sup> M☉, were concentrated within 10 kpc, with nothing significant beyond. What circular speed would you predict at 10 kpc and at 30 kpc?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>At 10 kpc: v = √(GM/r) = √(4.30 × 10<sup>−6</sup> × 1.0 × 10<sup>11</sup> / 10) = √(4.30 × 10<sup>4</sup>) ≈ 207 km/s.</p>
+            <p>At 30 kpc, the enclosed mass is the same while r triples, so v scales as r<sup>−1/2</sup>: v = 207/√3 ≈ <strong>120 km/s</strong>.</p>
+            <p>Real spiral galaxies stay near 200 km/s at 30 kpc — the observed curves refuse to fall.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">The Sun orbits the Milky Way at about 230 km/s at a Galactocentric radius of 8.2 kpc. Estimate the mass of the Galaxy enclosed within the Sun's orbit.</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>M(&lt; r) = v²r/G = (230 km/s)² × 8.2 kpc / (4.30 × 10<sup>−6</sup> kpc (km/s)² M☉<sup>−1</sup>).</p>
+            <p>= 52,900 × 8.2 / 4.30 × 10<sup>−6</sup> ≈ 4.34 × 10<sup>5</sup> / 4.30 × 10<sup>−6</sup> ≈ <strong>1.0 × 10<sup>11</sup> M☉</strong>.</p>
+            <p>That is roughly 100 billion solar masses — of which the stars and gas account for only a fraction.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">The cosmic energy budget is about 4.9% ordinary (baryonic) matter and 31.5% total matter. What fraction of the matter is dark, and what does that imply about the nature of the dominant matter?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>Dark fraction = (31.5 − 4.9) / 31.5 ≈ 26.6 / 31.5 ≈ <strong>84%</strong>.</p>
+            <p>So roughly five-sixths of the matter is not made of protons and neutrons. Since Big Bang nucleosynthesis independently fixes the baryon density at about 4.9% of critical density, the missing mass cannot simply be hidden ordinary matter in some dark form.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">In the Bullet Cluster, gravitational lensing shows that most of the mass lies in two clumps coinciding with the galaxies, while most of the X-ray-emitting hot gas lies between them. Why is this observation difficult to explain with a modification of gravity alone?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>In a modified-gravity explanation, the lensing mass should trace the baryonic matter — especially the hot gas, which holds most of the cluster's ordinary mass. Instead, the gas was slowed by ram pressure during the collision and stayed behind, while the lensing mass passed through with the collisionless galaxies. That separation is natural if most of the mass is a collisionless dark component, and awkward if gravity is modified in a way tied to the distribution of visible matter.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="sources">
+      <h3>Sources &amp; further reading</h3>
+      <ul>
+        <li><b>Rubin &amp; Ford (1970), <i>ApJ</i> 159, 379</b>; <b>Rubin, Ford &amp; Thonnard (1980), <i>ApJ</i> 238, 471</b> — rotation curves of spiral galaxies.</li>
+        <li><b>Zwicky (1933), <i>Helvetica Physica Acta</i> 6, 110</b> — the first cluster dark-matter argument.</li>
+        <li><b>Clowe et al. (2006), <i>ApJL</i> 648, L109</b> — the Bullet Cluster: direct empirical proof of the existence of dark matter.</li>
+        <li><b>Planck Collaboration (2020), <i>Planck 2018 results VI</i></b> — baryon and cold-dark-matter densities from the CMB.</li>
+        <li><b>Lelli, McGaugh &amp; Schombert (2016), <i>AJ</i> 152, 157</b> — the SPARC database of 175 spiral-galaxy rotation curves.</li>
+        <li><b>Bertone &amp; Tait (2018), <i>Nature</i> 562, 51</b> — a review of dark-matter candidates and searches.</li>
+      </ul>
+    </section>
+
+  </article>
+
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <ol id="tocList"></ol>
+    <div class="toc-extra">Chapter 05 of 07<br>Next: cosmology</div>
+  </aside>
+</main>
+
+<nav class="chapter-nav wrap" aria-label="Chapter navigation">
+  <a class="ch-nav-card" href="04-compact-objects.html">
+    <div class="k">← Chapter 04</div>
+    <div class="t">Compact objects &amp; gravitational waves</div>
+    <span class="s">Horizons, degeneracy and chirping spacetimes</span>
+  </a>
+  <a class="ch-nav-card next" href="06-cosmology.html">
+    <div class="k">Chapter 06 →</div>
+    <div class="t">Cosmology</div>
+    <span class="s">Expansion, redshift and the history of the universe</span>
+  </a>
+</nav>
+
+<footer class="t-footer">
+  <div class="wrap">
+    <p>Astrophysics Tutorial · a companion to <a href="../">The Cosmos</a>. Everything on this page runs locally in your browser — no libraries, no network requests.</p>
+    <p><a href="#top">Back to the top ↑</a></p>
+  </div>
+</footer>
+
+<script src="tutorial.js"></script>
+<script>
+(function () {
+  'use strict';
+  var canvas = document.getElementById('rotCanvas');
+  var ctx = canvas.getContext('2d');
+  var slider = document.getElementById('haloSlider');
+  var haloVal = document.getElementById('haloVal');
+  var roV15 = document.getElementById('roV15');
+  var roShare = document.getElementById('roShare');
+  var roVb15 = document.getElementById('roVb15');
+  var roData15 = document.getElementById('roData15');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#haloPresets .chip'));
+
+  var G = 4.300917270e-6; // kpc (km/s)^2 / Msun
+  var MB = 5.5e10, A = 2.5, VH = 200, RH = 3;
+
+  function vb(r) { return Math.sqrt(G * MB * r * r / Math.pow(r * r + A * A, 1.5)); }
+  function vh(r) { return VH * Math.sqrt(Math.max(0, 1 - (RH / r) * Math.atan(r / RH))); }
+  function total(r, f) { var b = vb(r), h = vh(r); return Math.sqrt(b * b + f * h * h); }
+
+  // deterministic illustrative "observations" generated from the fiducial model
+  var DATA = [];
+  for (var i = 0; i < 16; i++) {
+    var r = 1.2 + i * 1.2;
+    var v = total(r, 1) + 3.2 * Math.sin(r * 1.9 + 0.7) + 1.4 * Math.cos(r * 0.8);
+    DATA.push({ r: r, v: v, err: 3.5 });
+  }
+  var data15 = null;
+  for (var d = 0; d < DATA.length; d++) if (Math.abs(DATA[d].r - 15) < 0.9) data15 = DATA[d].v;
+
+  var W = 0, H = 0, DPR = 1;
+  function resize() {
+    if (!canvas.clientWidth || !canvas.clientHeight) return;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    draw();
+  }
+
+  function draw() {
+    if (!W || !H) return;
+    var f = parseFloat(slider.value);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    var narrow = W < 520;
+    var L = narrow ? 38 : 48, R = 14, TM = 16, BM = 36;
+    var pw = W - L - R, ph = H - TM - BM;
+    var X = function (r) { return L + r / 20 * pw; };
+    var Y = function (v) { return TM + (1 - Math.min(250, Math.max(0, v)) / 250) * ph; };
+
+    // grid
+    ctx.font = '10px ui-monospace, Consolas, monospace';
+    ctx.lineWidth = 1;
+    ctx.textBaseline = 'middle';
+    for (var yv = 0; yv <= 250; yv += 50) {
+      var gy = Math.round(Y(yv)) + 0.5;
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.beginPath(); ctx.moveTo(L, gy); ctx.lineTo(L + pw, gy); ctx.stroke();
+      ctx.fillStyle = 'rgba(180,190,215,0.6)';
+      ctx.textAlign = 'right';
+      ctx.fillText(String(yv), L - 7, gy);
+    }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (var xv = 0; xv <= 20; xv += 5) {
+      var gx = Math.round(X(xv)) + 0.5;
+      ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+      ctx.beginPath(); ctx.moveTo(gx, TM); ctx.lineTo(gx, TM + ph); ctx.stroke();
+      ctx.fillStyle = 'rgba(180,190,215,0.6)';
+      ctx.fillText(String(xv), gx, TM + ph + 8);
+    }
+    ctx.fillStyle = 'rgba(150,160,190,0.75)';
+    ctx.textAlign = 'right';
+    ctx.fillText('radius (kpc)', L + pw, TM + ph + 22);
+    ctx.save();
+    ctx.translate(12, TM + ph / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(150,160,190,0.7)';
+    ctx.fillText('circular speed (km/s)', 0, 0);
+    ctx.restore();
+
+    function curve(fn, color, dash, width, glow) {
+      ctx.beginPath();
+      for (var k = 0; k <= 120; k++) {
+        var r = 20 * k / 120;
+        var v = fn(r);
+        if (k === 0) ctx.moveTo(X(r), Y(v)); else ctx.lineTo(X(r), Y(v));
+      }
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.setLineDash(dash);
+      ctx.lineJoin = 'round';
+      if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = 12; }
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.setLineDash([]);
+    }
+
+    curve(function (r) { return vb(r); }, 'rgba(255,196,107,0.85)', [5, 4], 1.7);
+    if (f > 0.005) curve(function (r) { return Math.sqrt(f) * vh(r); }, 'rgba(138,125,255,0.9)', [5, 4], 1.7);
+
+    // data points + error bars
+    for (var q = 0; q < DATA.length; q++) {
+      var pt = DATA[q];
+      var px = X(pt.r), py = Y(pt.v);
+      ctx.strokeStyle = 'rgba(255,244,224,0.45)';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(px, Y(pt.v - pt.err)); ctx.lineTo(px, Y(pt.v + pt.err)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px - 3, Y(pt.v - pt.err)); ctx.lineTo(px + 3, Y(pt.v - pt.err)); ctx.moveTo(px - 3, Y(pt.v + pt.err)); ctx.lineTo(px + 3, Y(pt.v + pt.err)); ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(px, py, 3.6, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff4e0';
+      ctx.shadowColor = 'rgba(255,244,224,0.7)'; ctx.shadowBlur = 8;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(5,7,13,0.9)'; ctx.lineWidth = 1; ctx.stroke();
+    }
+
+    // total curve last, on top
+    curve(function (r) { return total(r, f); }, '#cfe0ff', [], 2.6, 'rgba(160,190,255,0.65)');
+
+    // highlight r = 15 kpc
+    var x15 = X(15);
+    ctx.strokeStyle = 'rgba(255,207,135,0.3)';
+    ctx.setLineDash([2, 4]);
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x15 + 0.5, TM); ctx.lineTo(x15 + 0.5, TM + ph); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // readouts
+    var b15 = vb(15), h15 = vh(15), t15 = total(15, f);
+    var share = (f * h15 * h15) / (b15 * b15 + f * h15 * h15) * 100;
+    haloVal.textContent = '× ' + f.toFixed(2);
+    roV15.innerHTML = t15.toFixed(0) + ' <span class="unit">km/s</span>';
+    roShare.textContent = (f < 0.005 ? 0 : Math.round(share)) + '%';
+    roVb15.innerHTML = b15.toFixed(0) + ' <span class="unit">km/s</span>';
+    roData15.innerHTML = data15.toFixed(0) + ' <span class="unit">km/s</span>';
+  }
+
+  function onInput() {
+    var f = parseFloat(slider.value);
+    chips.forEach(function (ch) { ch.classList.toggle('active', Math.abs(parseFloat(ch.dataset.f) - f) < 0.004); });
+    draw();
+  }
+  slider.addEventListener('input', onInput);
+  chips.forEach(function (ch) {
+    ch.addEventListener('click', function () { slider.value = ch.dataset.f; onInput(); });
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+  window.addEventListener('resize', resize);
+  resize();
+  onInput();
+})();
+</script>
+</body>
+</html>

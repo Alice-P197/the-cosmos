@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Chapter 1: how light carries temperature, motion and composition from the cosmos — blackbody radiation, Wien's law, Stefan–Boltzmann law, spectra and redshift.">
+<title>01 · Light Tells the Story — Astrophysics Tutorial</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffcf87'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%238a7dff' stroke-width='2' stroke-dasharray='4 7'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="style.css">
+<style>
+  .w-swatch#swatch{width:14px;height:14px}
+  .mob-hide{display:none}
+</style>
+</head>
+<body id="top">
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="t-nav" id="tnav" aria-label="Tutorial">
+  <a class="t-brand" href="./"><span class="glyph" aria-hidden="true">✦</span> The Cosmos <small>Tutorial</small></a>
+  <div class="t-links">
+    <a href="./">All chapters</a>
+    <a href="../" class="hide-sm">Field guide ↗</a>
+  </div>
+</nav>
+
+<header class="ch-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="./">Tutorial</a><span class="sep">/</span><span class="now">Chapter 01</span><span class="sep">/</span><span>Light</span></div>
+    <h1>Light tells <em>the story</em></h1>
+    <p class="ch-lede">Almost everything we know about the universe arrives as light — or a photon of some other wavelength. Learn to read its spectrum, and a single ray of starlight gives up a temperature, a velocity and a composition.</p>
+    <div class="ch-meta">
+      <span><b>Level</b> · first-year friendly</span>
+      <span><b>Time</b> · ~20 min</span>
+      <span><b>Interactive</b> · Planck curve explorer</span>
+      <span><b>Exercises</b> · 5 with solutions</span>
+    </div>
+    <div class="objectives">
+      <b>By the end you can</b>
+      <ul>
+        <li>Explain why a hotter object radiates more power and peaks at a shorter wavelength.</li>
+        <li>Use Wien's displacement law and the Stefan–Boltzmann law to estimate temperatures and luminosities.</li>
+        <li>Read a redshift and convert it to a recession speed for small redshifts.</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap chapter-layout">
+  <article class="prose">
+
+    <h2 id="message">The message in a spectrum</h2>
+    <p>Astronomers are detectives who can never visit the scene. We cannot scoop up a piece of the Sun, hold a distant galaxy in a laboratory, or wait a million years to see how a nebula turns out. Instead we collect photons — radio waves, infrared, visible light, ultraviolet, X-rays and gamma rays — and measure how many arrive at each wavelength.</p>
+    <p>That measurement is a <strong>spectrum</strong>: a graph of brightness against wavelength. A single spectrum carries three separate kinds of information, and this chapter is about extracting the first two directly and seeing how the third unlocks everything else:</p>
+    <ul>
+      <li><strong>The shape of the continuum</strong> tells you the temperature of the emitting surface.</li>
+      <li><strong>The total power</strong> combined with a known distance tells you the object's luminosity, and hence its size.</li>
+      <li><strong>Lines and their shifts</strong> tell you what the object is made of and how fast it is moving toward or away from you.</li>
+    </ul>
+    <p>The visible band is a razor-thin slice of the electromagnetic spectrum — roughly 380 nm (violet) to 750 nm (red), about one octave. Much of astrophysics happens in the bands our eyes cannot see: the cool dust of a star-forming cloud glows in the infrared, hot gas around a black hole shines in X-rays, and the cooled afterglow of the Big Bang fills the sky as microwaves.</p>
+
+    <h2 id="blackbody">Thermal radiation and the Planck curve</h2>
+    <p>Any dense, opaque body that has had time to settle into thermal equilibrium radiates a universal spectrum called <strong>blackbody radiation</strong>. It depends on one number only: the temperature <em>T</em>. A star is not a perfect blackbody — its outer layers are a gas with absorption lines and the light comes from a range of depths — but the smooth continuum is often remarkably close, and the idealisation is the right place to start.</p>
+
+    <div class="equation">
+      <div class="eq-label">Planck's law — spectral radiance per unit wavelength</div>
+      B<sub>λ</sub>(T) = <span class="frac"><span>2hc<sup>2</sup></span><span>λ<sup>5</sup></span></span> · <span class="frac"><span>1</span><span>e<sup>hc / (λ k<sub>B</sub>T)</sup> − 1</span></span>
+    </div>
+    <p>Here <em>h</em> = 6.626 × 10<sup>−34</sup> J·s is Planck's constant, <em>c</em> = 2.998 × 10<sup>8</sup> m/s is the speed of light, <em>k</em><sub>B</sub> = 1.381 × 10<sup>−23</sup> J/K is Boltzmann's constant, and λ is the wavelength. The quantity <em>B</em><sub>λ</sub> is power per unit area, per unit solid angle, per unit wavelength. You do not need to memorise the formula; you need to see what it does.</p>
+    <p>Two features follow from the shape of that curve, and they are the workhorses of stellar astronomy.</p>
+
+    <h3>Wien's displacement law: hotter means bluer</h3>
+    <div class="equation">
+      <div class="eq-label">Wien's displacement law</div>
+      λ<sub>max</sub> T = b ≈ 2.898 × 10<sup>−3</sup> m·K
+    </div>
+    <p>As a body gets hotter, the wavelength at which its spectrum peaks moves inward, toward shorter wavelengths. For the Sun, λ<sub>max</sub> ≈ 500 nm falls squarely in the visible band, which is no accident: human eyes evolved under this particular star. Cool a piece of metal to 3,000 K and it glows orange-red; heat it to 6,000 K and it shines yellow-white; at 30,000 K the peak has moved into the ultraviolet and the visible tail looks blue-white.</p>
+
+    <h3>Stefan–Boltzmann law: hotter means vastly brighter</h3>
+    <div class="equation">
+      <div class="eq-label">Total flux and luminosity</div>
+      F = σ T<sup>4</sup> &nbsp;&nbsp;&nbsp;&nbsp; L = 4π R<sup>2</sup> σ T<sup>4</sup>
+    </div>
+    <p>Integrating the Planck curve over all wavelengths gives the total power radiated per square metre of surface, <em>F</em> = σ<em>T</em><sup>4</sup>, with σ = 5.670 × 10<sup>−8</sup> W m<sup>−2</sup> K<sup>−4</sup>. For a spherical star of radius <em>R</em>, multiply by the surface area 4π<em>R</em><sup>2</sup> to get its luminosity <em>L</em>. The fourth power is dramatic: double the temperature and the surface radiates sixteen times as much power per square metre, while the peak wavelength halves.</p>
+    <p>For the Sun (T ≈ 5,772 K, R ≈ 6.96 × 10<sup>8</sup> m), this gives F ≈ 6.3 × 10<sup>7</sup> W/m² at the surface and L ≈ 3.83 × 10<sup>26</sup> W. That is the single number that anchors almost every other calculation in this tutorial.</p>
+
+    <figure class="widget" id="planck-widget">
+      <div class="widget-head">
+        <div class="w-title">Planck curve explorer</div>
+        <div class="w-tag">Interactive · try predicting before you drag</div>
+      </div>
+      <div class="w-stage"><canvas id="planckCanvas" aria-label="Plot of blackbody spectrum at the selected temperature"></canvas></div>
+      <div class="w-controls">
+        <div class="w-row">
+          <span class="w-label">Temperature</span>
+          <input class="range" type="range" id="tempSlider" min="1000" max="30000" step="1" value="5772" aria-label="Blackbody temperature in kelvin">
+          <span class="w-val" id="tempVal">5,772 K</span>
+        </div>
+        <div class="w-presets" id="tempPresets">
+          <button type="button" class="chip" data-temp="1500">1,500 K</button>
+          <button type="button" class="chip" data-temp="3200">Red dwarf · 3,200 K</button>
+          <button type="button" class="chip active" data-temp="5772">Sun · 5,772 K</button>
+          <button type="button" class="chip" data-temp="10000">A star · 10,000 K</button>
+          <button type="button" class="chip" data-temp="20000">Hot star · 20,000 K</button>
+        </div>
+      </div>
+      <div class="w-readouts">
+        <div class="ro-card"><span class="k">Peak wavelength</span><span class="v" id="roPeak">502 nm</span></div>
+        <div class="ro-card"><span class="k">Approx. colour</span><span class="v" id="roColor"><span class="w-swatch" id="swatch"></span><span id="roColorName" style="font-size:.78em;vertical-align:middle">white</span></span></div>
+        <div class="ro-card"><span class="k">Peak radiance · W m⁻² sr⁻¹ nm⁻¹</span><span class="v" id="roPeakB">—</span></div>
+        <div class="ro-card"><span class="k">Surface flux · W m⁻²</span><span class="v" id="roFlux">—</span></div>
+      </div>
+      <figcaption class="w-caption">The curve is the exact Planck function on a logarithmic brightness axis. Colours shown are an approximate sRGB rendering of blackbody colour — real stars have muted colours and the Sun is white seen from space.</figcaption>
+    </figure>
+
+    <div class="callout key">
+      <span class="label">Check the scaling</span>
+      <p>At 3,000 K, Planck's law peaks near 966 nm (infrared) and the surface flux is about 4.6 × 10<sup>6</sup> W/m². Raise the temperature to 10,000 K and the peak moves to 290 nm, roughly 3.3× shorter, while the flux jumps by (10/3)<sup>4</sup> ≈ 123×. Drag the slider to those values and check the readouts against your estimate.</p>
+    </div>
+
+    <h2 id="redshift">Spectral lines, Doppler shift and redshift</h2>
+    <p>A real spectrum is not just a smooth curve. Atoms absorb and emit light at specific wavelengths set by their energy levels, so a spectrum shows narrow dark or bright lines stamped on the continuum like a barcode. Hydrogen's red Hα line at 656.3 nm, sodium's yellow doublet near 589 nm, and the calcium H and K lines in the violet are common examples. The pattern identifies which elements are present and, in the case of ionised gas, the temperature and density.</p>
+    <p>The lines do something even more useful: they move. If a source recedes from us, each wavelength is stretched by a factor (1 + <em>v</em>/<em>c</em>) in the non-relativistic limit, and the whole pattern slides toward the red end of the spectrum. If the source approaches, the lines shift toward the blue. The fractional shift is</p>
+    <div class="equation">
+      <div class="eq-label">Doppler shift and redshift</div>
+      <span class="frac"><span>Δλ</span><span>λ</span></span> = <span class="frac"><span>v</span><span>c</span></span> &nbsp;&nbsp;(v ≪ c) &nbsp;&nbsp;&nbsp;&nbsp; z ≡ <span class="frac"><span>λ<sub>obs</sub> − λ<sub>emit</sub></span><span>λ<sub>emit</sub></span></span> = <span class="frac"><span>v</span><span>c</span></span>
+    </div>
+    <p>A galaxy whose Hα line appears at 689.1 nm instead of 656.3 nm has Δλ = 32.8 nm, so z = 0.050. For such a small redshift, <em>v</em> ≈ <em>cz</em> ≈ 15,000 km/s. For larger redshifts, <em>v</em> = <em>cz</em> is no longer a physical speed: the stretching comes from the expansion of space itself, and Chapter 6 handles it properly with the scale factor. The definition of <em>z</em> as a wavelength ratio works at every redshift, which is why astronomers quote <em>z</em> rather than speed.</p>
+
+    <div class="callout">
+      <span class="label">Line vs. continuum</span>
+      <p>The continuum shape tells you the temperature of the <em>surface</em> that emits the light; the lines tell you about the cooler gas above it and about the object's motion. Always ask which one a particular measurement is using.</p>
+    </div>
+
+    <h2 id="limits">What this model leaves out</h2>
+    <p>Blackbody radiation is a spectacularly good starting point, and it is worth being precise about where reality departs from it. Real stars have atmospheres in which temperature falls with height, so lines are formed over a range of depths and the continuum is slightly dimmer and redder than a pure blackbody of the same effective temperature. Dust between us and a star absorbs blue light preferentially and re-radiates it in the infrared. And a measured flux is not a luminosity until you know the distance — the same star looks four times fainter at twice the distance.</p>
+    <p>Those complications are not reasons to distrust the spectrum; they are the extra information that lets us measure extinction, distance and composition. The idealisation gives the temperature scale; the deviations carry the detail.</p>
+
+    <section class="exercises">
+      <h2 class="no-num">Exercises</h2>
+      <ol class="ex-list">
+        <li class="ex">
+          <p class="q">Star A's spectrum peaks at 400 nm; Star B's peaks at 800 nm. What is the ratio of their surface temperatures, and the ratio of the power they radiate per square metre of surface?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>Wien's law says T ∝ 1/λ<sub>max</sub>, so Star A is twice as hot as Star B: T<sub>A</sub>/T<sub>B</sub> = 800/400 = 2.</p>
+            <p>Stefan–Boltzmann says flux ∝ T⁴, so Star A radiates 2⁴ = <strong>16 times</strong> as much power per square metre of surface.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">The Sun's spectrum peaks near 500 nm. Use Wien's law to estimate its surface temperature. If another star has the same radius but a temperature of 2,886 K, how does its luminosity compare with the Sun's?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>T = b / λ<sub>max</sub> = (2.898 × 10<sup>−3</sup> m·K) / (500 × 10<sup>−9</sup> m) ≈ 5,800 K, close to the Sun's effective temperature of 5,772 K.</p>
+            <p>The second star is half as hot (2,886 × 2 = 5,772). With the same radius, L ∝ T⁴, so its luminosity is (1/2)⁴ = <strong>1/16</strong> of the Sun's.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">A distant galaxy shows the hydrogen Hα line at 669.4 nm instead of its rest wavelength of 656.3 nm. Calculate the redshift and estimate the recession speed.</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>z = (669.4 − 656.3) / 656.3 = 13.1 / 656.3 ≈ 0.020.</p>
+            <p>For small z, v ≈ cz = 3.00 × 10<sup>5</sup> km/s × 0.020 = <strong>6,000 km/s</strong>. The non-relativistic formula is fine here (v/c = 2%).</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">What is the peak wavelength of the cosmic microwave background, a blackbody at 2.725 K? Which electromagnetic band does it fall in?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>λ<sub>max</sub> = (2.898 × 10<sup>−3</sup> m·K) / (2.725 K) ≈ 1.06 × 10<sup>−3</sup> m = <strong>1.06 mm</strong>.</p>
+            <p>That is in the microwave region (between infrared and radio), which is why the relic glow is called the cosmic microwave background.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">Two stars have identical surface temperatures, but Star X appears 100 times brighter in total luminosity than Star Y. What is the ratio of their radii?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>With the same temperature, L ∝ R² (from L = 4πR²σT⁴). If L<sub>X</sub>/L<sub>Y</sub> = 100, then R<sub>X</sub>/R<sub>Y</sub> = √100 = <strong>10</strong>.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="sources">
+      <h3>Sources &amp; further reading</h3>
+      <ul>
+        <li><b>OpenStax, <i>Astronomy 2e</i></b> — chapters on radiation, spectra and the Doppler effect (free online textbook).</li>
+        <li><b>Carroll &amp; Ostlie, <i>An Introduction to Modern Astrophysics</i></b> — Chapters 3 and 5 for the derivation of Planck's law and stellar spectra.</li>
+        <li><b>Fixsen (2009), <i>ApJ</i> 707, 916</b> — COBE/FIRAS measurement of the CMB temperature, 2.72548 ± 0.00057 K.</li>
+        <li><b>Planck Collaboration (2020), <i>Planck 2018 results VI</i></b> — the CMB spectrum is the most perfect blackbody ever measured.</li>
+      </ul>
+    </section>
+
+  </article>
+
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <ol id="tocList"></ol>
+    <div class="toc-extra">Chapter 01 of 07<br>Next: stars</div>
+  </aside>
+</main>
+
+<nav class="chapter-nav wrap" aria-label="Chapter navigation">
+  <a class="ch-nav-card" href="./">
+    <div class="k">← Tutorial index</div>
+    <div class="t">All chapters</div>
+    <span class="s">Astrophysics, from first principles</span>
+  </a>
+  <a class="ch-nav-card next" href="02-stars.html">
+    <div class="k">Chapter 02 →</div>
+    <div class="t">How a star stands up</div>
+    <span class="s">Hydrostatic equilibrium and the HR diagram</span>
+  </a>
+</nav>
+
+<footer class="t-footer">
+  <div class="wrap">
+    <p>Astrophysics Tutorial · a companion to <a href="../">The Cosmos</a>. Everything on this page runs locally in your browser — no libraries, no network requests.</p>
+    <p><a href="#top">Back to the top ↑</a></p>
+  </div>
+</footer>
+
+<script src="tutorial.js"></script>
+<script>
+(function () {
+  'use strict';
+  var canvas = document.getElementById('planckCanvas');
+  var ctx = canvas.getContext('2d');
+  var slider = document.getElementById('tempSlider');
+  var tempVal = document.getElementById('tempVal');
+  var roPeak = document.getElementById('roPeak');
+  var roColorName = document.getElementById('roColorName');
+  var swatch = document.getElementById('swatch');
+  var roPeakB = document.getElementById('roPeakB');
+  var roFlux = document.getElementById('roFlux');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#tempPresets .chip'));
+
+  var h = 6.62607015e-34, c = 2.99792458e8, kB = 1.380649e-23, sigma = 5.670374419e-8;
+  var WIEN = 2.897771955e-3;
+  var B_SUN_PEAK = 2.624e4; // W m^-2 sr^-1 nm^-1, approximate peak radiance of a 5772 K blackbody
+
+  var SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+  function sup(n) { return String(n).split('').map(function (ch) { return SUP[ch] || ch; }).join(''); }
+  function sci(x, d) {
+    if (!isFinite(x) || x === 0) return '0';
+    var e = Math.floor(Math.log10(Math.abs(x)));
+    var m = x / Math.pow(10, e);
+    if (Math.abs(+m.toFixed(d)) >= 10) { m /= 10; return m.toFixed(d) + ' × 10' + sup(e + 1); }
+    return m.toFixed(d) + ' × 10' + sup(e);
+  }
+
+  // spectral radiance per nm, W m^-2 sr^-1 nm^-1
+  function planckB(lnm, T) {
+    var l = lnm * 1e-9;
+    var x = h * c / (l * kB * T);
+    if (x > 700) return 0;
+    var B = (2 * h * c * c / Math.pow(l, 5)) / (Math.exp(x) - 1); // per metre
+    return B * 1e-9; // per nm
+  }
+
+  // Tanner Helland style approximation of blackbody colour in sRGB
+  function bbColor(T) {
+    var t = Math.min(40000, Math.max(1000, T)) / 100, r, g, b;
+    if (t <= 66) r = 255; else r = 329.698727446 * Math.pow(t - 60, -0.1332047592);
+    if (t <= 66) g = 99.4708025861 * Math.log(t) - 161.1195681661; else g = 288.1221695283 * Math.pow(t - 60, -0.0755148492);
+    if (t >= 66) b = 255; else if (t <= 19) b = 0; else b = 138.5177312231 * Math.log(t - 10) - 305.0447927307;
+    return [Math.round(Math.min(255, Math.max(0, r))), Math.round(Math.min(255, Math.max(0, g))), Math.round(Math.min(255, Math.max(0, b)))];
+  }
+  function colorName(T) {
+    if (T < 1800) return 'orange-red';
+    if (T < 3200) return 'orange-red';
+    if (T < 4500) return 'orange';
+    if (T < 5600) return 'yellow-white';
+    if (T < 6500) return 'warm white';
+    if (T < 8500) return 'white';
+    if (T < 15000) return 'blue-white';
+    return 'blue';
+  }
+
+  var W = 0, H = 0, DPR = 1;
+  function resize() {
+    if (!canvas.clientWidth || !canvas.clientHeight) return;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    draw();
+  }
+
+  function draw() {
+    if (!W || !H) return;
+    var T = parseFloat(slider.value);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    var narrow = W < 520;
+    var L = 54, R = 14, TM = 18, BM = 34;
+    var pw = W - L - R, ph = H - TM - BM;
+    var xmin = 50, xmax = 3200;
+    var ymin = -6, ymax = 4.2;
+    var X = function (lnm) { return L + (lnm - xmin) / (xmax - xmin) * pw; };
+    var Y = function (v) { return TM + (ymax - Math.log10(Math.max(v, 1e-30))) / (ymax - ymin) * ph; };
+
+    // visible band
+    ctx.fillStyle = 'rgba(255,207,135,0.05)';
+    ctx.fillRect(X(380), TM, X(750) - X(380), ph);
+    if (W > 480) {
+      ctx.fillStyle = 'rgba(255,207,135,0.55)';
+      ctx.font = '9px ui-monospace, Consolas, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('visible', (X(380) + X(750)) / 2, TM - 5);
+    }
+
+    // grid
+    ctx.font = '10px ui-monospace, Consolas, monospace';
+    ctx.lineWidth = 1;
+    var yTicks = [-6, -4, -2, 0, 2, 4];
+    var yLabels = ['10⁻⁶', '10⁻⁴', '10⁻²', '1', '10²', '10⁴'];
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for (var i = 0; i < yTicks.length; i++) {
+      var yy = Math.round(TM + (ymax - yTicks[i]) / (ymax - ymin) * ph) + 0.5;
+      ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+      ctx.beginPath(); ctx.moveTo(L, yy); ctx.lineTo(L + pw, yy); ctx.stroke();
+      ctx.fillStyle = 'rgba(180,190,215,0.6)';
+      ctx.fillText(yLabels[i], L - 7, yy);
+    }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    var xTicks = [500, 1000, 1500, 2000, 2500, 3000];
+    for (var j = 0; j < xTicks.length; j++) {
+      if (narrow && xTicks[j] % 1000 !== 0) continue;
+      var xx = X(xTicks[j]);
+      ctx.strokeStyle = 'rgba(255,255,255,0.055)';
+      ctx.beginPath(); ctx.moveTo(xx, TM); ctx.lineTo(xx, TM + ph); ctx.stroke();
+      ctx.fillStyle = 'rgba(180,190,215,0.55)';
+      ctx.fillText(String(xTicks[j]), xx, TM + ph + 8);
+    }
+    ctx.fillStyle = 'rgba(150,160,190,0.75)';
+    ctx.textAlign = 'right';
+    ctx.fillText('wavelength (nm)', L + pw, TM + ph + 20);
+    ctx.save();
+    ctx.translate(12, TM + ph / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(150,160,190,0.7)';
+    ctx.fillText('relative brightness (log scale)', 0, 0);
+    ctx.restore();
+
+    // curve
+    var col = bbColor(T);
+    var steps = Math.max(160, Math.round(pw));
+    var xs = [], ys = [];
+    for (var s = 0; s <= steps; s++) {
+      var lnm = xmin + (xmax - xmin) * (s / steps);
+      var b = planckB(lnm, T) / B_SUN_PEAK;
+      var lg = Math.log10(Math.max(b, 1e-30));
+      xs.push(X(lnm));
+      ys.push(TM + (ymax - Math.min(ymax, Math.max(ymin, lg))) / (ymax - ymin) * ph);
+    }
+    // fill under curve
+    var grad = ctx.createLinearGradient(0, TM, 0, TM + ph);
+    grad.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0.22)');
+    grad.addColorStop(1, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0.0)');
+    ctx.beginPath();
+    ctx.moveTo(xs[0], TM + ph);
+    for (var k = 0; k < xs.length; k++) ctx.lineTo(xs[k], ys[k]);
+    ctx.lineTo(xs[xs.length - 1], TM + ph);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    ctx.beginPath();
+    for (var m = 0; m < xs.length; m++) { if (m === 0) ctx.moveTo(xs[m], ys[m]); else ctx.lineTo(xs[m], ys[m]); }
+    ctx.lineWidth = 2.4;
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgb(' + col[0] + ',' + col[1] + ',' + col[2] + ')';
+    ctx.shadowColor = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0.55)';
+    ctx.shadowBlur = 14;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // peak marker
+    var lmax = WIEN / T * 1e9;
+    var peakB = planckB(lmax, T);
+    var px = X(lmax), py = Y(peakB / B_SUN_PEAK);
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+    ctx.setLineDash([3, 4]);
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, TM + ph); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#fff7e8';
+    ctx.shadowColor = 'rgba(255,255,255,0.8)'; ctx.shadowBlur = 12;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    var label = 'λmax = ' + Math.round(lmax) + ' nm';
+    ctx.font = '11px ui-monospace, Consolas, monospace';
+    var tw = ctx.measureText(label).width;
+    var lx = px + 10; if (lx + tw > L + pw - 4) lx = px - tw - 10;
+    var ly = py - 18; if (ly < TM + 4) ly = py + 12;
+    ctx.fillStyle = 'rgba(5,7,13,0.72)';
+    ctx.fillRect(lx - 5, ly - 3, tw + 10, 17);
+    ctx.fillStyle = '#fff4e0';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText(label, lx, ly);
+
+    // readouts
+    var flux = sigma * Math.pow(T, 4);
+    tempVal.textContent = Math.round(T).toLocaleString('en-US') + ' K';
+    roPeak.textContent = Math.round(lmax).toLocaleString('en-US') + ' nm';
+    roPeakB.textContent = sci(peakB, 2);
+    roFlux.textContent = sci(flux, 2);
+    roColorName.textContent = colorName(T);
+    swatch.style.background = 'rgb(' + col[0] + ',' + col[1] + ',' + col[2] + ')';
+    swatch.style.color = 'rgb(' + col[0] + ',' + col[1] + ',' + col[2] + ')';
+  }
+
+  function onInput() {
+    chips.forEach(function (ch) { ch.classList.toggle('active', Number(ch.dataset.temp) === Number(slider.value)); });
+    draw();
+  }
+  slider.addEventListener('input', onInput);
+  chips.forEach(function (ch) {
+    ch.addEventListener('click', function () {
+      slider.value = ch.dataset.temp;
+      onInput();
+    });
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+  window.addEventListener('resize', resize);
+  resize();
+  onInput();
+})();
+</script>
+</body>
+</html>

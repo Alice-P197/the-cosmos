@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Chapter 4: compact objects and gravitational waves — degeneracy pressure, event horizons, the Schwarzschild radius, and the chirp of merging black holes.">
+<title>04 · Compact Objects &amp; Gravitational Waves — Astrophysics Tutorial</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffcf87'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%238a7dff' stroke-width='2' stroke-dasharray='4 7'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="t-nav" id="tnav" aria-label="Tutorial">
+  <a class="t-brand" href="./"><span class="glyph" aria-hidden="true">✦</span> The Cosmos <small>Tutorial</small></a>
+  <div class="t-links">
+    <a href="./">All chapters</a>
+    <a href="../" class="hide-sm">Field guide ↗</a>
+  </div>
+</nav>
+
+<header class="ch-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="./">Tutorial</a><span class="sep">/</span><span class="now">Chapter 04</span><span class="sep">/</span><span>Compact objects</span></div>
+    <h1>Compact objects &amp; <em>gravitational waves</em></h1>
+    <p class="ch-lede">When a star runs out of fuel, gravity does not negotiate. Matter is crushed until quantum mechanics pushes back — or until nothing can. The most extreme remnants bend spacetime so sharply that their collisions ring across the universe.</p>
+    <div class="ch-meta">
+      <span><b>Level</b> · first-year friendly</span>
+      <span><b>Time</b> · ~24 min</span>
+      <span><b>Interactive</b> · Binary chirp lab</span>
+      <span><b>Exercises</b> · 5 with solutions</span>
+    </div>
+    <div class="objectives">
+      <b>By the end you can</b>
+      <ul>
+        <li>Explain how degeneracy pressure supports white dwarfs and neutron stars, and where both limits come from.</li>
+        <li>Calculate a Schwarzschild radius and interpret what an event horizon is — and is not.</li>
+        <li>Read a gravitational-wave chirp: relate chirp mass, frequency and inspiral time.</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap chapter-layout">
+  <article class="prose">
+
+    <h2 id="squeeze">Squeezing matter: degeneracy pressure</h2>
+    <p>Chapter 3 ended with three possible remnants. What supports the first two is not heat but a purely quantum effect. The Pauli exclusion principle forbids two electrons from occupying the same quantum state. If you compress a gas of electrons, they are forced into higher and higher momentum states, and that resistance — <strong>electron degeneracy pressure</strong> — does not depend on temperature. A white dwarf is the end state of a star whose electrons have been squeezed until this pressure balances gravity.</p>
+    <p>The balance is only possible up to a point. As the mass grows, the electrons become relativistic and their pressure rises more slowly than gravity. The maximum mass that electron degeneracy can support is the <strong>Chandrasekhar limit</strong>, about 1.4 M☉. Most white dwarfs sit around 0.6 M☉, with a radius close to Earth's (about 0.01 R☉) and a density near 10<sup>9</sup> kg/m³ — a tonne per cubic centimetre.</p>
+    <p>Push past a few times nuclear density and electrons are captured by protons, leaving neutrons. A <strong>neutron star</strong> is supported by neutron degeneracy pressure together with the repulsive core of the strong nuclear force. It packs 1.4 to about 2.2 solar masses into a sphere 10–20 km across, at densities around 10<sup>17</sup> kg/m³ — a teaspoon of its matter would weigh billions of tonnes. The exact maximum mass depends on the equation of state of matter above nuclear density, which is not known from first principles; a range of roughly 2.2–2.5 M☉ is conventionally quoted.</p>
+    <p>A useful measure of how extreme a compact object is is its <strong>compactness</strong>, <em>GM</em>/(<em>Rc</em>²). For the Sun it is about 2 × 10<sup>−6</sup>; for a white dwarf about 10<sup>−4</sup>; for a neutron star about 0.1–0.2. For a black hole, the event horizon sits at compactness 1/2. General relativity's corrections are small for white dwarfs, large for neutron stars, and decisive for black holes.</p>
+
+    <h2 id="horizon">The event horizon</h2>
+    <p>In 1916, Karl Schwarzschild found the first exact solution of Einstein's field equations describing the spacetime outside a spherical, non-rotating mass. With the right coordinates, its geometry is</p>
+    <div class="equation">
+      <div class="eq-label">Schwarzschild metric</div>
+      ds<sup>2</sup> = −(1 − r<sub>s</sub>/r) c<sup>2</sup> dt<sup>2</sup> + <span class="frac"><span>dr<sup>2</sup></span><span>1 − r<sub>s</sub>/r</span></span> + r<sup>2</sup> dΩ<sup>2</sup>
+    </div>
+    <p>At the radius where 1 − <em>r</em><sub>s</sub>/<em>r</em> = 0, something dramatic happens to the geometry. The <strong>Schwarzschild radius</strong> is</p>
+    <div class="equation">
+      <div class="eq-label">Schwarzschild radius</div>
+      r<sub>s</sub> = <span class="frac"><span>2GM</span><span>c<sup>2</sup></span></span> ≈ 2.95 km × <span class="frac"><span>M</span><span>M<sub>☉</sub></span></span>
+    </div>
+    <p>For the Sun this is 2.95 km; for the Earth, 8.9 mm. For the supermassive black hole at the centre of the Milky Way, Sagittarius A*, with about 4.3 million solar masses, it is about 1.3 × 10<sup>7</sup> km — roughly 18 times the Sun's radius. For M87*, at 6.5 billion solar masses, it is about 128 astronomical units, larger than the orbit of Pluto.</p>
+    <p>An event horizon is not a surface of matter and not a cosmic vacuum cleaner. It is a boundary in spacetime: once you cross it, every future-directed path leads inward. Not even light can escape, which is why the object looks black. Farther out, gravity is ordinary — if the Sun were replaced by a black hole of the same mass, Earth's orbit would be unchanged. The classic picture of an expanding "hole" sucking in everything is wrong; what bends trajectories is mass, the same as it always was.</p>
+
+    <div class="callout">
+      <span class="label">Near, but not too near</span>
+      <p>For a non-rotating black hole, the photon sphere sits at 1.5 <em>r</em><sub>s</sub> and the innermost stable circular orbit (ISCO) at 3 <em>r</em><sub>s</sub>. Matter spiralling inward can orbit stably only outside the ISCO; inside it, it plunges. Real black holes rotate, which changes these numbers: a rapidly spinning black hole drags spacetime with it and allows stable orbits closer in.</p>
+    </div>
+
+    <h2 id="waves">Spacetime that rings: gravitational waves</h2>
+    <p>Einstein's equations have another consequence that took a century to verify directly. Accelerating masses with a changing quadrupole moment radiate <strong>gravitational waves</strong> — ripples in the metric that travel at the speed of light and stretch and squeeze space transversely as they pass. The effect is absurdly small: the strain <em>h</em> = Δ<em>L</em>/<em>L</em> from the first detected event was about 10<sup>−21</sup>, which over LIGO's 4 km arms is a change in length of about 4 × 10<sup>−18</sup> m — roughly a thousandth of the diameter of a proton.</p>
+    <p>On 14 September 2015, the two Advanced LIGO detectors recorded a signal now called <strong>GW150914</strong>. Two black holes of about 36 and 29 solar masses spiralled together and merged into one of about 62 solar masses; roughly three solar masses were radiated as gravitational waves in a fraction of a second. The signal is a <strong>chirp</strong>: as the orbit shrinks, the frequency rises and the amplitude grows, sweeping upward through the detector band until the objects merge and the final black hole rings down like a struck bell.</p>
+    <p>In the weak-field, slow-motion inspiral phase, two numbers summarize the waveform. The <strong>chirp mass</strong> is</p>
+    <div class="equation">
+      <div class="eq-label">Chirp mass</div>
+      ℳ = <span class="frac"><span>(m<sub>1</sub> m<sub>2</sub>)<sup>3/5</sup></span><span>(m<sub>1</sub> + m<sub>2</sub>)<sup>1/5</sup></span></span>
+    </div>
+    <p>and the time remaining until merger when the gravitational-wave frequency is <em>f</em> is, to leading Newtonian order,</p>
+    <div class="equation">
+      <div class="eq-label">Inspiral time from frequency f</div>
+      τ(f) = <span class="frac"><span>5</span><span>256</span></span> <span class="frac"><span>1</span><span>(π f)<sup>8/3</sup></span></span> <span class="frac"><span>1</span><span>(Gℳ/c<sup>3</sup>)<sup>5/3</sup></span></span>
+    </div>
+    <p>Measuring how fast the frequency sweeps up gives ℳ (as GW150914 showed: about 28 M☉, consistent with the component masses inferred from the full waveform). Measuring ℳ alone does not fix the two masses separately — a detail that matters for deciding what kind of objects merged.</p>
+    <p>On 17 August 2017, LIGO and Virgo detected <strong>GW170817</strong>: a merger of two neutron stars, with a chirp mass of about 1.2 M☉ lasting around a hundred seconds in band. Within two seconds, the Fermi satellite saw a short gamma-ray burst from the same direction, and telescopes worldwide watched a kilonova fade over the following days. The event confirmed that neutron-star mergers are the forge of heavy elements such as gold and platinum, and opened multi-messenger astronomy.</p>
+
+    <figure class="widget" id="chirp-widget">
+      <div class="widget-head">
+        <div class="w-title">Binary chirp lab</div>
+        <div class="w-tag">Interactive · drag the masses</div>
+      </div>
+      <div class="w-stage square-ish"><canvas id="chirpCanvas" aria-label="Schematic gravitational-wave chirp waveform for the selected binary"></canvas></div>
+      <div class="w-controls">
+        <div class="w-row">
+          <span class="w-label">Mass 1</span>
+          <input class="range" type="range" id="m1Slider" min="1" max="40" step="0.1" value="36" aria-label="Mass of first compact object in solar masses">
+          <span class="w-val" id="m1Val">36.0 M☉</span>
+        </div>
+        <div class="w-row">
+          <span class="w-label">Mass 2</span>
+          <input class="range" type="range" id="m2Slider" min="1" max="40" step="0.1" value="29" aria-label="Mass of second compact object in solar masses">
+          <span class="w-val" id="m2Val">29.0 M☉</span>
+        </div>
+        <div class="w-presets" id="binPresets">
+          <button type="button" class="chip active" data-m1="36" data-m2="29">GW150914-like · 36 + 29</button>
+          <button type="button" class="chip" data-m1="1.4" data-m2="1.4">Neutron stars · 1.4 + 1.4</button>
+          <button type="button" class="chip" data-m1="10" data-m2="10">Equal · 10 + 10</button>
+          <button type="button" class="chip" data-m1="30" data-m2="30">Heavy · 30 + 30</button>
+        </div>
+      </div>
+      <div class="w-readouts cols-3">
+        <div class="ro-card"><span class="k">Chirp mass ℳ</span><span class="v" id="roMc">—</span></div>
+        <div class="ro-card"><span class="k">Total mass</span><span class="v" id="roMtot">—</span></div>
+        <div class="ro-card"><span class="k">Inspiral from 20 Hz</span><span class="v" id="roTau">—</span></div>
+        <div class="ro-card"><span class="k">f<sub>ISCO</sub> estimate</span><span class="v" id="roFisco">—</span></div>
+        <div class="ro-card"><span class="k">2GM/c² of total mass</span><span class="v" id="roRs">—</span></div>
+        <div class="ro-card"><span class="k">Pair type (by mass)</span><span class="v" id="roKind" style="font-size:.95rem;font-family:var(--sans);color:#e9e5da;line-height:1.5">—</span></div>
+      </div>
+      <figcaption class="w-caption">Waveform is schematic (cycles compressed; amplitude and frequency both grow toward merger). Numerical readouts use the leading-order inspiral formulas in the text with G M☉/c³ = 4.925 × 10<sup>−6</sup> s.</figcaption>
+    </figure>
+
+    <div class="callout key">
+      <span class="label">Reading the lab</span>
+      <p>Set both masses to 1.4 M☉: the chirp mass is 1.22 M☉ and the inspiral from 20 Hz lasts about 2.6 minutes, with an ISCO frequency near 1,570 Hz. Move to 36 + 29 M☉: the chirp mass is 28 M☉, the inspiral from 20 Hz lasts under a second, and the ISCO frequency drops to about 68 Hz. Heavy binaries sweep through the band quickly and merge at lower frequencies — which is exactly why the shape of a chirp encodes the masses.</p>
+    </div>
+
+    <h2 id="unknowns">What is still unknown</h2>
+    <p>The existence of black holes and gravitational waves is no longer in doubt, but several deep questions remain. The neutron-star equation of state is still being narrowed down by gravitational-wave and X-ray observations; the maximum neutron-star mass and the composition of the densest matter are open. The boundary between the heaviest neutron stars and the lightest black holes — the "lower mass gap" — is poorly mapped. The origin of the heaviest binary black holes, such as those in GW150914, is debated: were they born massive, or built up through repeated mergers in dense clusters? And at the foundations, the event horizon sits precisely where general relativity and quantum mechanics collide; whether black holes preserve quantum information, and what replaces the horizon in a full theory of quantum gravity, remain unsolved.</p>
+
+    <section class="exercises">
+      <h2 class="no-num">Exercises</h2>
+      <ol class="ex-list">
+        <li class="ex">
+          <p class="q">Calculate the Schwarzschild radius of the Sun (M = 1.99 × 10<sup>30</sup> kg) and of the Earth (M = 5.97 × 10<sup>24</sup> kg).</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>Use r<sub>s</sub> = 2GM/c², or the handy form r<sub>s</sub> ≈ 2.95 km × (M/M<sub>☉</sub>).</p>
+            <p>Sun: r<sub>s</sub> ≈ <strong>2.95 km</strong>. Earth: (M<sub>Earth</sub>/M<sub>☉</sub>) = 3.00 × 10<sup>−6</sup>, so r<sub>s</sub> ≈ 2.95 km × 3.00 × 10<sup>−6</sup> ≈ 8.9 × 10<sup>−3</sup> m ≈ <strong>8.9 mm</strong> — about the size of a small marble.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">Two black holes of 10 M☉ and 10 M☉ are about to merge. What is their chirp mass? If each mass doubled to 20 M☉, by what factor would the chirp mass increase?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>ℳ = (10 × 10)<sup>3/5</sup> / (20)<sup>1/5</sup> = 100<sup>0.6</sup> / 20<sup>0.2</sup> ≈ 15.85 / 1.82 ≈ <strong>8.7 M☉</strong>. (For equal masses, ℳ = m / 2<sup>1/5</sup> ≈ 0.871 m.)</p>
+            <p>ℳ scales linearly with mass, so doubling both masses doubles the chirp mass: <strong>× 2</strong>, to 17.4 M☉.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">Explain in a few sentences why an event horizon is not a solid surface and why a black hole of the Sun's mass would not "suck in" the Earth.</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>The horizon is a boundary in spacetime beyond which all future paths point inward; there is no material surface there. Outside the horizon, gravity depends only on the enclosed mass (in the spherical case), so a black hole of one solar mass produces the same gravitational field as the Sun at planetary distances. If the Sun were replaced by a black hole of the same mass, Earth would continue in the same orbit (though it would become very cold and dark).</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">The inspiral time at fixed frequency scales as τ ∝ ℳ<sup>−5/3</sup>. If a binary's chirp mass is twice that of another binary, how does its inspiral time from 20 Hz compare?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>τ<sub>2</sub>/τ<sub>1</sub> = (2)<sup>−5/3</sup> ≈ 1 / 3.17 ≈ <strong>0.315</strong>. The heavier binary merges roughly three times faster from the same starting frequency — which is why heavy black-hole chirps last under a second in the band while neutron-star inspirals last minutes.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">A gravitational-wave detector with a 4 km arm measures a strain of h = 10<sup>−21</sup>. How much does the arm length change? Compare this with the diameter of a proton (about 1.7 × 10<sup>−15</sup> m).</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>ΔL = hL = 10<sup>−21</sup> × 4 × 10<sup>3</sup> m = <strong>4 × 10<sup>−18</sup> m</strong>.</p>
+            <p>This is about 4 × 10<sup>−18</sup> / 1.7 × 10<sup>−15</sup> ≈ 1/400 of a proton diameter — which is why gravitational-wave detectors are among the most sensitive instruments ever built.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="sources">
+      <h3>Sources &amp; further reading</h3>
+      <ul>
+        <li><b>Schwarzschild (1916), <i>Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften</i></b> — the original metric.</li>
+        <li><b>Abbott et al. (2016), <i>Physical Review Letters</i> 116, 061102</b> — observation of gravitational waves from a binary black hole merger (GW150914).</li>
+        <li><b>Abbott et al. (2017), <i>Physical Review Letters</i> 119, 161101</b> and <i>ApJ</i> 848, L12 — GW170817, the binary neutron-star merger.</li>
+        <li><b>Event Horizon Telescope Collaboration (2019), <i>ApJL</i> 875, L1–L6</b> — first image of the shadow of M87*.</li>
+        <li><b>Carroll &amp; Ostlie, <i>An Introduction to Modern Astrophysics</i></b> — Chapters 16–18 and 24 for compact objects and general relativity.</li>
+      </ul>
+    </section>
+
+  </article>
+
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <ol id="tocList"></ol>
+    <div class="toc-extra">Chapter 04 of 07<br>Next: galaxies &amp; dark matter</div>
+  </aside>
+</main>
+
+<nav class="chapter-nav wrap" aria-label="Chapter navigation">
+  <a class="ch-nav-card" href="03-lifecycles.html">
+    <div class="k">← Chapter 03</div>
+    <div class="t">Stellar lifecycles</div>
+    <span class="s">Fusion, lifetimes and endpoints by mass</span>
+  </a>
+  <a class="ch-nav-card next" href="05-galaxies.html">
+    <div class="k">Chapter 05 →</div>
+    <div class="t">Galaxies &amp; dark matter</div>
+    <span class="s">Flat rotation curves and the invisible halo</span>
+  </a>
+</nav>
+
+<footer class="t-footer">
+  <div class="wrap">
+    <p>Astrophysics Tutorial · a companion to <a href="../">The Cosmos</a>. Everything on this page runs locally in your browser — no libraries, no network requests.</p>
+    <p><a href="#top">Back to the top ↑</a></p>
+  </div>
+</footer>
+
+<script src="tutorial.js"></script>
+<script>
+(function () {
+  'use strict';
+  var canvas = document.getElementById('chirpCanvas');
+  var ctx = canvas.getContext('2d');
+  var m1S = document.getElementById('m1Slider');
+  var m2S = document.getElementById('m2Slider');
+  var m1Val = document.getElementById('m1Val');
+  var m2Val = document.getElementById('m2Val');
+  var roMc = document.getElementById('roMc');
+  var roMtot = document.getElementById('roMtot');
+  var roTau = document.getElementById('roTau');
+  var roFisco = document.getElementById('roFisco');
+  var roRs = document.getElementById('roRs');
+  var roKind = document.getElementById('roKind');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#binPresets .chip'));
+
+  var GMSUN_C3 = 4.92549095e-6; // seconds
+  var RS_KM = 2.953;
+
+  function chipMass(m1, m2) { return Math.pow(m1 * m2, 0.6) / Math.pow(m1 + m2, 0.2); }
+  function tauFromF(Mc, f) {
+    return (5 / 256) * Math.pow(GMSUN_C3 * Mc, -5 / 3) * Math.pow(Math.PI * f, -8 / 3);
+  }
+
+  var W = 0, H = 0, DPR = 1;
+  function resize() {
+    if (!canvas.clientWidth || !canvas.clientHeight) return;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    draw();
+  }
+
+  function draw() {
+    if (!W || !H) return;
+    var m1 = parseFloat(m1S.value), m2 = parseFloat(m2S.value);
+    var Mc = chipMass(m1, m2), Mt = m1 + m2;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    var L = 18, R = 18, TM = 28, BM = 30;
+    var pw = W - L - R, ph = H - TM - BM;
+    var cy = TM + ph / 2;
+    var amp = ph * 0.43;
+
+    // subtle center line
+    ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(L, cy + 0.5); ctx.lineTo(L + pw, cy + 0.5); ctx.stroke();
+
+    // top/bottom grid hint
+    ctx.strokeStyle = 'rgba(255,255,255,0.045)';
+    ctx.beginPath(); ctx.moveTo(L, TM); ctx.lineTo(L, TM + ph); ctx.moveTo(L + pw, TM); ctx.lineTo(L + pw, TM + ph); ctx.stroke();
+
+    // schematic chirp: frequency rises ~19x, amplitude rises to merger
+    var N = Math.max(14, Math.min(80, Math.round(12 + 46 * Math.pow(6 / Mt, 0.75))));
+    var A = 0.16, B = (1 - A) * 3.5, P = 2.5;
+    var steps = Math.max(1000, Math.round(pw * 2.4));
+    var pts = [];
+    for (var s = 0; s <= steps; s++) {
+      var u = s / steps;
+      var cycles = A * u + B * Math.pow(u, P + 1) / (P + 1);
+      var phi = 2 * Math.PI * N * cycles;
+      var env = 0.12 + 0.88 * Math.pow(u, 2.1);
+      var x = L + u * pw;
+      var y = cy - env * amp * Math.sin(phi);
+      pts.push([x, y]);
+    }
+
+    // envelope ghosts
+    ctx.strokeStyle = 'rgba(255,207,135,0.16)';
+    ctx.setLineDash([3, 5]);
+    ctx.lineWidth = 1;
+    for (var e = -1; e <= 1; e += 2) {
+      ctx.beginPath();
+      for (var k = 0; k <= 80; k++) {
+        var uu = k / 80;
+        var envE = 0.12 + 0.88 * Math.pow(uu, 2.1);
+        var ex = L + uu * pw, ey = cy - e * envE * amp;
+        if (k === 0) ctx.moveTo(ex, ey); else ctx.lineTo(ex, ey);
+      }
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+
+    // waveform
+    ctx.beginPath();
+    for (var p = 0; p < pts.length; p++) { if (p === 0) ctx.moveTo(pts[p][0], pts[p][1]); else ctx.lineTo(pts[p][0], pts[p][1]); }
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 1.9;
+    ctx.strokeStyle = 'rgba(206,218,255,0.95)';
+    ctx.shadowColor = 'rgba(138,125,255,0.85)';
+    ctx.shadowBlur = 14;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // merger marker
+    ctx.strokeStyle = 'rgba(255,207,135,0.45)';
+    ctx.setLineDash([2, 4]);
+    ctx.beginPath(); ctx.moveTo(L + pw - 0.5, TM - 4); ctx.lineTo(L + pw - 0.5, TM + ph); ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.font = '9.5px ui-monospace, Consolas, monospace';
+    ctx.fillStyle = 'rgba(180,190,215,0.65)';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('waveform schematic · cycles compressed', L, 8);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(255,207,135,0.85)';
+    ctx.fillText('merger →', L + pw, TM + ph + 8);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(180,190,215,0.65)';
+    ctx.fillText('time →', L, TM + ph + 8);
+
+    // readouts
+    var tau = tauFromF(Mc, 20);
+    var fisco = 4396.0 / Mt;
+    var rs = RS_KM * Mt;
+    var kind = (m1 < 3 && m2 < 3) ? 'Double neutron star' : ((m1 < 3 || m2 < 3) ? 'Neutron star + black hole' : 'Binary black hole');
+    m1Val.textContent = m1.toFixed(1) + ' M☉';
+    m2Val.textContent = m2.toFixed(1) + ' M☉';
+    roMc.innerHTML = Mc.toFixed(2) + ' <span class="unit">M☉</span>';
+    roMtot.innerHTML = Mt.toFixed(1) + ' <span class="unit">M☉</span>';
+    if (tau >= 90) roTau.innerHTML = (tau / 60).toFixed(2) + ' <span class="unit">min</span>';
+    else if (tau >= 10) roTau.innerHTML = tau.toFixed(1) + ' <span class="unit">s</span>';
+    else if (tau >= 1) roTau.innerHTML = tau.toFixed(2) + ' <span class="unit">s</span>';
+    else roTau.innerHTML = tau.toFixed(3) + ' <span class="unit">s</span>';
+    roFisco.innerHTML = Math.round(fisco).toLocaleString('en-US') + ' <span class="unit">Hz</span>';
+    roRs.innerHTML = (rs >= 100 ? Math.round(rs).toLocaleString('en-US') : rs.toFixed(1)) + ' <span class="unit">km</span>';
+    roKind.textContent = kind;
+  }
+
+  function clearChips() { chips.forEach(function (ch) { ch.classList.remove('active'); }); }
+  m1S.addEventListener('input', function () { clearChips(); draw(); });
+  m2S.addEventListener('input', function () { clearChips(); draw(); });
+  chips.forEach(function (ch) {
+    ch.addEventListener('click', function () {
+      m1S.value = ch.dataset.m1; m2S.value = ch.dataset.m2;
+      clearChips(); ch.classList.add('active');
+      draw();
+    });
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+  window.addEventListener('resize', resize);
+  resize();
+  draw();
+})();
+</script>
+</body>
+</html>
