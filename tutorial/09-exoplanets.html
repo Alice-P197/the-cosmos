@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Chapter 9: exoplanets and the search for life — transits, radial velocity, direct imaging, habitable zones, biosignatures and the honest uncertainties.">
+<title>09 · Exoplanets &amp; the Search for Life — Astrophysics Tutorial</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffcf87'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%238a7dff' stroke-width='2' stroke-dasharray='4 7'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="t-nav" id="tnav" aria-label="Tutorial">
+  <a class="t-brand" href="./"><span class="glyph" aria-hidden="true">✦</span> The Cosmos <small>Tutorial</small></a>
+  <div class="t-links">
+    <a href="./">All chapters</a>
+    <a href="../" class="hide-sm">Field guide ↗</a>
+  </div>
+</nav>
+
+<header class="ch-hero">
+  <canvas class="starfield" aria-hidden="true"></canvas>
+  <div class="ch-watermark" aria-hidden="true">09</div>
+  <div class="wrap">
+    <div class="crumb"><a href="./">Tutorial</a><span class="sep">/</span><span class="now">Chapter 09</span><span class="sep">/</span><span>Exoplanets</span></div>
+    <h1>Worlds around <em>other suns</em></h1>
+    <p class="ch-lede">Thirty years ago we knew of no planets beyond the Solar System. Today we know of thousands — and the question has shifted from "are there any?" to "what are they like, and could any of them harbour life?"</p>
+    <div class="ch-meta">
+      <span><b>Level</b> · first-year friendly</span>
+      <span><b>Time</b> · ~24 min</span>
+      <span><b>Interactive</b> · Transit lab</span>
+      <span><b>Exercises</b> · 5 with solutions</span>
+    </div>
+    <div class="objectives">
+      <b>By the end you can</b>
+      <ul>
+        <li>Explain how transits, radial velocities, direct imaging, microlensing and astrometry each detect planets.</li>
+        <li>Calculate a transit depth and duration, and explain what transits and radial velocities together reveal about a planet's density.</li>
+        <li>Define the habitable zone, estimate a planet's equilibrium temperature, and discuss the limits of biosignatures.</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap chapter-layout">
+  <article class="prose">
+
+    <h2 id="galaxy">A galaxy of planets</h2>
+    <p>In 1995 Michel Mayor and Didier Queloz announced a planet orbiting the Sun-like star 51 Pegasi. It was not what anyone expected: a gas giant at least half the mass of Jupiter, whipping around its star every 4.2 days at a distance of only 0.05 astronomical units — far closer than Mercury is to the Sun. A planet that hot and that close had not been predicted by theories of how solar systems form. The discovery earned the 2019 Nobel Prize in Physics and opened the field of exoplanet science.</p>
+    <p>Since then the count has climbed past five thousand confirmed planets, with several thousand more candidates awaiting confirmation. The Kepler space telescope (2009–2018) monitored about 150,000 stars for transits and showed that planets are common: most Sun-like stars appear to host at least one planet, and small planets — super-Earths and sub-Neptunes between about 1 and 4 Earth radii — are the most numerous known type, even though our own Solar System has none. Hot Jupiters like 51 Peg b turn out to be rare, perhaps around 1% of Sun-like stars. Planets exist on wildly eccentric orbits, around binary stars, around tiny red dwarfs, and even drifting freely without a star at all.</p>
+    <p>The diversity was the first great surprise of exoplanet science, and it is a warning about drawing conclusions from one planetary system: the Solar System is not a typical template.</p>
+
+    <h2 id="methods">Five ways to find a planet</h2>
+    <p>A planet is tiny and faint next to its star. A Jupiter-sized planet is roughly one tenth of the Sun's radius and, in reflected visible light, about a billionth of its brightness; an Earth is far smaller and fainter still. Almost all planet discoveries therefore rely on indirect effects the planet has on its star or on background light.</p>
+
+    <h3>Transit photometry</h3>
+    <p>If a planet's orbit happens to be seen nearly edge-on, the planet crosses the face of its star once per orbit and blocks a fraction of the starlight. The light curve shows a small dip whose fractional depth is simply the area ratio:</p>
+    <div class="equation">
+      <div class="eq-label">Transit depth</div>
+      δ = <span class="frac"><span>ΔF</span><span>F</span></span> = ( <span class="frac"><span>R<sub>p</sub></span><span>R<sub>★</sub></span></span> )<sup>2</sup>
+    </div>
+    <p>For a Jupiter around a Sun-like star, δ ≈ 1%; for Earth, δ ≈ 84 parts per million (0.0084%). Measuring repeated dips gives the orbital period, and the duration and shape of the dip constrain the orbit's inclination and the star's mean density. The geometry is demanding: the probability that a planet is aligned well enough to transit is about R<sub>★</sub>/a, less than 0.5% for Earth around the Sun, though 10% or more for a hot Jupiter. Close-in planets are therefore strongly favoured. Kepler stared at one patch of sky for years to accumulate thousands of transits; TESS scans bright nearby stars across almost the whole sky. Follow-up is essential, because eclipsing binary stars and blended background systems can mimic small dips.</p>
+
+    <h3>Radial velocity</h3>
+    <p>A planet and its star both orbit their common centre of mass. Seen from afar, the star wobbles: its spectral lines shift periodically red and blue by the Doppler effect. The amplitude of the star's velocity variation is, for a planet much less massive than its star,</p>
+    <div class="equation">
+      <div class="eq-label">Radial-velocity semi-amplitude (circular orbit)</div>
+      K ≈ 12.5 m/s × <span class="frac"><span>m<sub>p</sub> sin i</span><span>M<sub>J</sub></span></span> × ( <span class="frac"><span>M<sub>★</sub></span><span>M<sub>☉</sub></span></span> )<sup>−2/3</sup> × ( <span class="frac"><span>P</span><span>11.86 yr</span></span> )<sup>−1/3</sup>
+    </div>
+    <p>Jupiter makes the Sun wobble by about 12.5 m/s; the Earth by only 9 cm/s. Modern spectrographs reach precisions near 1 m/s, and the first exoplanet, 51 Peg b, was found this way. Radial velocity measures the <em>product</em> <em>m</em><sub>p</sub> sin <em>i</em> (a minimum mass, since the inclination is unknown) and excels at massive planets on short orbits. It is also sensitive to the star's reflex motion from planets on wide orbits, and it revealed that many giant planets have eccentric orbits.</p>
+
+    <h3>Direct imaging, microlensing and astrometry</h3>
+    <ul>
+      <li><strong>Direct imaging</strong> tries to see the planet's own light. The contrast problem is severe — an Earth-like planet is roughly 10<sup>10</sup> times fainter than the Sun in visible light and sits only 0.1 arcseconds away — so imaging works best for young, still-hot giant planets on wide orbits, using coronagraphs and extreme adaptive optics. Jupiter-sized worlds at tens of astronomical units, such as those around HR 8799 or Beta Pictoris, are prime targets.</li>
+      <li><strong>Gravitational microlensing</strong> watches a foreground star pass in front of a more distant background star. The foreground star's gravity magnifies and distorts the background star's light; a planet orbiting the foreground star adds a brief extra blip lasting hours to days. Microlensing is most sensitive to planets at a few astronomical units and can find cold planets thousands of parsecs away, where no other method reaches.</li>
+      <li><strong>Astrometry</strong> measures the star's tiny wobble across the sky directly rather than along the line of sight. Gaia's precision astrometry is now sensitive to giant planets on multi-year orbits, complementing radial velocity and imaging.</li>
+    </ul>
+    <p>Each method probes a different region of planet mass and orbital distance, and has its own selection biases. Combining them is powerful: a planet seen in transit and measured in radial velocity has both a radius and a true mass, and hence a <em>mean density</em>. That single number begins to tell us whether it is a rocky world like Earth, a gas dwarf, or a giant with a deep hydrogen envelope.</p>
+
+    <figure class="illustration">
+      <svg class="diagram" viewBox="0 0 760 230" role="img" aria-label="A planet crossing in front of a star produces a dip in the observed brightness; the depth of the dip equals the square of the ratio of planet radius to star radius.">
+        <defs>
+          <radialGradient id="trStar" cx="42%" cy="38%" r="64%">
+            <stop offset="0%" stop-color="#fff8e2"/><stop offset="55%" stop-color="#ffd98b"/><stop offset="100%" stop-color="#ff9550"/>
+          </radialGradient>
+          <radialGradient id="trGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffcf87" stop-opacity=".32"/><stop offset="100%" stop-color="#ffcf87" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="165" cy="112" r="120" fill="url(#trGlow)"/>
+        <circle cx="165" cy="112" r="56" fill="url(#trStar)"/>
+        <path d="M38 112H318" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="4 6"/>
+        <circle cx="238" cy="112" r="10" fill="#05070d" stroke="rgba(160,190,255,.65)" stroke-width="1.2"/>
+        <path d="M205 82h26M222 77l7 5-7 5" fill="none" stroke="#ffcf87" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="238" y="74" text-anchor="middle" fill="#ffcf87" font-family="ui-monospace, Consolas, monospace" font-size="10">planet</text>
+        <text x="165" y="208" text-anchor="middle" fill="#98a1bb" font-family="ui-monospace, Consolas, monospace" font-size="10" letter-spacing="2">PLANET CROSSES THE STAR</text>
+        <path d="M330 112H404" stroke="rgba(255,255,255,.25)" stroke-width="1" stroke-dasharray="2 5"/>
+        <path d="M398 107l7 5-7 5" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/>
+        <path d="M430 70H518L560 130H604L646 70H742" fill="none" stroke="#cfe0ff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M430 70H742" stroke="rgba(255,255,255,.16)" stroke-width="1" stroke-dasharray="3 5"/>
+        <path d="M560 130H604" stroke="rgba(255,207,135,.55)" stroke-width="1" stroke-dasharray="2 3"/>
+        <path d="M582 72V150" stroke="rgba(255,255,255,.2)" stroke-width="1" stroke-dasharray="2 4"/>
+        <text x="582" y="170" text-anchor="middle" fill="#ffcf87" font-family="ui-monospace, Consolas, monospace" font-size="10.5">depth ≈ (Rₚ / R★)²</text>
+        <text x="430" y="48" fill="#98a1bb" font-family="ui-monospace, Consolas, monospace" font-size="10" letter-spacing="1.5">BRIGHTNESS</text>
+        <text x="742" y="200" text-anchor="end" fill="#98a1bb" font-family="ui-monospace, Consolas, monospace" font-size="10" letter-spacing="1.5">TIME →</text>
+      </svg>
+      <figcaption>The transit method. The star dims by the area ratio of planet to star; the time between dips gives the orbital period. Illustration not to scale.</figcaption>
+    </figure>
+
+    <h2 id="lab">What a transit tells you</h2>
+    <p>The lab below puts the transit method to work for a Sun-like host star. Choose a planet radius and an orbital distance and watch the planet cross the stellar disk while the light curve is drawn in real time. The readouts give the three numbers that make transits so valuable: the depth (which yields the planet's size), the duration (which constrains the orbit and the star's density), and the equilibrium temperature (which tells you how much starlight the planet receives).</p>
+
+    <figure class="widget" id="transit-widget">
+      <div class="widget-head">
+        <div class="w-title">Transit lab</div>
+        <div class="w-tag">Interactive · watch a world cross its star</div>
+      </div>
+      <div class="w-stage"><canvas id="transitCanvas" aria-label="Animated transit scene: a planet crosses a glowing star while its light curve is traced below"></canvas></div>
+      <div class="w-controls">
+        <div class="w-row">
+          <span class="w-label">Planet radius</span>
+          <input class="range" type="range" id="trRadius" min="0.5" max="2.5" step="0.01" value="1" aria-label="Planet radius in Earth radii">
+          <span class="w-val" id="trRadiusVal">1.00 R⊕</span>
+        </div>
+        <div class="w-row">
+          <span class="w-label">Orbital distance</span>
+          <input class="range" type="range" id="trOrbit" min="0.3" max="2.2" step="0.01" value="1" aria-label="Orbital distance in astronomical units">
+          <span class="w-val" id="trOrbitVal">1.00 AU</span>
+        </div>
+        <div class="w-presets" id="trRadiusPresets">
+          <button type="button" class="chip" data-r="0.53">Mars · 0.53 R⊕</button>
+          <button type="button" class="chip active" data-r="1">Earth · 1.0 R⊕</button>
+          <button type="button" class="chip" data-r="1.5">Super-Earth · 1.5 R⊕</button>
+          <button type="button" class="chip" data-r="2.5">Sub-Neptune · 2.5 R⊕</button>
+        </div>
+        <div class="w-presets" id="trOrbitPresets">
+          <button type="button" class="chip" data-a="0.5">0.5 AU</button>
+          <button type="button" class="chip" data-a="0.72">Venus · 0.72 AU</button>
+          <button type="button" class="chip active" data-a="1">Earth · 1.0 AU</button>
+          <button type="button" class="chip" data-a="1.52">Mars · 1.52 AU</button>
+          <button type="button" class="chip" data-a="2">2.0 AU</button>
+        </div>
+      </div>
+      <div class="w-readouts">
+        <div class="ro-card"><span class="k">Transit depth</span><span class="v" id="roDepth">—</span></div>
+        <div class="ro-card"><span class="k">Transit duration (central)</span><span class="v" id="roDur">—</span></div>
+        <div class="ro-card"><span class="k">Equilibrium temperature</span><span class="v" id="roTeq">—</span></div>
+        <div class="ro-card"><span class="k">Habitable zone (approx.)</span><span class="v" id="roHZ" style="font-size:.9rem;font-family:var(--sans);line-height:1.45">—</span></div>
+      </div>
+      <figcaption class="w-caption">Host star: Sun-like (1 R☉, 1 M☉, 5,772 K). Circular orbit viewed edge-on with a central transit. Equilibrium temperature uses Bond albedo 0.3 and rapid heat redistribution. The planet is drawn enlarged in the scene and the light-curve dip is exaggerated; the readouts use the true ratios. Habitable-zone edges (0.75–1.8 AU) are an approximate optimistic range.</figcaption>
+    </figure>
+
+    <div class="callout key">
+      <span class="label">Try this</span>
+      <p>At the default (Earth radius, 1 AU) the depth is about 84 ppm — far below the noise of most ground-based telescopes, which is why finding an Earth twin is so hard. Switch to the 2.5 R⊕ sub-Neptune and the depth jumps by 6.25× to about 520 ppm, which is readily detectable. Move Venus to 0.72 AU and the equilibrium temperature rises to about 300 K, yet the planet sits just inside the warm edge of the optimistic habitable zone; in reality Venus's runaway greenhouse makes its surface hot enough to melt lead. A habitable-zone orbit is a necessary condition for surface liquid water, not a guarantee of it.</p>
+    </div>
+
+    <h2 id="life">Habitable zones and biosignatures</h2>
+    <p>The <strong>habitable zone</strong> is the range of orbital distances around a star where a rocky planet with a suitable atmosphere could, in principle, maintain liquid water on its surface. It is not a sharp boundary but a set of estimates that depend on atmosphere models, cloud feedback and the history of the planet. For the present Sun, the widely discussed <em>optimistic</em> range is roughly 0.75–1.8 AU (encompassing Venus's orbit outward to beyond Mars), while a more conservative estimate puts the inner edge near 0.95 AU and the outer near 1.4 AU. The zone moves outward for more luminous stars and inward for fainter ones, and it widens in absolute distance for hotter stars because the flux falls as 1/<em>a</em>².</p>
+    <p>A useful first estimate of a planet's temperature ignores the atmosphere entirely and balances absorbed starlight against thermal radiation. For a planet with Bond albedo <em>A</em> at distance <em>a</em> from a star of luminosity <em>L</em>:</p>
+    <div class="equation">
+      <div class="eq-label">Equilibrium temperature</div>
+      T<sub>eq</sub> = [ <span class="frac"><span>L (1 − A)</span><span>16 π σ a<sup>2</sup></span></span> ]<sup>1/4</sup> ≈ 254.7 K × (1 AU / a)<sup>1/2</sup> &nbsp;&nbsp;(A = 0.3, Sun-like star)
+    </div>
+    <p>For Earth this gives 255 K, about 33 K below the actual mean surface temperature of 288 K — the difference is the greenhouse effect. For Venus at 0.72 AU it gives 300 K, wildly below the real 737 K surface, because a runaway greenhouse trapped the heat. Atmosphere and albedo matter enormously. For cool M-dwarf stars the habitable zone lies at 0.05–0.2 AU, where planets are likely tidally locked with one side permanently day and the other permanently night; flares and coronal mass ejections may strip atmospheres. K-dwarfs with lifetimes of tens of billions of years and less violent activity are increasingly seen as promising hosts. And the Solar System itself reminds us that habitable environments are not limited to planetary surfaces: Europa and Enceladus hide liquid-water oceans beneath ice, and Titan has seas of liquid methane.</p>
+    <h3>Biosignatures: what would count as evidence of life?</h3>
+    <p>A <strong>biosignature</strong> is a feature of a planet's atmosphere, surface or spectrum that is most plausibly explained by life. The classic target is a combination of gases that are far from chemical equilibrium yet long-lived — above all oxygen (O₂) together with methane (CH₄), or oxygen's photochemical product ozone (O₃), in an atmosphere also containing water vapour and carbon dioxide. Life on Earth keeps the atmosphere out of equilibrium: without photosynthesis, oxygen and methane would react and disappear on geological timescales. But context is everything. Oxygen can be produced abiotically by the photolysis of water followed by hydrogen escape, and Venus-like CO₂ atmospheres or hazy mini-Neptunes can imitate some spectral features. Claiming a biosignature requires ruling out abiotic false positives, understanding the planet's climate, and independent confirmation.</p>
+    <p>JWST is already measuring the transmission spectra of transiting planets — starlight filtered through a planet's atmosphere at sunrise and sunset — for worlds such as the TRAPPIST-1 planets and nearby sub-Neptunes. Hints of molecules have been reported in some of these spectra, but they remain debated and none constitutes a biosignature yet. The next generation of extremely large ground telescopes and future space missions aim to image Earth-sized habitable-zone planets directly and obtain their spectra.</p>
+
+    <h2 id="unknowns">Are we alone — and what we still don't know</h2>
+    <p>The <strong>Drake equation</strong> writes the number of communicating civilisations in the Galaxy as the product of factors: the rate of star formation, the fraction with planets, the number of habitable planets per system, the fraction where life arises, the fraction that develops intelligence, the fraction that develops technology, and the average lifetime of such civilisations. It is not a predictive equation: every factor beyond the first few is unknown. Its value is bookkeeping — it makes clear that the uncertainty is concentrated in the origin, evolution and longevity of life, not in the astronomy. The <strong>Fermi paradox</strong> asks why, if intelligent life is common, we see no evidence of it; proposed answers range from life being rare, to civilisations being short-lived, to distances and times so vast that contact is impractical, to the possibility that technological life is simply not common.</p>
+    <p>As of today there is no confirmed evidence of life beyond Earth. That statement is both sobering and exciting. The frequency of simple life on habitable planets — whether it arises readily in the right conditions or requires a chain of improbable accidents — is unknown. The prevalence of atmospheres, magnetic fields, plate tectonics and stable climates around small stars is only beginning to be measured. How to recognise unfamiliar biochemistry (a "shadow biosphere" or a world whose oxygen comes from an exotic pathway) is an open methodological problem. Missions now underway — Mars sample return planning, Europa Clipper, Dragonfly to Titan, and JWST's atmospheric surveys — are attacking these questions from different directions. It would be a fine irony if the first evidence of life elsewhere came from a world we can reach with a spacecraft rather than from one we can only analyse through starlight.</p>
+
+    <section class="exercises">
+      <h2 class="no-num">Exercises</h2>
+      <ol class="ex-list">
+        <li class="ex">
+          <p class="q">A planet of radius 1.5 R⊕ transits a Sun-like star (R<sub>★</sub> = 6.96 × 10<sup>5</sup> km; R⊕ = 6,371 km). Calculate the transit depth in parts per million. By what factor is this deeper than an Earth-sized planet's transit?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>R<sub>p</sub>/R<sub>★</sub> = 1.5 × 6,371 / 696,340 = 9,557 / 696,340 ≈ 1.372 × 10<sup>−2</sup>.</p>
+            <p>δ = (1.372 × 10<sup>−2</sup>)² ≈ 1.88 × 10<sup>−4</sup> = 188 ppm. For Earth the depth is (6,371/696,340)² ≈ 8.37 × 10<sup>−5</sup> = 84 ppm. The ratio is simply 1.5² = <strong>2.25× deeper</strong>.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">A planet orbits a Sun-like star at a = 0.5 AU on a circular orbit (period P = 129 days). Estimate the duration of a central transit, in hours, using T ≈ (P/π)(R<sub>★</sub>/a). (R<sub>★</sub> = 6.96 × 10<sup>8</sup> m, 1 AU = 1.496 × 10<sup>11</sup> m.)</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>R<sub>★</sub>/a = 6.96 × 10<sup>8</sup> / (0.5 × 1.496 × 10<sup>11</sup>) = 9.30 × 10<sup>−3</sup>.</p>
+            <p>T = (129 d / π) × 9.30 × 10<sup>−3</sup> = 41.1 × 9.30 × 10<sup>−3</sup> d = 0.382 d × 24 h ≈ <strong>9.2 hours</strong>.</p>
+            <p>(For comparison, Earth's central transit across the Sun lasts about 13 hours; closer planets move faster but the geometry also shortens the crossing.)</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">Using T<sub>eq</sub> ≈ 254.7 K × (1 AU / a)<sup>1/2</sup> (albedo 0.3), find the equilibrium temperatures of a planet at 0.5 AU and at 2 AU. At what distance would T<sub>eq</sub> = 273 K?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>At 0.5 AU: T<sub>eq</sub> = 254.7 / √0.5 = 254.7 × 1.414 ≈ <strong>360 K</strong>.</p>
+            <p>At 2 AU: T<sub>eq</sub> = 254.7 / √2 ≈ <strong>180 K</strong>.</p>
+            <p>For 273 K: √a = 254.7/273 = 0.933 → a ≈ <strong>0.87 AU</strong>, inside the Sun's habitable zone — a reminder that Earth's actual mean temperature (288 K) is warmer than its equilibrium temperature owing to the greenhouse effect.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">A planet has a mass of 5 M⊕ and a radius of 1.5 R⊕. Estimate its mean density in g/cm³ (Earth's mean density is 5.51 g/cm³). Is it likely to be rocky, or a gas-rich world?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>For a sphere, density ∝ mass / radius³. Relative to Earth: ρ/ρ⊕ = (5 / 1.0) / (1.5)³ = 5 / 3.375 = 1.48.</p>
+            <p>ρ ≈ 1.48 × 5.51 ≈ <strong>8.2 g/cm³</strong>. That is denser than Earth — consistent with a rocky world with a substantial iron core, and far too dense to be a gas-rich giant. (A pure iron sphere would be ~7.9 g/cm³ at zero pressure; compression raises this.)</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">Estimate the geometric probability that a planet transits its star from Earth's point of view: P<sub>transit</sub> ≈ R<sub>★</sub>/a. Compare Earth (1 AU) with a hot Jupiter at 0.05 AU around a Sun-like star, and explain why transit surveys discover close-in planets preferentially.</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>Earth: P ≈ 6.96 × 10<sup>8</sup> / 1.496 × 10<sup>11</sup> ≈ 4.65 × 10<sup>−3</sup> ≈ <strong>0.47%</strong>.</p>
+            <p>Hot Jupiter at 0.05 AU: P ≈ 4.65 × 10<sup>−3</sup> / 0.05 ≈ 0.093 ≈ <strong>9.3%</strong>, about 20 times higher.</p>
+            <p>Transits are much more likely to be seen for planets on small orbits, and such planets also transit more often (many transits per year, shorter waits) and with longer detection windows in surveys. Transit surveys therefore have a strong close-in bias, which must be corrected statistically to learn the true population of planets.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="sources">
+      <h3>Sources &amp; further reading</h3>
+      <ul>
+        <li><b>Mayor &amp; Queloz (1995), <i>Nature</i> 378, 355</b> — first planet around a Sun-like star, 51 Pegasi b.</li>
+        <li><b>NASA Exoplanet Archive</b> (exoplanetarchive.ipac.caltech.edu) — the public catalogue of confirmed planets and candidates.</li>
+        <li><b>Winn (2010), <i>Exoplanet Transits and Occultations</i></b> (arXiv:1001.2010) — review of transit observations and theory.</li>
+        <li><b>Kasting et al. (1993), <i>Icarus</i> 101, 108</b>; <b>Kopparapu et al. (2013), <i>ApJ</i> 765, 131</b> — habitable-zone boundaries for Sun-like stars.</li>
+        <li><b>Seager (2014), <i>PNAS</i> 111, 12648</b> — the future of spectroscopic life detection on exoplanets.</li>
+        <li><b>NASA/ESA/CSA JWST exoplanet observations (2022–2025)</b> — transmission spectra of TRAPPIST-1 and nearby sub-Neptunes.</li>
+      </ul>
+    </section>
+
+  </article>
+
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <ol id="tocList"></ol>
+    <div class="toc-extra">Chapter 09 of 10<br>Next: gravitational lensing</div>
+  </aside>
+</main>
+
+<nav class="chapter-nav wrap" aria-label="Chapter navigation">
+  <a class="ch-nav-card" href="08-star-formation.html">
+    <div class="k">← Chapter 08</div>
+    <div class="t">The interstellar medium &amp; star formation</div>
+    <span class="s">How cold clouds collapse into stars</span>
+  </a>
+  <a class="ch-nav-card next" href="10-lensing.html">
+    <div class="k">Chapter 10 →</div>
+    <div class="t">Gravitational lensing</div>
+    <span class="s">When gravity becomes a telescope</span>
+  </a>
+</nav>
+
+<footer class="t-footer">
+  <div class="wrap">
+    <p>Astrophysics Tutorial · a companion to <a href="../">The Cosmos</a>. Written for curious students, teachers and self-learners; the sources for this chapter are listed above.</p>
+    <p><a href="#top">Back to the top ↑</a></p>
+  </div>
+</footer>
+
+<script src="tutorial.js"></script>
+<script>
+(function () {
+  'use strict';
+  var canvas = document.getElementById('transitCanvas');
+  var ctx = canvas.getContext('2d');
+  var sR = document.getElementById('trRadius');
+  var sA = document.getElementById('trOrbit');
+  var vR = document.getElementById('trRadiusVal');
+  var vA = document.getElementById('trOrbitVal');
+  var roDepth = document.getElementById('roDepth');
+  var roDur = document.getElementById('roDur');
+  var roTeq = document.getElementById('roTeq');
+  var roHZ = document.getElementById('roHZ');
+  var rChips = Array.prototype.slice.call(document.querySelectorAll('#trRadiusPresets .chip'));
+  var aChips = Array.prototype.slice.call(document.querySelectorAll('#trOrbitPresets .chip'));
+  var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  var R_EARTH = 6.371e6, R_SUN = 6.957e8, AU = 1.495978707e11, YEAR_D = 365.25;
+
+  function params() {
+    var rp = parseFloat(sR.value);
+    var aAU = parseFloat(sA.value);
+    var rRatio = rp * R_EARTH / R_SUN;
+    var depth = rRatio * rRatio;
+    var P_days = YEAR_D * Math.pow(aAU, 1.5);
+    var dur_h = P_days / Math.PI * (R_SUN / (aAU * AU)) * 24;
+    var teq = 254.7 / Math.sqrt(aAU);
+    return { rp: rp, aAU: aAU, rRatio: rRatio, depth: depth, dur_h: dur_h, teq: teq };
+  }
+
+  // fraction of the stellar disk covered by the planet (star radius = 1, planet radius = r, impact parameter 0)
+  function overlapFrac(xw, r) {
+    var d = Math.abs(xw);
+    if (d >= 1 + r) return 0;
+    if (d <= 1 - r) return r * r;
+    var a = (d * d + 1 - r * r) / (2 * d);
+    var b = (d * d + r * r - 1) / (2 * d);
+    var term = Math.sqrt(Math.max(0, (-d + 1 + r) * (d + 1 - r) * (d - 1 + r) * (d + 1 + r)));
+    var area = Math.acos(Math.min(1, Math.max(-1, a))) + r * r * Math.acos(Math.min(1, Math.max(-1, b))) - 0.5 * term;
+    return area / Math.PI;
+  }
+  function fluxAt(xw, r) { return 1 - overlapFrac(xw, r); }
+
+  var W = 0, H = 0, DPR = 1, raf = null, visible = false;
+
+  function resize() {
+    if (!canvas.clientWidth || !canvas.clientHeight) return;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    draw(REDUCED ? 0 : performance.now() / 1000);
+  }
+
+  function draw(nowSec) {
+    if (!W || !H) return;
+    var P = params();
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var sceneH = Math.round(H * 0.56);
+    var sx = W / 2, sy = sceneH * 0.5 + 2;
+    var starR = Math.min(sceneH * 0.31, W * 0.15);
+
+    // glow
+    var g = ctx.createRadialGradient(sx, sy, starR * 0.4, sx, sy, starR * 2.4);
+    g.addColorStop(0, 'rgba(255,196,120,0.22)');
+    g.addColorStop(1, 'rgba(255,196,120,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, sceneH);
+
+    // star disk
+    var gs = ctx.createRadialGradient(sx - starR * 0.22, sy - starR * 0.22, starR * 0.08, sx, sy, starR);
+    gs.addColorStop(0, '#fffbe9');
+    gs.addColorStop(0.5, '#ffe2a0');
+    gs.addColorStop(0.85, '#ffb665');
+    gs.addColorStop(1, '#ff8f52');
+    ctx.fillStyle = gs;
+    ctx.beginPath(); ctx.arc(sx, sy, starR, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,220,160,0.28)';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(sx, sy, starR + 1.5, 0, Math.PI * 2); ctx.stroke();
+
+    // orbit line
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.setLineDash([3, 6]);
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(14, sy + 0.5); ctx.lineTo(W - 14, sy + 0.5); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // planet position
+    var u = REDUCED ? 0.5 : (nowSec / 6.0) % 1;
+    if (u < 0) u += 1;
+    var xw = -2.2 + 4.4 * u;
+    var px = sx + xw * starR;
+    var pr = Math.max(3.4, starR * 0.15 * Math.sqrt(P.rp));
+    if (px > 6 && px < W - 6) {
+      if (Math.abs(xw) <= 1 + pr / starR) {
+        ctx.fillStyle = '#04060c';
+        ctx.beginPath(); ctx.arc(px, sy, pr, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,214,160,0.35)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      } else {
+        var gp = ctx.createRadialGradient(px - pr * 0.3, sy - pr * 0.3, 0.5, px, sy, pr);
+        gp.addColorStop(0, 'rgb(120,140,190)');
+        gp.addColorStop(0.6, 'rgb(38,48,82)');
+        gp.addColorStop(1, 'rgb(8,11,22)');
+        ctx.fillStyle = gp;
+        ctx.beginPath(); ctx.arc(px, sy, pr, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // separator
+    ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, sceneH + 0.5); ctx.lineTo(W, sceneH + 0.5); ctx.stroke();
+
+    // light-curve panel
+    var narrow = W < 520;
+    var Lc = narrow ? 16 : 28, Rc = 16, topPad = 24, botPad = 22;
+    var pw = W - Lc - Rc, ph = H - sceneH - topPad - botPad;
+    var yTop = sceneH + topPad, yBot = yTop + ph;
+    var depth = P.depth;
+    var yMax = 1 + 0.14 * depth, yMin = 1 - 1.42 * depth;
+    var Xc = function (w) { return Lc + (w + 2.2) / 4.4 * pw; };
+    var Yc = function (f) { return yTop + (yMax - f) / (yMax - yMin) * ph; };
+
+    // baseline
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.setLineDash([3, 5]);
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(Lc, Math.round(Yc(1)) + 0.5); ctx.lineTo(Lc + pw, Math.round(Yc(1)) + 0.5); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // full curve, faint
+    ctx.beginPath();
+    var N = 200;
+    for (var i = 0; i <= N; i++) {
+      var w = -2.2 + 4.4 * i / N;
+      var f = fluxAt(w, P.rRatio);
+      var x = Xc(w), y = Yc(f);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = 'rgba(207,224,255,0.22)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    // traced portion
+    var upto = Math.max(-2.2, Math.min(2.2, xw));
+    if (upto > -2.2) {
+      ctx.beginPath();
+      var M = 200;
+      for (var j = 0; j <= M; j++) {
+        var ww = -2.2 + (upto + 2.2) * j / M;
+        var ff = fluxAt(ww, P.rRatio);
+        var xx = Xc(ww), yy = Yc(ff);
+        if (j === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+      }
+      ctx.strokeStyle = '#cfe0ff';
+      ctx.lineWidth = 2.4;
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.shadowColor = 'rgba(160,190,255,0.75)';
+      ctx.shadowBlur = 12;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    }
+    // current marker
+    if (xw >= -2.2 && xw <= 2.2) {
+      var mx = Xc(xw), my = Yc(fluxAt(xw, P.rRatio));
+      ctx.beginPath(); ctx.arc(mx, my, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff7e8';
+      ctx.shadowColor = 'rgba(255,255,255,0.9)'; ctx.shadowBlur = 10;
+      ctx.fill(); ctx.shadowBlur = 0;
+    }
+
+    // panel labels
+    ctx.font = '9.5px ui-monospace, Consolas, monospace';
+    ctx.fillStyle = 'rgba(180,190,215,0.72)';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('relative brightness · dip exaggerated', Lc, sceneH + 9);
+    ctx.textAlign = 'right';
+    ctx.fillText('time →', Lc + pw, yBot + 5);
+
+    // readouts
+    vR.textContent = P.rp.toFixed(2) + ' R⊕';
+    vA.textContent = P.aAU.toFixed(2) + ' AU';
+    var ppm = P.depth * 1e6;
+    var ppmTxt = ppm >= 100 ? Math.round(ppm).toLocaleString('en-US') : ppm.toFixed(1);
+    roDepth.innerHTML = ppmTxt + ' <span class="unit">ppm</span>';
+    roDur.innerHTML = P.dur_h.toFixed(1) + ' <span class="unit">hr</span>';
+    roTeq.innerHTML = Math.round(P.teq) + ' <span class="unit">K</span>';
+    var hz, hzCol;
+    if (P.aAU < 0.75) { hz = 'Too hot — inside the optimistic HZ edge'; hzCol = '#ff9bab'; }
+    else if (P.aAU <= 1.8) { hz = 'Inside the optimistic habitable zone'; hzCol = '#7be0a8'; }
+    else { hz = 'Too cold — beyond the optimistic HZ edge'; hzCol = '#8ec4ff'; }
+    roHZ.innerHTML = '<span style="color:' + hzCol + '">' + hz + '</span>';
+  }
+
+  function loop(ts) {
+    raf = null;
+    if (!visible || document.hidden) return;
+    draw(ts / 1000);
+    raf = requestAnimationFrame(loop);
+  }
+  function ensure() {
+    if (visible && !document.hidden && !REDUCED && raf === null) raf = requestAnimationFrame(loop);
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (!visible && raf !== null) { cancelAnimationFrame(raf); raf = null; }
+      else ensure();
+    }, { threshold: 0.05 }).observe(canvas);
+  } else { visible = true; }
+
+  function onInput() {
+    rChips.forEach(function (ch) { ch.classList.toggle('active', Math.abs(parseFloat(ch.dataset.r) - parseFloat(sR.value)) < 0.006); });
+    aChips.forEach(function (ch) { ch.classList.toggle('active', Math.abs(parseFloat(ch.dataset.a) - parseFloat(sA.value)) < 0.006); });
+    draw(REDUCED ? 0 : performance.now() / 1000);
+  }
+  sR.addEventListener('input', onInput);
+  sA.addEventListener('input', onInput);
+  rChips.forEach(function (ch) {
+    ch.addEventListener('click', function () { sR.value = ch.dataset.r; onInput(); });
+  });
+  aChips.forEach(function (ch) {
+    ch.addEventListener('click', function () { sA.value = ch.dataset.a; onInput(); });
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { if (raf !== null) { cancelAnimationFrame(raf); raf = null; } }
+    else ensure();
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+  window.addEventListener('resize', resize);
+  resize();
+  onInput();
+  ensure();
+})();
+</script>
+</body>
+</html>

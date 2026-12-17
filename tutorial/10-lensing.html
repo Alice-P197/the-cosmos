@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Chapter 10: gravitational lensing — how mass bends light, the lens equation, Einstein rings, cosmic telescopes, weighing dark matter and time-delay cosmography.">
+<title>10 · Gravitational Lensing — Astrophysics Tutorial</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffcf87'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%238a7dff' stroke-width='2' stroke-dasharray='4 7'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="t-nav" id="tnav" aria-label="Tutorial">
+  <a class="t-brand" href="./"><span class="glyph" aria-hidden="true">✦</span> The Cosmos <small>Tutorial</small></a>
+  <div class="t-links">
+    <a href="./">All chapters</a>
+    <a href="../" class="hide-sm">Field guide ↗</a>
+  </div>
+</nav>
+
+<header class="ch-hero">
+  <canvas class="starfield" aria-hidden="true"></canvas>
+  <div class="ch-watermark" aria-hidden="true">10</div>
+  <div class="wrap">
+    <div class="crumb"><a href="./">Tutorial</a><span class="sep">/</span><span class="now">Chapter 10</span><span class="sep">/</span><span>Gravitational lensing</span></div>
+    <h1>When gravity becomes <em>a telescope</em></h1>
+    <p class="ch-lede">Mass bends the paths of light rays. Put a galaxy between us and a more distant one, and the universe turns the foreground galaxy into a lens — stretching the background into arcs, rings and multiple ghosts of itself.</p>
+    <div class="ch-meta">
+      <span><b>Level</b> · first-year friendly</span>
+      <span><b>Time</b> · ~24 min</span>
+      <span><b>Interactive</b> · Lensing lab</span>
+      <span><b>Exercises</b> · 5 with solutions</span>
+    </div>
+    <div class="objectives">
+      <b>By the end you can</b>
+      <ul>
+        <li>Explain why mass bends light and how this differs from ordinary refraction through a lens.</li>
+        <li>Use the point-mass lens equation to find image positions and the Einstein radius, and explain what happens as a source becomes aligned.</li>
+        <li>Describe how gravitational lensing weighs dark matter, magnifies distant galaxies and helps measure the Hubble constant.</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="wrap chapter-layout">
+  <article class="prose">
+
+    <h2 id="bending">Light follows the curvature</h2>
+    <p>In general relativity, light does not travel in straight lines through curved spacetime: it follows a geodesic, the closest thing to a straight path that the geometry allows. Near a mass, those geodesics are deflected. In the weak-field limit, a light ray that passes a point mass <em>M</em> at impact parameter <em>b</em> is bent through an angle</p>
+    <div class="equation">
+      <div class="eq-label">Deflection of light by a point mass</div>
+      α̂ = <span class="frac"><span>4 G M</span><span>c<sup>2</sup> b</span></span>
+    </div>
+    <p>The factor 4 is the essence of the result: Newtonian gravity, treating light as particles falling past a mass, predicts half this value, 2<em>GM</em>/<em>c</em>²<em>b</em>. In 1919, Arthur Eddington's expeditions measured the deflection of starlight near the Sun during a total solar eclipse and found a shift consistent with the general-relativistic value rather than the Newtonian one — the first observational triumph of the theory. The deflection is tiny: for light grazing the Sun's limb it is only 1.75 arcseconds, about the width of a hair seen from across a room.</p>
+    <p>A gravitational lens is not like a glass lens. It is achromatic — all wavelengths bend by the same angle, so there are no rainbow fringes and no focusing of some colors differently from others. It preserves surface brightness (the Liouville theorem of optics) and does not have a single focal length: the deflection depends on <em>M</em>/<em>b</em>, so light passing farther from the mass bends less. And lensing can do more than deflect: it can produce multiple images of one source, stretch a source into an arc, or — when everything lines up perfectly — wrap it into a closed ring.</p>
+
+    <figure class="illustration">
+      <svg class="diagram" viewBox="0 0 760 230" role="img" aria-label="Schematic of gravitational lensing: light from a distant source bends around an intervening lens mass along two paths and reaches the observer.">
+        <defs>
+          <radialGradient id="lgLens" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe3b3" stop-opacity=".95"/><stop offset="35%" stop-color="#c79cff" stop-opacity=".55"/><stop offset="100%" stop-color="#6b5bd6" stop-opacity="0"/></radialGradient>
+          <radialGradient id="lgSrc" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#eef2ff"/><stop offset="55%" stop-color="#8ea4ff" stop-opacity=".8"/><stop offset="100%" stop-color="#4f5bd8" stop-opacity="0"/></radialGradient>
+          <linearGradient id="lgPath" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffcf87" stop-opacity=".55"/><stop offset="55%" stop-color="#ffcf87"/><stop offset="100%" stop-color="#8a7dff"/></linearGradient>
+        </defs>
+        <path d="M40 115H730" stroke="rgba(255,255,255,.14)" stroke-width="1" stroke-dasharray="3 6"/>
+        <ellipse cx="345" cy="115" rx="70" ry="46" fill="url(#lgLens)"/>
+        <circle cx="345" cy="115" r="5" fill="#fff3da"/>
+        <text x="345" y="190" text-anchor="middle" fill="#ffcf87" font-family="ui-monospace, Consolas, monospace" font-size="10" letter-spacing="1.5">LENS (MASS)</text>
+        <path d="M618 58 Q 330 8 62 113" fill="none" stroke="url(#lgPath)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M618 58 Q 345 212 62 117" fill="none" stroke="url(#lgPath)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+        <circle cx="618" cy="58" r="26" fill="url(#lgSrc)"/>
+        <circle cx="618" cy="58" r="4" fill="#fff"/>
+        <text x="656" y="48" fill="#cfe0ff" font-family="ui-monospace, Consolas, monospace" font-size="10" letter-spacing="1.5">SOURCE</text>
+        <circle cx="58" cy="115" r="7" fill="#ffcf87"/>
+        <circle cx="58" cy="115" r="15" fill="none" stroke="rgba(255,207,135,.35)" stroke-width="1"/>
+        <text x="40" y="158" fill="#ffcf87" font-family="ui-monospace, Consolas, monospace" font-size="10" letter-spacing="1.5">OBSERVER</text>
+        <text x="520" y="204" text-anchor="middle" fill="#98a1bb" font-family="ui-monospace, Consolas, monospace" font-size="10" letter-spacing="1.5">LIGHT TAKES MORE THAN ONE PATH</text>
+      </svg>
+      <figcaption>A gravitational lens in cross-section. Rays from the source pass on opposite sides of the lens and are bent toward the observer, who sees images displaced from the true source position. Not to scale.</figcaption>
+    </figure>
+
+    <h2 id="equation">The lens equation</h2>
+    <p>Most of what we need follows from a beautifully simple piece of geometry in the thin-lens approximation, where the lens is much smaller than the distances involved. Let β be the angular position of the source as it would appear without the lens (measured from the lens centre), θ the observed angular position of an image, and θ<sub>E</sub> the <strong>Einstein radius</strong>, the characteristic angular scale of the lens. For a point-mass lens, the lens equation is</p>
+    <div class="equation">
+      <div class="eq-label">Point-mass lens equation (vector form)</div>
+      β = θ − θ<sub>E</sub><sup>2</sup> <span class="frac"><span>θ</span><span>|θ|<sup>2</sup></span></span> &nbsp;&nbsp;⟺&nbsp;&nbsp; θ<sub>±</sub> = <span class="frac"><span>β ± √(β<sup>2</sup> + 4θ<sub>E</sub><sup>2</sup>)</span><span>2</span></span>
+    </div>
+    <p>For any source not exactly behind the lens there are two images, lying on the same axis through the lens and the source: an outer image on the same side as the source (<em>θ</em><sub>+</sub> &gt; 0) and a fainter inner image on the opposite side (<em>θ</em><sub>−</sub> &lt; 0). Their magnifications are given by the Jacobian of the mapping from source to image:</p>
+    <div class="equation">
+      <div class="eq-label">Image magnifications, with u = β / θ<sub>E</sub></div>
+      μ<sub>±</sub> = <span class="frac"><span>1</span><span>2</span></span> ± <span class="frac"><span>u<sup>2</sup> + 2</span><span>2u √(u<sup>2</sup> + 4)</span></span> &nbsp;&nbsp;&nbsp;&nbsp; μ<sub>total</sub> = <span class="frac"><span>u<sup>2</sup> + 2</span><span>u √(u<sup>2</sup> + 4)</span></span>
+    </div>
+    <p>The inner image is inverted and has negative parity, and is always fainter than the outer one. As the source approaches perfect alignment (<em>u</em> → 0), the two images grow, brighten without bound in the point-source idealisation, and merge into an <strong>Einstein ring</strong> of angular radius θ<sub>E</sub>. For an extended source, the ring has finite thickness and the magnification stays finite. The Einstein radius itself packages the lens mass and all the geometry:</p>
+    <div class="equation">
+      <div class="eq-label">Einstein radius</div>
+      θ<sub>E</sub> = √( <span class="frac"><span>4 G M</span><span>c<sup>2</sup></span></span> · <span class="frac"><span>D<sub>LS</sub></span><span>D<sub>L</sub> D<sub>S</sub></span></span> )
+    </div>
+    <p>Here <em>D</em><sub>L</sub>, <em>D</em><sub>S</sub> and <em>D</em><sub>LS</sub> are angular-diameter distances to the lens, to the source, and from lens to source. The dependence on mass is weak (square root), but the dependence on distance can be strong: a lens closer to the source is much more effective. For a galaxy of 10<sup>11</sup> solar masses roughly halfway between us and a source at redshift 2, θ<sub>E</sub> is of order one arcsecond — small, but easily resolved by the Hubble Space Telescope and by ground-based surveys. Galaxy clusters are far more massive and produce arcs tens of arcseconds long. A star acting as a lens produces an Einstein radius of milliarcseconds, far too small to resolve, so stellar microlensing is seen instead as a temporary brightening of the background star.</p>
+
+    <h2 id="lab">The lensing lab</h2>
+    <p>The simulation below solves the lens equation across the whole field of view. A small round background galaxy sits at offset β behind a point-mass lens and radiates with a smooth brightness profile; for each position on the sky, the observed angle θ is traced back to the source plane through the lens equation, and the image takes the source's brightness at that position. The result is a faithful lensed image — arcs, double images and, at β = 0, a complete Einstein ring.</p>
+
+    <figure class="widget" id="lens-widget">
+      <div class="widget-head">
+        <div class="w-title">Lensing lab</div>
+        <div class="w-tag">Interactive · light bending in action</div>
+      </div>
+      <div class="w-stage"><canvas id="lensCanvas" width="480" height="320" style="width:100%;height:auto;display:block" aria-label="Simulated gravitational lens image of a background galaxy around a point-mass lens, with an inset showing the unlensed source position"></canvas></div>
+      <div class="w-controls">
+        <div class="w-row">
+          <span class="w-label">Source offset β</span>
+          <input class="range" type="range" id="lensBeta" min="0" max="2" step="0.01" value="0.6" aria-label="Source position in units of the Einstein radius, from zero to two">
+          <span class="w-val" id="lensBetaVal">0.60 θ_E</span>
+        </div>
+        <div class="w-row">
+          <span class="w-label">Source size</span>
+          <input class="range" type="range" id="lensSize" min="0.12" max="0.5" step="0.01" value="0.26" aria-label="Intrinsic size of the background galaxy in Einstein-radius units">
+          <span class="w-val" id="lensSizeVal">0.26 θ_E</span>
+        </div>
+        <div class="w-presets" id="lensPresets">
+          <button type="button" class="chip" data-b="0">Aligned · Einstein ring</button>
+          <button type="button" class="chip" data-b="0.5">β = 0.5 θ_E</button>
+          <button type="button" class="chip active" data-b="0.6">β = 0.6 θ_E</button>
+          <button type="button" class="chip" data-b="1">β = 1.0 θ_E</button>
+          <button type="button" class="chip" data-b="1.8">β = 1.8 θ_E</button>
+        </div>
+      </div>
+      <div class="w-readouts">
+        <div class="ro-card"><span class="k">Outer image θ₊</span><span class="v" id="roThetaP">—</span></div>
+        <div class="ro-card"><span class="k">Inner image θ₋</span><span class="v" id="roThetaM">—</span></div>
+        <div class="ro-card"><span class="k">Total magnification μ</span><span class="v" id="roMu">—</span></div>
+        <div class="ro-card"><span class="k">Image separation</span><span class="v" id="roSep">—</span></div>
+      </div>
+      <figcaption class="w-caption">Every point in the image is mapped through the point-mass lens equation β = θ − θ_E² θ / |θ|². The source is an idealised round glowing galaxy; positions are in units of the Einstein radius θ_E, and the dashed circle marks θ = θ_E. Real galaxy lenses have θ_E ≈ 0.5–2 arcseconds; the inset shows the source in the absence of lensing.</figcaption>
+    </figure>
+
+    <p>Start with the default offset and notice the two images: a bright, stretched arc on the same side as the source and a fainter, more compact counter-image on the opposite side, both inside or near the dashed Einstein circle. Move the source closer to alignment: the images lengthen and brighten, the inner image grows, and at β = 0 they join into a ring. Move the source far off-axis and the lensing becomes a small perturbation: the outer image approaches the true source position, the inner image fades, and the total magnification approaches 1. Notice also that the lens itself is not drawn — its gravity is doing the work while its light would in reality sit in the middle.</p>
+
+    <h2 id="uses">What lensing lets us measure</h2>
+    <p>Gravitational lensing has grown from a theoretical curiosity — Einstein himself wrote in 1936 that there was no hope of observing the effect — into one of astronomy's most versatile tools. The reason is that the deflection depends on mass, not on light.</p>
+    <ul>
+      <li><strong>Weighing dark matter.</strong> Measuring the positions and shapes of lensed images tells us the total mass inside the Einstein radius, whether or not it emits light. For galaxy clusters, lensing mass maps are dominated by dark matter and do not trace the hot X-ray gas. In the Bullet Cluster (Chapter 5), the lensing mass passes through the collision while the gas is shocked and left behind — one of the cleanest demonstrations that dark matter is real and collisionless. Lensing also reveals dark-matter substructure within and around lens galaxies.</li>
+      <li><strong>A cosmic telescope.</strong> Lensing magnifies and stretches distant galaxies that would otherwise be too faint and small to study. Some of the earliest galaxies known, at redshifts above 10, have been found behind massive clusters that amplify their light; lensed supernovae and individual lensed stars have also been observed, including stars magnified thousands of times.</li>
+      <li><strong>Measuring the expansion rate.</strong> When a variable source is lensed into multiple images, light travels along paths of different lengths and through different gravitational potentials, so the images vary out of step. The time delay depends on the same geometry that sets θ<sub>E</sub> and on the Hubble constant. Measuring the time delay and modelling the lens gives a <strong>time-delay</strong> measurement of H<sub>0</sub> — an independent cosmological probe that sits alongside the CMB and the local distance ladder.</li>
+      <li><strong>Microlensing planets.</strong> A foreground star acting as a lens brightens a background star briefly; a planet in orbit around the lens star adds a short secondary blip. This is how microlensing finds cold, low-mass planets at thousands of parsecs (Chapter 9).</li>
+      <li><strong>Weak lensing and the cosmic web.</strong> On large scales, lensing by the entire intervening large-scale structure slightly distorts the shapes of millions of background galaxies in a coherent pattern called cosmic shear. Statistical analysis of these distortions maps the distribution of dark matter across the sky and measures how structure has grown — a direct test of cosmology, and of general relativity on the largest scales.</li>
+    </ul>
+
+    <h2 id="unknowns">What is still uncertain</h2>
+    <p>Lensing is conceptually clean, but turning it into precision cosmology is hard. For strong-lens time delays, the dominant uncertainty is the mass distribution of the lens along the line of sight: a "mass sheet" of stars and dark matter around the lens can change the inferred time delay while leaving the image positions nearly unchanged (the mass-sheet degeneracy), so time-delay H<sub>0</sub> values depend on how well the lens and its environment are modelled. Early time-delay measurements clustered around 70–78 km/s/Mpc; more conservative analyses widened their error bars, and the method has become a key field in the Hubble tension debate.</p>
+    <p>Weak-lensing surveys measure how strongly matter clumps on large scales. Several ground-based surveys have consistently found slightly less clustering than the ΛCDM model fitted to the Planck CMB predicts — the so-called S<sub>8</sub> tension, at the level of about 2–3σ. It may indicate a small mismatch in the cosmological model, or systematic uncertainties in shape measurements, photometric redshifts and baryonic feedback. Next-generation surveys with the Euclid space telescope, the Vera C. Rubin Observatory and Roman should settle the question within a decade. And on small scales, how dark matter is distributed inside halos, whether it is perfectly collisionless, and what the smallest subhalos do to lensed flux ratios remain active research questions.</p>
+
+    <section class="exercises">
+      <h2 class="no-num">Exercises</h2>
+      <ol class="ex-list">
+        <li class="ex">
+          <p class="q">Calculate the deflection angle of a light ray grazing the Sun's limb. (Use GM<sub>☉</sub>/c² = 1.477 km and R<sub>☉</sub> = 6.96 × 10<sup>5</sup> km.) Convert your answer to arcseconds.</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>α̂ = 4GM / (c²R<sub>☉</sub>) = 4 × 1.477 / (6.96 × 10<sup>5</sup>) rad ≈ 8.49 × 10<sup>−6</sup> rad.</p>
+            <p>In arcseconds: 8.49 × 10<sup>−6</sup> × 206,265 ≈ <strong>1.75″</strong>, the value measured by Eddington's 1919 expeditions and confirmed by modern radio observations.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">For a point-mass lens, take a source offset of β = θ<sub>E</sub>. Find the positions of the two images in units of θ<sub>E</sub>, and calculate the total magnification.</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>θ<sub>±</sub> = (β ± √(β² + 4θ<sub>E</sub>²)) / 2 = (1 ± √5)/2 θ<sub>E</sub>. Numerically: θ<sub>+</sub> = <strong>+1.618 θ<sub>E</sub></strong> and θ<sub>−</sub> = <strong>−0.618 θ<sub>E</sub></strong> — the golden ratio appears naturally.</p>
+            <p>With u = β/θ<sub>E</sub> = 1: μ<sub>total</sub> = (u² + 2)/(u√(u² + 4)) = 3/√5 ≈ <strong>1.34</strong>. The lensing has brightened the source by about 34%.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">The Einstein radius scales as θ<sub>E</sub> ∝ √M for a fixed lens and source geometry. If a galaxy lens of 10<sup>11</sup> M☉ has θ<sub>E</sub> = 1.0″, what would θ<sub>E</sub> be for a lens of 4 × 10<sup>11</sup> M☉? What about 4 × 10<sup>13</sup> M☉ (a galaxy cluster)? What physical size does the Einstein radius correspond to in each case?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>4 × 10<sup>11</sup> M☉: √4 = 2, so θ<sub>E</sub> = <strong>2.0″</strong>. 4 × 10<sup>13</sup> M☉: factor 400 in mass → √400 = 20, so θ<sub>E</sub> = <strong>20″</strong> (the source plane distance also changes for a cluster lens, but the scaling illustrates why clusters dominate).</p>
+            <p>θ<sub>E</sub> is an angle on the sky; the corresponding physical size in the lens plane is D<sub>L</sub>θ<sub>E</sub>. For D<sub>L</sub> ≈ 1 Gpc and 1″ (≈ 4.85 × 10<sup>−6</sup> rad), that is about 4.85 kpc — several galactic radii, which is why galaxy-scale lenses probe halo scales.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">A background star passes very close to a point-mass lens, with u = β/θ<sub>E</sub> = 0.1. What is the total magnification? What happens to the magnification as u → 0 for an ideal point source, and why is the observed magnification finite for a real star?</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>μ = (u² + 2)/(u√(u² + 4)) = (0.01 + 2)/(0.1 × √4.01) = 2.01/(0.1 × 2.0025) ≈ <strong>10.0</strong>. The star is about 10 times brighter than it would be unlensed.</p>
+            <p>As u → 0, the formula diverges: the two images merge into an Einstein ring whose magnification grows without bound for a point source. A real star has a finite angular radius — even a giant star's Einstein radius is typically much larger than its own radius in microlensing events, so the lensed image is an arc of finite magnification, set by the ratio of the star's angular size to θ<sub>E</sub>.</p>
+          </div>
+        </li>
+        <li class="ex">
+          <p class="q">Explain why gravitational lensing can be used to measure the mass of a galaxy cluster even though most of its mass is dark, and describe one additional measurement that lensing makes possible.</p>
+          <button type="button" class="sol-btn">Show solution</button>
+          <div class="solution" hidden>
+            <p>Light deflection depends on the total gravitating mass (energy-momentum), not on whether the mass is luminous. The angles and shapes of lensed background galaxies therefore encode the total mass inside the lensing aperture. Modelling the observed arcs, multiple images or shear field yields a mass map that includes dark matter.</p>
+            <p>Additional possibilities: magnifying very distant galaxies (a cosmic telescope); measuring H<sub>0</sub> from time delays between multiple images of a variable source; detecting exoplanets by microlensing; mapping the large-scale dark-matter distribution with weak lensing cosmic shear; and testing general relativity through the deflection law and the propagation speed of gravitational waves.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="sources">
+      <h3>Sources &amp; further reading</h3>
+      <ul>
+        <li><b>Einstein (1936), <i>Science</i> 84, 506</b> — "Lens-Like Action of a Star by the Deviation of Light in the Gravitational Field".</li>
+        <li><b>Walsh, Carswell &amp; Weymann (1979), <i>Nature</i> 279, 381</b> — discovery of the first gravitational lens, the double quasar Q0957+561.</li>
+        <li><b>Bartelmann &amp; Schneider (2001), <i>Physics Reports</i> 340, 291</b> — "Weak Gravitational Lensing", the standard review.</li>
+        <li><b>Clowe et al. (2006), <i>ApJL</i> 648, L109</b> — the Bullet Cluster and its lensing mass maps.</li>
+        <li><b>Treu &amp; Marshall (2016), <i>The Astronomy and Astrophysics Review</i> 24, 11</b> — time-delay cosmography with strong lensing.</li>
+        <li><b>TDCOSMO collaboration (2020–2024)</b>; <b>Euclid Collaboration (2024–2025)</b> — time-delay H<sub>0</sub> and weak-lensing cosmology results.</li>
+      </ul>
+    </section>
+
+  </article>
+
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <ol id="tocList"></ol>
+    <div class="toc-extra">Chapter 10 of 10<br>You reached the end</div>
+  </aside>
+</main>
+
+<nav class="chapter-nav wrap" aria-label="Chapter navigation">
+  <a class="ch-nav-card" href="09-exoplanets.html">
+    <div class="k">← Chapter 09</div>
+    <div class="t">Exoplanets &amp; the search for life</div>
+    <span class="s">Transits, habitable zones and biosignatures</span>
+  </a>
+  <a class="ch-nav-card next" href="./">
+    <div class="k">Finish →</div>
+    <div class="t">Back to the tutorial index</div>
+    <span class="s">All ten chapters · The Cosmos field guide</span>
+  </a>
+</nav>
+
+<footer class="t-footer">
+  <div class="wrap">
+    <p>Astrophysics Tutorial · a companion to <a href="../">The Cosmos</a>. Written for curious students, teachers and self-learners; the sources for this chapter are listed above.</p>
+    <p><a href="#top">Back to the top ↑</a></p>
+  </div>
+</footer>
+
+<script src="tutorial.js"></script>
+<script>
+(function () {
+  'use strict';
+  var canvas = document.getElementById('lensCanvas');
+  var ctx = canvas.getContext('2d');
+  var sB = document.getElementById('lensBeta');
+  var sS = document.getElementById('lensSize');
+  var vB = document.getElementById('lensBetaVal');
+  var vS = document.getElementById('lensSizeVal');
+  var roP = document.getElementById('roThetaP');
+  var roM = document.getElementById('roThetaM');
+  var roMu = document.getElementById('roMu');
+  var roSep = document.getElementById('roSep');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#lensPresets .chip'));
+
+  var IW = canvas.width, IH = canvas.height;
+  var img = ctx.createImageData(IW, IH);
+  var XMAX = 2.6;                 // half-width of the field in units of theta_E
+  var SCALE = (IW / 2) / XMAX;    // pixels per theta_E
+  var X0 = IW / 2, Y0 = IH / 2;
+  var YMAX = (IH / 2) / SCALE;    // half-height in theta_E
+
+  // colour lookup table from source brightness
+  var STOPS = [
+    [0.00, [4, 6, 12]],
+    [0.10, [18, 24, 62]],
+    [0.24, [56, 64, 152]],
+    [0.42, [124, 128, 236]],
+    [0.62, [204, 198, 255]],
+    [0.82, [250, 232, 210]],
+    [1.00, [255, 250, 240]]
+  ];
+  var LR = new Uint8Array(256), LG = new Uint8Array(256), LB = new Uint8Array(256);
+  (function buildLUT() {
+    for (var i = 0; i < 256; i++) {
+      var t = i / 255;
+      for (var k = 0; k < STOPS.length - 1; k++) {
+        if (t <= STOPS[k + 1][0]) {
+          var f = (t - STOPS[k][0]) / (STOPS[k + 1][0] - STOPS[k][0]);
+          var a = STOPS[k][1], b = STOPS[k + 1][1];
+          LR[i] = Math.round(a[0] + (b[0] - a[0]) * f);
+          LG[i] = Math.round(a[1] + (b[1] - a[1]) * f);
+          LB[i] = Math.round(a[2] + (b[2] - a[2]) * f);
+          break;
+        }
+      }
+    }
+  })();
+
+  function sourceI(rho2) {
+    // round glowing source: compact core + faint halo (peak = 1)
+    var I = 0.85 * Math.exp(-4.2 * rho2) + 0.15 * Math.exp(-0.9 * rho2);
+    return I;
+  }
+
+  function draw() {
+    var beta = parseFloat(sB.value);
+    var sSize = parseFloat(sS.value);
+    var data = img.data;
+    var invS2 = 1 / (sSize * sSize);
+    var idx = 0;
+    var bgR = 4, bgG = 6, bgB = 12;
+
+    for (var py = 0; py < IH; py++) {
+      var ty = (py + 0.5 - Y0) / SCALE;
+      for (var px = 0; px < IW; px++) {
+        var tx = (px + 0.5 - X0) / SCALE;
+        var r2 = tx * tx + ty * ty;
+        if (r2 < 1e-6) {
+          data[idx] = bgR; data[idx + 1] = bgG; data[idx + 2] = bgB; data[idx + 3] = 255;
+          idx += 4;
+          continue;
+        }
+        var fac = 1 - 1 / r2;            // lens equation: beta_vec = theta_vec * (1 - theta_E^2/|theta|^2)
+        var bx = tx * fac - beta;
+        var by = ty * fac;
+        var rho2 = (bx * bx + by * by) * invS2;
+        if (rho2 > 6.5) {
+          data[idx] = bgR; data[idx + 1] = bgG; data[idx + 2] = bgB; data[idx + 3] = 255;
+          idx += 4;
+          continue;
+        }
+        var I = sourceI(rho2);
+        if (I < 0.004) {
+          data[idx] = bgR; data[idx + 1] = bgG; data[idx + 2] = bgB; data[idx + 3] = 255;
+          idx += 4;
+          continue;
+        }
+        var t = Math.pow(Math.min(1, I), 0.72);
+        var ci = Math.min(255, Math.max(0, Math.round(t * 255)));
+        data[idx] = LR[ci];
+        data[idx + 1] = LG[ci];
+        data[idx + 2] = LB[ci];
+        data[idx + 3] = 255;
+        idx += 4;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+
+    // Einstein circle
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 5]);
+    ctx.beginPath();
+    ctx.arc(X0, Y0, SCALE, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    // lens position marker
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+    ctx.beginPath();
+    ctx.moveTo(X0 - 5, Y0); ctx.lineTo(X0 + 5, Y0);
+    ctx.moveTo(X0, Y0 - 5); ctx.lineTo(X0, Y0 + 5);
+    ctx.stroke();
+    // theta_E label on the dashed circle
+    ctx.font = '10px ui-monospace, Consolas, monospace';
+    ctx.fillStyle = 'rgba(220,228,250,0.6)';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    var lx = X0 + SCALE * 0.707 + 5, ly = Y0 - SCALE * 0.707 - 5;
+    ctx.fillText('θ_E', lx, ly);
+    ctx.restore();
+
+    // source-plane inset (top-left)
+    var ix = 12, iy = 12, iw = 98, ih = 64;
+    ctx.fillStyle = 'rgba(5,7,13,0.8)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.lineWidth = 1;
+    ctx.fillRect(ix, iy, iw, ih);
+    ctx.strokeRect(ix + 0.5, iy + 0.5, iw - 1, ih - 1);
+    var cx = ix + iw / 2, cy = iy + ih / 2 + 5;
+    // lens cross
+    ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+    ctx.beginPath();
+    ctx.moveTo(cx - 4, cy); ctx.lineTo(cx + 4, cy);
+    ctx.moveTo(cx, cy - 4); ctx.lineTo(cx, cy + 4);
+    ctx.stroke();
+    // source blob
+    var sxp = cx + beta * 17;
+    var gr = ctx.createRadialGradient(sxp, cy, 0, sxp, cy, Math.max(5, sSize * 26));
+    gr.addColorStop(0, 'rgba(255,246,230,0.98)');
+    gr.addColorStop(0.45, 'rgba(170,170,255,0.75)');
+    gr.addColorStop(1, 'rgba(90,80,220,0)');
+    ctx.fillStyle = gr;
+    ctx.beginPath(); ctx.arc(sxp, cy, Math.max(5, sSize * 26), 0, Math.PI * 2); ctx.fill();
+    // labels
+    ctx.font = '8.5px ui-monospace, Consolas, monospace';
+    ctx.fillStyle = 'rgba(180,190,215,0.72)';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('source plane', ix + 7, iy + 5);
+    ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+    ctx.fillStyle = 'rgba(180,190,215,0.5)';
+    ctx.fillText('image plane', IW - 10, IH - 8);
+
+    // readouts
+    var root = Math.sqrt(beta * beta + 4);
+    var tp = (beta + root) / 2;
+    var tm = (beta - root) / 2;
+    var sep = root;
+    var mu = beta > 1e-4 ? (beta * beta + 2) / (beta * root) : Infinity;
+    vB.textContent = beta.toFixed(2) + ' θ_E';
+    vS.textContent = sSize.toFixed(2) + ' θ_E';
+    roP.textContent = '+' + tp.toFixed(2) + ' θ_E';
+    roM.textContent = tm.toFixed(2).replace('-', '−') + ' θ_E';
+    roMu.textContent = isFinite(mu) ? (mu >= 100 ? Math.round(mu) + '×' : mu.toFixed(2) + '×') : '∞ · ring';
+    roSep.textContent = sep.toFixed(2) + ' θ_E';
+  }
+
+  function onInput() {
+    var b = parseFloat(sB.value);
+    chips.forEach(function (ch) { ch.classList.toggle('active', Math.abs(parseFloat(ch.dataset.b) - b) < 0.006); });
+    draw();
+  }
+  sB.addEventListener('input', onInput);
+  sS.addEventListener('input', onInput);
+  chips.forEach(function (ch) {
+    ch.addEventListener('click', function () { sB.value = ch.dataset.b; onInput(); });
+  });
+  onInput();
+})();
+</script>
+</body>
+</html>

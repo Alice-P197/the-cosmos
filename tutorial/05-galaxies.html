@@ -23,6 +23,8 @@
 </nav>
 
 <header class="ch-hero">
+  <canvas class="starfield" aria-hidden="true"></canvas>
+  <div class="ch-watermark" aria-hidden="true">05</div>
   <div class="wrap">
     <div class="crumb"><a href="./">Tutorial</a><span class="sep">/</span><span class="now">Chapter 05</span><span class="sep">/</span><span>Galaxies</span></div>
     <h1>Galaxies &amp; <em>dark matter</em></h1>
@@ -63,7 +65,7 @@
     </div>
 
     <h2 id="lab">The rotation curve lab</h2>
-    <p>The widget below shows how this argument works quantitatively. The white points are a representative spiral-galaxy rotation curve (an illustrative data set generated from the model below, not measurements of a specific galaxy). The coloured curves are computed live from two components: a baryonic disk whose mass is concentrated within a few kiloparsecs, and an extended spherical dark-matter halo. Use the slider to switch the dark halo on, off, and beyond.</p>
+    <p>The lab below shows how this argument works quantitatively. The white points are a representative spiral-galaxy rotation curve (an illustrative data set built from the model below, not measurements of a specific galaxy). The coloured curves follow from two components: a baryonic disk whose mass is concentrated within a few kiloparsecs, and an extended spherical dark-matter halo. Use the slider to switch the dark halo on, off, and beyond.</p>
 
     <figure class="widget" id="rot-widget">
       <div class="widget-head">
@@ -96,10 +98,10 @@
         <div class="ro-card"><span class="k">Baryons alone at 15 kpc</span><span class="v" id="roVb15">—</span></div>
         <div class="ro-card"><span class="k">Data at 15 kpc</span><span class="v" id="roData15">—</span></div>
       </div>
-      <figcaption class="w-caption">Illustrative model: Plummer baryons (5.5 × 10<sup>10</sup> M☉, scale radius 2.5 kpc) plus a pseudo-isothermal halo (V<sub>∞</sub> = 200 km/s, core radius 3 kpc) scaled by the slider. "Data" = the ×1 total curve plus small deterministic scatter. With the halo at ×0 the curve bends down and misses the outer points.</figcaption>
+      <figcaption class="w-caption">Illustrative model: Plummer baryons (5.5 × 10<sup>10</sup> M☉, scale radius 2.5 kpc) plus a pseudo-isothermal halo (V<sub>∞</sub> = 200 km/s, core radius 3 kpc) scaled by the slider. "Data" = the ×1 total curve plus small fixed scatter. With the halo at ×0 the curve bends down and misses the outer points.</figcaption>
     </figure>
 
-    <p>Set the halo to zero: the predicted curve rises to a peak near 2–3 kpc and then falls steadily, reaching about 123 km/s at 15 kpc where the data sit near 210 km/s. That is the Keplerian decline expected if only the visible matter contributes. Turn the halo to ×1 and the total curve matches the flat data. The white points were deliberately generated from the fiducial model, so this is a consistency demonstration rather than a fit to real measurements — but the shape of the argument is exactly what Rubin and colleagues faced: no distribution of visible matter can produce a flat curve that stays high far beyond the light.</p>
+    <p>Set the halo to zero: the predicted curve rises to a peak near 2–3 kpc and then falls steadily, reaching about 123 km/s at 15 kpc where the data sit near 210 km/s. That is the Keplerian decline expected if only the visible matter contributes. Turn the halo to ×1 and the total curve matches the flat data. The white points were built from the fiducial model on purpose, so this is a consistency demonstration rather than a fit to real measurements — but the shape of the argument is exactly what Rubin and colleagues faced: no distribution of visible matter can produce a flat curve that stays high far beyond the light.</p>
 
     <h2 id="what-dm">What dark matter must be</h2>
     <p>Rotation curves tell us that galaxies contain much more mass than their stars and gas account for. That statement alone does not say <em>what</em> the mass is. Dark matter could, in principle, be ordinary matter that is simply too faint to have been noticed — cold gas, rocks, planets, black holes, dead stars. A combination of arguments rules out ordinary matter as the main component:</p>
@@ -195,7 +197,7 @@
   <aside class="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
     <ol id="tocList"></ol>
-    <div class="toc-extra">Chapter 05 of 07<br>Next: cosmology</div>
+    <div class="toc-extra">Chapter 05 of 10<br>Next: cosmology</div>
   </aside>
 </main>
 
@@ -214,7 +216,7 @@
 
 <footer class="t-footer">
   <div class="wrap">
-    <p>Astrophysics Tutorial · a companion to <a href="../">The Cosmos</a>. Everything on this page runs locally in your browser — no libraries, no network requests.</p>
+    <p>Astrophysics Tutorial · a companion to <a href="../">The Cosmos</a>. Written for curious students, teachers and self-learners; the sources for this chapter are listed above.</p>
     <p><a href="#top">Back to the top ↑</a></p>
   </div>
 </footer>
