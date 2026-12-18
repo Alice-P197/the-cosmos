@@ -1,5 +1,7 @@
 # The Cosmos — Beauty & Rigor
 
+> 更多项目与工具入口：[小黑喵HUB](https://alice-p197.github.io/)
+
 A single self-contained HTML field guide to the equations, scales, 13.8-billion-year history, composition and open questions of the universe — plus a ten-chapter interactive astrophysics tutorial.
 
 - **Field guide (live):** <https://alice-p197.github.io/the-cosmos/>
